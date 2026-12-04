@@ -76,7 +76,7 @@
     </header>
     <div class="schedule">
         <div>UTC <strong id="utcNow" class="mono"></strong></div>
-        <div>执行窗口 <strong>01:00–05:00 UTC</strong><span id="windowState" class="window-state"></span></div>
+        <div>执行窗口 <strong>01:00–06:00 UTC</strong><span id="windowState" class="window-state"></span></div>
     </div>
     <form id="serverForm" class="controls" novalidate>
         <div class="field">
@@ -105,7 +105,7 @@
     <dl>
         <dt>服务器 ID</dt><dd id="confirmServer" class="mono"></dd>
         <dt>标记日期</dt><dd id="confirmDate" class="mono"></dd>
-        <dt>执行窗口</dt><dd>01:00–05:00 UTC</dd>
+        <dt>执行窗口</dt><dd>01:00–06:00 UTC</dd>
         <dt>窗口状态</dt><dd id="confirmWindow"></dd>
     </dl>
     <div class="dialog-actions">
@@ -136,7 +136,7 @@
 
     function windowState() {
         const hour = new Date().getUTCHours();
-        return hour < 1 ? ['等待今日窗口', ''] : hour < 5 ? ['执行窗口内', 'open'] : ['今日窗口已结束', 'closed'];
+        return hour < 1 ? ['等待今日窗口', ''] : hour < 6 ? ['执行窗口内', 'open'] : ['今日窗口已结束', 'closed'];
     }
 
     function syncControls() {
