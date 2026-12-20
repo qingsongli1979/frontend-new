@@ -1,3 +1,5 @@
+import { hotLocationLinks } from "./seo-landing-content.mjs";
+
 const registerUrl = "https://console.123proxy.cn/register.html";
 const docsUrl = "/developers/";
 
@@ -7,8 +9,9 @@ export const networkZh = {
   zhFile: "global-network.html",
   name: "全球代理网络",
   serviceType: "全球代理网络",
-  title: "全球代理网络 - 8000万+住宅IP与190+国家和地区 | 123Proxy",
-  description: "123Proxy 全球代理网络面向爬虫与 AI 数据任务，提供 8000万+住宅代理IP、190+国家和地区覆盖、200Gbps+网络总带宽，以及轮换、地区定位和固定出口能力。",
+  title: "全球海外代理网络 - 8000万+住宅IP，覆盖190+国家地区 | 123Proxy",
+  keywords: "全球代理网络,海外代理IP覆盖,190国家住宅IP,欧美代理IP,北美欧洲亚太代理,200Gbps代理网络",
+  description: "123Proxy 全球海外代理网络汇聚 8000万+ 住宅 IP 与 200Gbps+ 总带宽，覆盖北美、欧洲、亚太等 190+ 国家和地区，支持轮换、地区定向、SESSION 与 69 国静态固定出口。",
   eyebrow: "123PROXY GLOBAL NETWORK",
   titleLines: ["8000万+ 住宅 IP", "覆盖 190+ 国家和地区"],
   lead: "提供全球随机轮换、国家与地区定向、SESSION、固定数据中心和固定住宅 ISP 出口。",
@@ -294,7 +297,7 @@ export function renderNetworkMain(page, { icon, escapeHtml, locale, assetPrefix 
     <main class="network-main">
       <section class="network-hero">
         <div class="container">
-          <div class="network-breadcrumb"><a href="index.html">${labels.home}</a><span>/</span><strong>${labels.page}</strong></div>
+          <div class="network-breadcrumb"><a href="/">${labels.home}</a><span>/</span><strong>${labels.page}</strong></div>
           <div class="network-hero-grid">
             <div class="network-hero-copy">
               <div class="network-eyebrow">${escapeHtml(page.eyebrow)}</div>
@@ -307,7 +310,7 @@ export function renderNetworkMain(page, { icon, escapeHtml, locale, assetPrefix 
             </div>
             <figure class="network-map-hero">
               <div class="network-map-topline"><span>123PROXY NETWORK</span><span>${icon("activity")}${labels.mapStatus}</span></div>
-              <img src="${assetPrefix}assets/global-network-map.png" alt="${escapeHtml(labels.mapLabel)}" width="1672" height="941">
+              <img src="${assetPrefix}assets/global-network-map.png" alt="${escapeHtml(labels.mapLabel)}" width="1672" height="941" decoding="async">
               <figcaption>${escapeHtml(labels.mapCaption)}</figcaption>
             </figure>
           </div>
@@ -346,6 +349,20 @@ export function renderNetworkMain(page, { icon, escapeHtml, locale, assetPrefix 
             <span>${icon("info")}</span>
             <div><strong>${escapeHtml(page.coverage.noteTitle)}</strong><p>${escapeHtml(page.coverage.noteText)}</p></div>
           </aside>
+          ${!isEnglish ? `
+          <div class="network-hot-locations">
+            <div class="network-hot-locations-head">
+              <h3>热门海外国家与地区代理专题</h3>
+              <p>查看高频目标地区的住宅定向、国家码参数、静态 IP 与不限流量方案。</p>
+            </div>
+            <div class="network-hot-grid">
+              ${hotLocationLinks.map((item) => `
+                <a class="network-hot-card" href="${escapeHtml(item.href)}">
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <span>${escapeHtml(item.desc)}</span>
+                </a>`).join("")}
+            </div>
+          </div>` : ""}
         </div>
       </section>
 

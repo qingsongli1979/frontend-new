@@ -14,8 +14,19 @@ server {
 }
 
 server {
-    listen 80;
+    listen ${HTTPS_REDIRECT_LISTEN};
     server_name 123proxy.cn;
+
+    return 301 https://www.123proxy.cn$request_uri;
+}
+
+server {
+    listen ${WEBSITE_LISTEN};
+    server_name 123proxy.cn;
+
+    include /etc/nginx/tls/website.conf;
+
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
 
     return 301 https://www.123proxy.cn$request_uri;
 }
@@ -85,6 +96,26 @@ server {
 
     location = /document/docs/intro {
         return 301 /developers/;
+    }
+
+    if ($request_uri ~* "^/index\.html(\?|$)") {
+        return 301 https://www.123proxy.cn/$is_args$args;
+    }
+
+    location = /en {
+        return 301 https://www.123proxy.cn/$is_args$args;
+    }
+
+    location = /en/ {
+        return 301 https://www.123proxy.cn/$is_args$args;
+    }
+
+    location = /en/index.html {
+        return 301 https://www.123proxy.cn/$is_args$args;
+    }
+
+    location ~ ^/en/(.+)$ {
+        return 301 https://www.123proxy.cn/$1$is_args$args;
     }
 
     location ^~ /blogs/ {

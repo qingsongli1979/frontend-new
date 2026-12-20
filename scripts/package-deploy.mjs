@@ -57,8 +57,9 @@ if (indexNowKey) {
 }
 
 await copy("assets", path.join(websiteDir, "assets"));
-await copy("en", path.join(websiteDir, "en"));
 await copy("developers", path.join(websiteDir, "developers"));
+await copy("locations", path.join(websiteDir, "locations"));
+await copy("compare", path.join(websiteDir, "compare"));
 await copy("status", path.join(websiteDir, "status"));
 
 const consoleSourceDir = path.join(rootDir, "console");
@@ -89,12 +90,14 @@ await writeFile(
 const packageJson = JSON.parse(await readFile(path.join(rootDir, "package.json"), "utf8"));
 const consoleAppEntries = await readdir(path.join(consoleSourceDir, "app"), { withFileTypes: true });
 const developerFileCount = await countHtmlFiles(path.join(rootDir, "developers"));
+const locationFileCount = await countHtmlFiles(path.join(rootDir, "locations"));
+const compareFileCount = await countHtmlFiles(path.join(rootDir, "compare"));
 const statusFileCount = await countHtmlFiles(path.join(rootDir, "status"));
 const manifest = {
   name: packageJson.name,
   builtAt: new Date().toISOString(),
   revision: process.env.BUILD_REVISION || "local",
-  websiteFiles: websiteHtml.length + statusFileCount,
+  websiteFiles: websiteHtml.length + statusFileCount + locationFileCount + compareFileCount,
   developerFiles: developerFileCount,
   consoleFiles: consoleEntries.filter((entry) => entry.isFile() && entry.name.endsWith(".html")).length,
   consoleAppFiles: consoleAppEntries.filter((entry) => entry.isFile()).length,

@@ -18,8 +18,9 @@ export const enterpriseZh = {
     zhFile: "enterprise.html",
     name: "企业服务",
     serviceType: "企业代理与爬虫服务",
-    title: "企业代理与爬虫服务 | 123Proxy",
-    description: "123Proxy 面向爬虫开发工程师和 AI 数据团队，提供定制代理池、公开数据爬虫服务与 7x24 企业支持。",
+    title: "企业海外代理与爬虫服务 - 定制代理池、项目交付 | 123Proxy",
+    keywords: "企业代理IP,企业爬虫服务,定制代理池,10Gbps企业代理,公开数据项目交付,7x24代理支持",
+    description: "123Proxy 企业服务面向爬虫工程与 AI 数据团队，提供专属定制代理池、10Gbps+ 单项目不限流量带宽、公开数据爬虫项目交付与 7x24 企业级技术支持。",
     eyebrow: "123PROXY ENTERPRISE",
     titleLines: ["企业代理资源与", "公开数据爬虫服务"],
     lead: "提供定制代理池、10Gbps+ 单项目带宽、公开爬虫项目交付和 7x24 企业服务受理。",
@@ -93,8 +94,9 @@ export const enterpriseZh = {
     zhFile: "custom-proxy-pool.html",
     name: "定制代理池",
     serviceType: "企业定制代理池",
-    title: "定制代理池 - 企业代理资源与高带宽能力 | 123Proxy",
-    description: "123Proxy 定制代理池整合专属代理资源、不限流量与 10Gbps+ 单项目能力，面向规模化爬虫与 AI 数据任务。",
+    title: "企业定制代理池 - 专属资源隔离与 10Gbps+ 不限流量 | 123Proxy",
+    keywords: "定制代理池,专属代理池,企业独享代理池,高带宽代理池,按目标站点定制代理",
+    description: "123Proxy 定制代理池按目标站点、地区、出口身份与并发规模配置专属代理资源，依托 200Gbps+ 总网络提供 10Gbps+ 单项目不限流量能力与 PoC 压测支持。",
     eyebrow: "CUSTOM PROXY POOLS",
     titleLines: ["为大规模爬虫任务，", "配置专属代理资源"],
     lead: "按数据来源、地区、出口类型和任务容量配置专属代理池，并提供不限流量与 10Gbps+ 单项目能力。",
@@ -168,8 +170,9 @@ export const enterpriseZh = {
     zhFile: "data-scraping-service.html",
     name: "爬虫服务",
     serviceType: "公开数据爬虫服务",
-    title: "企业爬虫服务 - 公开数据项目交付 | 123Proxy",
-    description: "123Proxy 面向公开网页、媒体、代码和文档任务，提供需求拆解、爬取实施、质量验收与项目交付。",
+    title: "企业公开数据爬虫服务 - 定制爬取、解析与结构化交付 | 123Proxy",
+    keywords: "企业爬虫服务,公开数据爬取服务,数据爬虫外包交付,结构化数据抓取,AI训练数据交付",
+    description: "123Proxy 公开数据爬虫服务覆盖需求拆解、爬虫实施、解析校验与批次/增量交付，输出 JSON、CSV 或对象存储结果，严守公开数据合规边界与质量基线。",
     eyebrow: "MANAGED DATA SCRAPING",
     titleLines: ["公开数据爬取、解析", "与结构化交付"],
     lead: "按来源、字段、规模和更新频率实施爬取，交付 JSON、CSV、文件对象或客户指定存储。",
@@ -356,7 +359,7 @@ export function renderEnterpriseMain(pageData, { icon, escapeHtml, locale = "zh-
     <main class="enterprise-main">
       <section class="enterprise-intro">
         <div class="container">
-          <div class="enterprise-breadcrumb"><a href="index.html">${t.home}</a><span>/</span><a href="enterprise.html">${t.category}</a><span>/</span><strong>${e(pageData.name)}</strong></div>
+          <div class="enterprise-breadcrumb"><a href="/">${t.home}</a><span>/</span><a href="enterprise.html">${t.category}</a><span>/</span><strong>${e(pageData.name)}</strong></div>
           <div class="enterprise-hero-grid">
             <div class="enterprise-hero-copy">
               <div class="enterprise-eyebrow">${e(pageData.eyebrow)}</div>

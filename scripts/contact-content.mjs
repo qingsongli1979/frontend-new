@@ -1,8 +1,9 @@
 export const contactZh = {
   file: "contact.html",
   route: "/contact.html",
-  title: "联系 123Proxy | 技术咨询、免费测试与客户服务",
-  description: "联系 123Proxy 技术与企业方案专家或客户服务专员，获取代理产品选型、定制咨询、免费测试、账户订单与开票支持。"
+  title: "联系 123Proxy - 海外代理选型、免费测试与企业咨询",
+  keywords: "联系123Proxy,海外代理免费测试,代理IP技术咨询,企业定制代理咨询,123Proxy客服",
+  description: "联系 123Proxy 技术与企业方案专家或客户服务专员，快速获取海外代理产品选型、高带宽定制代理池评估、免费测试开通、账户订单与对公开票支持。"
 };
 
 export function renderContactMain({ icon }) {
@@ -10,7 +11,7 @@ export function renderContactMain({ icon }) {
     <main class="contact-main">
       <section class="contact-hero">
         <div class="container">
-          <div class="contact-breadcrumb"><a href="index.html">首页</a><span>/</span><strong>联系我们</strong></div>
+          <div class="contact-breadcrumb"><a href="/">首页</a><span>/</span><strong>联系我们</strong></div>
           <div class="contact-hero-grid">
             <div class="contact-hero-copy">
               <div class="contact-eyebrow">CONTACT 123PROXY</div>
@@ -76,7 +77,7 @@ export function renderContactMain({ icon }) {
           <aside class="contact-qr-panel">
             <div class="contact-channel-mark">${icon("message-circle-more")}<span>微信</span><em>专家直联</em></div>
             <a class="contact-qr-image" href="assets/contact-solutions-wechat.png" target="_blank" rel="noreferrer" aria-label="查看技术与企业方案微信二维码原图" data-google-ads-conversion="consultation" data-google-ads-channel="solutions_wechat">
-              <img src="assets/contact-solutions-wechat.png" alt="123Proxy 技术与企业方案微信二维码" width="182" height="157">
+              <img src="assets/contact-solutions-wechat.png" alt="123Proxy 技术与企业方案微信二维码" width="182" height="157" loading="lazy" decoding="async">
             </a>
             <h3>添加技术与企业方案微信</h3>
             <p>扫码添加后，请备注“公司或项目名称 + 咨询方向”。</p>
@@ -105,7 +106,7 @@ export function renderContactMain({ icon }) {
           <aside class="contact-qr-panel">
             <div class="contact-channel-mark">${icon("badge-check")}<span>企业微信</span><em>客服专员</em></div>
             <a class="contact-qr-image" href="assets/contact-service-wecom.png" target="_blank" rel="noreferrer" aria-label="查看 123Proxy 客服企业微信二维码原图" data-google-ads-conversion="trial" data-google-ads-requires-intent="trial" data-google-ads-channel="trial_wecom">
-              <img src="assets/contact-service-wecom.png" alt="123Proxy 客服企业微信二维码" width="205" height="184">
+              <img src="assets/contact-service-wecom.png" alt="123Proxy 客服企业微信二维码" width="205" height="184" loading="lazy" decoding="async">
             </a>
             <h3>添加客服企业微信</h3>
             <p>扫码添加后，请备注“账户名或手机号 + 办理事项”。</p>

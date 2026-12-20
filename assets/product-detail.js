@@ -27,8 +27,8 @@ const productPages = {
     pricingUrl: "pricing.html?product=tunnel",
     name: "隧道代理",
     eyebrow: "Scraping rotating proxy",
-    title: "双代理池，兼顾爬虫速度与住宅属性",
-    titleLines: ["双代理池，", "兼顾速度与住宅属性"],
+    title: "海外隧道代理，双池轮换不限流量",
+    titleLines: ["海外隧道代理，", "双池轮换不限流量"],
     lead: "固定隧道接入两类轮换代理池，默认全球随机出口；提取代理时也可选择粗粒度地区。混合池约 95% 住宅 IP + 5% 数据中心 IP，纯住宅池支持 SESSION。",
     points: ["爬虫混合池通常更快", "100% 纯住宅池", "纯住宅池支持 SESSION", "流量 / 线程两种方案"],
     visual: {
@@ -111,8 +111,8 @@ const productPages = {
     pricingUrl: "pricing.html?product=residential",
     name: "隧道住宅代理",
     eyebrow: "Geo-targeted residential proxy",
-    title: "8000万+ 住宅 IP，定位国家与地区",
-    titleLines: ["8000万+ 住宅 IP，", "定位国家与地区"],
+    title: "海外隧道住宅代理，8000万+ IP 地区定向",
+    titleLines: ["海外隧道住宅代理", "8000万+ IP 地区定向"],
     lead: "固定隧道接入 8000万+ 住宅 IP，覆盖 190+ 国家和地区；购买套餐时不选择地区，提取代理时指定国家或地区与 SESSION，仅按实际流量购买。",
     points: ["8000万+ 住宅代理 IP", "190+ 国家和地区", "国家 / 地区 + SESSION", "仅按流量购买"],
     visual: {
@@ -193,8 +193,8 @@ const productPages = {
     pricingUrl: "pricing.html?product=unlimited",
     name: "不限量动态住宅代理",
     eyebrow: "Unlimited residential ports",
-    title: "每端口不限流量，也不限并发",
-    titleLines: ["每端口不限流量，", "也不限并发"],
+    title: "不限量动态住宅代理，每端口不限流量并发",
+    titleLines: ["不限量动态住宅代理", "每端口不限流量并发"],
     lead: "真实 ISP 住宅出口按端口提供不限流量与不限并发。出口 IP 每 3–30 分钟固定轮转；购买时不选择地区，提取代理时按套餐统一设置，不能逐端口选择。",
     points: ["每端口不限流量", "每端口不限并发", "3–30 分钟固定轮转", "提取时设置套餐地区"],
     visual: {
@@ -275,8 +275,8 @@ const productPages = {
     pricingUrl: "pricing.html?product=static-datacenter",
     name: "长效静态代理",
     eyebrow: "Dedicated datacenter proxy",
-    title: "固定独享出口，保持长期任务稳定",
-    titleLines: ["固定独享出口，", "保持长期任务稳定"],
+    title: "长效静态代理 IP，69 国独享不限流量",
+    titleLines: ["长效静态代理 IP，", "69 国独享不限流量"],
     lead: "独享固定数据中心 IP，提供不限流量与稳定带宽，适合固定出口、长会话、目标系统来源 IP 白名单和企业系统连接。",
     points: ["独享固定 IP", "不限流量", "69 个支持地区", "不提供免费测试"],
     regionCodes: staticDatacenterRegions,
@@ -360,8 +360,8 @@ const productPages = {
     pricingUrl: "pricing.html?product=static-residential",
     name: "长效静态住宅代理",
     eyebrow: "Static ISP residential proxy",
-    title: "固定住宅 ISP，保持地区会话连续",
-    titleLines: ["固定住宅 ISP，", "保持地区会话连续"],
+    title: "长效静态住宅代理，69 国独享固定 ISP",
+    titleLines: ["长效静态住宅代理，", "69 国独享固定 ISP"],
     lead: "真实 ISP 网络的长效固定住宅 IP，兼顾住宅属性与静态出口稳定性，适合长期地区一致性、固定会话和关键业务访问。",
     points: ["真实住宅 ISP", "长效固定 IP", "69 个支持地区", "不提供免费测试"],
     regionCodes: staticResidentialRegions,
@@ -504,7 +504,7 @@ function productMegaMenu() {
           <span class="mega-label">Proxy products</span>
                   <strong>六类代理产品</strong>
                   <p>覆盖全球轮换、地区住宅、不限量端口和固定出口。</p>
-          <a href="index.html#products">查看全部代理产品${icon("arrow-right")}</a>
+          <a href="/#products">查看全部代理产品${icon("arrow-right")}</a>
         </div>
         <div class="mega-links">
           ${productList.map(([href, name, desc, itemIcon], index) => `
@@ -553,7 +553,7 @@ function headerMarkup() {
     </div>
     <header class="header">
       <nav class="container nav" aria-label="主导航">
-        <a class="brand" href="index.html" aria-label="123Proxy 首页">
+        <a class="brand" href="/" aria-label="123Proxy 首页">
           ${brandMarkup()}
         </a>
         <div class="nav-links">
@@ -905,7 +905,7 @@ function heroMarkup() {
     <section class="hero">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="hero-breadcrumb"><a href="index.html">首页</a><span>/</span><a href="index.html#products">代理产品</a><span>/</span><strong>${pageData.name}</strong></div>
+          <div class="hero-breadcrumb"><a href="/">首页</a><span>/</span><a href="/#products">代理产品</a><span>/</span><strong>${pageData.name}</strong></div>
           <div class="eyebrow">${pageData.eyebrow}</div>
           <h1>${(pageData.titleLines || [pageData.title]).map((line) => `<span class="hero-title-line">${line}</span>`).join("")}</h1>
           <p class="hero-lead">${pageData.lead}</p>
@@ -1335,7 +1335,7 @@ function residentialMainMarkup() {
 function focusedProductMainMarkup() {
   const configs = {
     unlimitedResidential: {
-      overviewTitle: ["每端口不限流量，", "也不限并发"],
+      overviewTitle: ["不限量住宅端口", "核心能力与边界"],
       boundary: {
         title: "端口能力与套餐设置",
         text: "每端口不限流量与并发；购买时不选择地区，提取代理时设置套餐地区和固定轮转周期。",
@@ -1786,7 +1786,7 @@ function footerMarkup() {
       <div class="container">
         <div class="footer-main">
           <div class="footer-brand">
-            <a class="brand" href="index.html">${brandMarkup()}</a>
+            <a class="brand" href="/">${brandMarkup()}</a>
             <p>面向爬虫工程师和 AI 数据团队的全球代理与爬虫基础设施。</p>
           </div>
           <div class="footer-col">
@@ -1796,6 +1796,8 @@ function footerMarkup() {
             <a href="unlimited-residential-proxy.html">不限量动态住宅</a>
             <a href="static-datacenter-proxy.html">长效静态代理</a>
             <a href="static-residential-proxy.html">长效静态住宅</a>
+            <a href="/locations/us-proxy/">美国代理 IP</a>
+            <a href="/locations/japan-proxy/">日本代理 IP</a>
           </div>
           <div class="footer-col">
             <h3>AI 数据方案</h3>
@@ -1812,12 +1814,16 @@ function footerMarkup() {
             <a href="/developers/#products">产品接入</a>
             <a href="/developers/#guides">工程实践指南</a>
             <a href="/developers/examples/">9 个完整代码案例</a>
+            <a href="/compare/unlimited-vs-traffic-proxy/">不限流量 vs 按流量</a>
+            <a href="/compare/tunnel-vs-residential-vs-static/">代理类型对比</a>
           </div>
           <div class="footer-col">
             <h3>公司与支持</h3>
             <a href="enterprise.html">企业服务</a>
             <a href="custom-proxy-pool.html">定制代理池</a>
               <a href="data-scraping-service.html">爬虫服务</a>
+            <a href="global-network.html">全球代理网络</a>
+            <a href="/locations/europe-america-proxy/">欧美代理 IP</a>
             <a href="contact.html">联系我们</a>
           </div>
         </div>

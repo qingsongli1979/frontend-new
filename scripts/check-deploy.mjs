@@ -47,8 +47,16 @@ const requiredFiles = [
   "dist/www/developers/examples/php-curl-proxy/index.html",
   "dist/www/assets/developer-docs.css",
   "dist/www/assets/developer-docs.js",
+  "dist/www/assets/seo-landing.css",
   "dist/www/assets/favicon.svg",
-  "dist/www/en/index.html",
+  "dist/www/locations/us-proxy/index.html",
+  "dist/www/locations/japan-proxy/index.html",
+  "dist/www/locations/uk-proxy/index.html",
+  "dist/www/locations/germany-proxy/index.html",
+  "dist/www/locations/singapore-proxy/index.html",
+  "dist/www/locations/europe-america-proxy/index.html",
+  "dist/www/compare/unlimited-vs-traffic-proxy/index.html",
+  "dist/www/compare/tunnel-vs-residential-vs-static/index.html",
   "dist/www/robots.txt",
   "dist/www/sitemap.xml",
   "dist/console/login.html",
@@ -107,14 +115,14 @@ const requiredFiles = [
 
 for (const file of requiredFiles) await expectFile(file);
 
-for (const comparisonPage of ["index-lite.html", "index-refined.html", "pricing-refined.html"]) {
-  let comparisonPresent = true;
+for (const removedPath of ["index-lite.html", "index-refined.html", "pricing-refined.html", "en"]) {
+  let removedPresent = true;
   try {
-    await stat(path.join(rootDir, "dist", "www", comparisonPage));
+    await stat(path.join(rootDir, "dist", "www", removedPath));
   } catch {
-    comparisonPresent = false;
+    removedPresent = false;
   }
-  expect(!comparisonPresent, `dist/www/${comparisonPage}: comparison page must not be deployed`);
+  expect(!removedPresent, `dist/www/${removedPath}: unpublished or retired path must not be deployed`);
 }
 
 const consoleLogin = await readFile(path.join(rootDir, "dist", "console", "login.html"), "utf8");
@@ -131,6 +139,11 @@ const nginxTemplate = await readFile(path.join(rootDir, "deploy", "nginx", "site
 const nginxConfig = await readFile(path.join(rootDir, "deploy", "nginx", "nginx.conf"), "utf8");
 for (const required of [
   "server_name www.123proxy.cn",
+  "server_name 123proxy.cn",
+  "return 301 https://www.123proxy.cn$request_uri;",
+  "location = /en/",
+  "location ~ ^/en/(.+)$",
+  "return 301 https://www.123proxy.cn/$1$is_args$args;",
   "server_name console.123proxy.cn",
   "server_name api.flashdata.dev",
   "server_name data.flashdata.dev",

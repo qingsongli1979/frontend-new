@@ -68,15 +68,17 @@ export const developerPages = {
     key: "home",
     output: "developers/index.html",
     route: "/developers/",
-    title: "开发者中心 | 123Proxy",
-    description: "123Proxy 开发者中心：快速接入代理网关，了解认证、地区、SESSION、轮转、提取 API 与代码示例。",
+    title: "代理 IP 开发者中心 - HTTP/SOCKS5/API 接入文档与代码示例 | 123Proxy",
+    keywords: "代理IP开发文档,海外代理接入教程,HTTP代理配置,SOCKS5代理接入,爬虫代理代码示例,123Proxy文档",
+    description: "123Proxy 开发者中心提供海外代理 IP 快速接入文档、5 类产品接入手册、并发/SESSION/407 工程实践指南及 Python/Scrapy/Playwright/Go 等 9 个可运行代码案例。",
     heading: "从一条 cURL 开始，接入全球代理网络"
   },
   gettingStarted: {
     key: "getting-started",
     output: "developers/getting-started/index.html",
     route: "/developers/getting-started/",
-    title: "5 分钟快速开始 | 123Proxy 开发者中心",
+    title: "海外代理 IP 5 分钟快速开始 - cURL/Python/SOCKS5 接入 | 123Proxy",
+    keywords: "代理IP快速开始,curl代理测试,python代理配置,HTTP代理认证,SOCKS5代理测试",
     description: "通过 123Proxy 控制台生成代理，使用 cURL 验证 HTTP(S) 或 SOCKS5，并接入 Python 爬虫程序。",
     heading: "5 分钟完成第一个代理请求"
   },
@@ -84,7 +86,8 @@ export const developerPages = {
     key: "tunnel",
     output: "developers/products/scraping-rotating-proxy/index.html",
     route: "/developers/products/scraping-rotating-proxy/",
-    title: "隧道代理接入手册 | 123Proxy 开发者中心",
+    title: "海外隧道代理接入手册 - 双池认证、SESSION 与并发配置 | 123Proxy",
+    keywords: "隧道代理接入,隧道代理配置,代理账密认证,IP白名单代理,纯住宅SESSION",
     description: "123Proxy 隧道代理接入手册：双代理池、全球随机、粗粒度地区、账密与白名单认证、SESSION 和代码示例。",
     heading: "隧道代理接入手册"
   },
@@ -92,7 +95,8 @@ export const developerPages = {
     key: "residential",
     output: "developers/products/residential-rotating-proxy/index.html",
     route: "/developers/products/residential-rotating-proxy/",
-    title: "隧道住宅代理接入手册 | 123Proxy 开发者中心",
+    title: "隧道住宅代理接入手册 - 国家码定向与 SESSION 鉴权格式 | 123Proxy",
+    keywords: "隧道住宅代理接入,海外住宅代理配置,国家码代理参数,粘性会话SESSION,动态住宅API",
     description: "123Proxy 隧道住宅代理接入手册：8000 万+住宅 IP、190+国家和地区、国家码、SESSION、账密与白名单认证。",
     heading: "隧道住宅代理接入手册"
   },
@@ -100,7 +104,8 @@ export const developerPages = {
     key: "unlimited",
     output: "developers/products/unlimited-residential-proxy/index.html",
     route: "/developers/products/unlimited-residential-proxy/",
-    title: "不限量动态住宅接入手册 | 123Proxy 开发者中心",
+    title: "不限量动态住宅接入手册 - 连续端口、套餐地区与轮转配置 | 123Proxy",
+    keywords: "不限量动态住宅接入,端口代理配置,不限并发住宅代理,定时轮转住宅IP",
     description: "123Proxy 不限量动态住宅接入手册：套餐连续端口、每端口不限流量与并发、套餐级地区和 3-30 分钟轮转。",
     heading: "不限量动态住宅接入手册"
   },
@@ -108,7 +113,8 @@ export const developerPages = {
     key: "static-datacenter",
     output: "developers/products/static-datacenter-proxy/index.html",
     route: "/developers/products/static-datacenter-proxy/",
-    title: "长效静态代理接入手册 | 123Proxy 开发者中心",
+    title: "长效静态代理接入手册 - 固定机房 IP 分配链接与 HTTP 认证 | 123Proxy",
+    keywords: "长效静态代理接入,固定数据中心IP提取,静态代理API,HTTP代理账密认证",
     description: "123Proxy 长效静态代理接入手册：生成固定数据中心 IP 分配链接、解析返回代理并通过账密认证接入。",
     heading: "长效静态代理接入手册"
   },
@@ -116,7 +122,8 @@ export const developerPages = {
     key: "static-residential",
     output: "developers/products/static-residential-proxy/index.html",
     route: "/developers/products/static-residential-proxy/",
-    title: "长效静态住宅接入手册 | 123Proxy 开发者中心",
+    title: "长效静态住宅接入手册 - 固定住宅 ISP IP 提取与配置 | 123Proxy",
+    keywords: "长效静态住宅接入,静态住宅ISP提取,固定住宅IP配置,独享住宅代理文档",
     description: "123Proxy 长效静态住宅接入手册：生成住宅 ISP IP 分配链接、解析返回代理并通过账密认证接入。",
     heading: "长效静态住宅接入手册"
   },
@@ -2050,7 +2057,7 @@ export function renderDeveloperDocument(page, { siteUrl, assetVersion }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="description" content="${escapeHtml(page.description)}">
+  <meta name="description" content="${escapeHtml(page.description)}">${page.keywords ? `\n  <meta name="keywords" content="${escapeHtml(page.keywords)}">` : ""}
   <title>${escapeHtml(page.title)}</title>
   <link rel="canonical" href="${siteUrl}${page.route}">
   <meta property="og:type" content="${page.key === "home" || (page.kind === "example" && page.exampleKey === "hub") ? "website" : "article"}">
@@ -2062,6 +2069,9 @@ export function renderDeveloperDocument(page, { siteUrl, assetVersion }) {
   <meta property="og:image" content="${siteUrl}/assets/original-123proxy-logo-final.jpg">
   ${page.key === "home" || (page.kind === "example" && page.exampleKey === "hub") ? "" : `<meta property="article:modified_time" content="${lastModifiedForRoute(page.route)}">`}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(page.title)}">
+  <meta name="twitter:description" content="${escapeHtml(page.description)}">
+  <meta name="twitter:image" content="${siteUrl}/assets/original-123proxy-logo-final.jpg">
   <link rel="stylesheet" href="/assets/product-detail.css?v=${assetVersion}">
   <link rel="stylesheet" href="/assets/developer-docs.css?v=${assetVersion}">
   <script type="application/ld+json">${structuredData(page, siteUrl)}</script>

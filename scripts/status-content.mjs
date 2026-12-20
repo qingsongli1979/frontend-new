@@ -180,8 +180,8 @@ function structuredData(page, siteUrl) {
 export const statusZh = {
   file: "status/index.html",
   route: "/status/",
-  title: "服务状态 | 123Proxy",
-  description: "查看 123Proxy 隧道代理、隧道住宅代理、不限量动态住宅、区域网关、网站、控制台与 API 的实时运行状态。"
+  title: "服务状态监测 - 代理网关与平台实时可用性 | 123Proxy",
+  description: "实时查看 123Proxy 隧道代理、隧道住宅代理、不限量动态住宅、欧美亚区域网关、官网、控制台与 API 的运行状态及 90 天可用率。"
 };
 
 export function renderStatusDocument(page, {
@@ -199,6 +199,7 @@ export function renderStatusDocument(page, {
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
+  <meta name="keywords" content="123Proxy服务状态,代理网关可用性,海外代理IP监控,代理运行状态">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="${siteUrl}${page.route}">
   <meta property="og:type" content="website">

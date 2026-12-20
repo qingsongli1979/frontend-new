@@ -5,25 +5,25 @@ import { lastModifiedForRoute, productSeoFacts, siteUrl } from "./seo-entities.m
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-const routePairs = [
-  ["/", "/en/"],
-  ["/high-bandwidth-proxy.html", "/en/high-bandwidth-proxy.html"],
-  ["/scraping-rotating-proxy.html", "/en/scraping-rotating-proxy.html"],
-  ["/residential-proxy.html", "/en/residential-proxy.html"],
-  ["/unlimited-residential-proxy.html", "/en/unlimited-residential-proxy.html"],
-  ["/static-datacenter-proxy.html", "/en/static-datacenter-proxy.html"],
-  ["/static-residential-proxy.html", "/en/static-residential-proxy.html"],
-  ["/ai-data.html", "/en/ai-data.html"],
-  ["/ai-video-proxy.html", "/en/ai-video-proxy.html"],
-  ["/ai-image-proxy.html", "/en/ai-image-proxy.html"],
-  ["/ai-github-proxy.html", "/en/ai-github-proxy.html"],
-  ["/ai-text-proxy.html", "/en/ai-text-proxy.html"],
-  ["/ai-youtube-api.html", "/en/ai-youtube-api.html"],
-  ["/enterprise.html", "/en/enterprise.html"],
-  ["/custom-proxy-pool.html", "/en/custom-proxy-pool.html"],
-  ["/data-scraping-service.html", "/en/data-scraping-service.html"],
-  ["/global-network.html", "/en/global-network.html"],
-  ["/pricing.html", "/en/pricing.html"]
+const chineseRoutes = [
+  "/",
+  "/high-bandwidth-proxy.html",
+  "/scraping-rotating-proxy.html",
+  "/residential-proxy.html",
+  "/unlimited-residential-proxy.html",
+  "/static-datacenter-proxy.html",
+  "/static-residential-proxy.html",
+  "/ai-data.html",
+  "/ai-video-proxy.html",
+  "/ai-image-proxy.html",
+  "/ai-github-proxy.html",
+  "/ai-text-proxy.html",
+  "/ai-youtube-api.html",
+  "/enterprise.html",
+  "/custom-proxy-pool.html",
+  "/data-scraping-service.html",
+  "/global-network.html",
+  "/pricing.html"
 ];
 
 const developerRoutes = [
@@ -48,6 +48,17 @@ const developerRoutes = [
   "/developers/examples/go-colly-proxy/",
   "/developers/examples/java-jsoup-proxy/",
   "/developers/examples/php-curl-proxy/"
+];
+
+const seoLandingRoutes = [
+  "/locations/us-proxy/",
+  "/locations/japan-proxy/",
+  "/locations/uk-proxy/",
+  "/locations/germany-proxy/",
+  "/locations/singapore-proxy/",
+  "/locations/europe-america-proxy/",
+  "/compare/unlimited-vs-traffic-proxy/",
+  "/compare/tunnel-vs-residential-vs-static/"
 ];
 
 const googleTagId = "GT-WF3B5LNX";
@@ -85,7 +96,6 @@ const developerExampleRoutes = new Set(developerExampleFacts.keys());
 
 function fileFromRoute(route) {
   if (route === "/") return "index.html";
-  if (route === "/en/") return path.join("en", "index.html");
   if (route.endsWith("/")) return path.join(...route.slice(1, -1).split("/"), "index.html");
   return route.slice(1).split("/").join(path.sep);
 }
@@ -99,38 +109,30 @@ function count(html, expression) {
 }
 
 const structuredProductRoutes = new Map(
-  Object.values(productSeoFacts).flatMap((fact) => [
-    [fact.path, fact],
-    [`/en${fact.path}`, fact]
-  ])
+  Object.values(productSeoFacts).map((fact) => [fact.path, fact])
 );
 
-async function checkPage(route, locale, zhRoute, enRoute) {
+async function checkPage(route) {
   const file = fileFromRoute(route);
   const html = await readFile(path.join(rootDir, file), "utf8");
   const canonical = `${siteUrl}${route}`;
-  const zhCanonical = `${siteUrl}${zhRoute}`;
-  const enCanonical = `${siteUrl}${enRoute}`;
-  const faviconPath = locale === "en" ? "../assets/favicon.svg" : "assets/favicon.svg";
 
-  expect(html.includes(`<html lang="${locale}">`), `${file}: incorrect html lang`);
+  expect(html.includes('<html lang="zh-CN">'), `${file}: incorrect html lang`);
   expect(html.includes("<h1"), `${file}: missing static H1`);
   expect(!html.includes('<div id="app"></div>'), `${file}: contains an empty client-rendered app`);
   expect(!html.includes("gw.123proxy.cn"), `${file}: obsolete high-bandwidth gateway detected`);
   expect(html.includes('href="/status/"'), `${file}: missing service status link`);
-  expect(html.includes(`<link rel="icon" type="image/svg+xml" href="${faviconPath}">`), `${file}: missing favicon`);
-  if (locale === "zh-CN") {
-    expect(!html.includes('class="utility-link language-link"'), `${file}: English header entry should remain hidden`);
-    expect(html.includes('href="/developers/#guides"'), `${file}: missing engineering guide mega-menu entry`);
-    expect(html.includes("9 个完整代码案例"), `${file}: missing current developer example count`);
-    expect(!html.includes('href="/developers/getting-started/#troubleshooting"'), `${file}: obsolete developer troubleshooting menu entry`);
-  }
+  expect(html.includes('<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">'), `${file}: missing favicon`);
+  expect(!html.includes('class="utility-link language-link"'), `${file}: English header entry should remain hidden`);
+  expect(html.includes('href="/developers/#guides"'), `${file}: missing engineering guide mega-menu entry`);
+  expect(html.includes("9 个完整代码案例"), `${file}: missing current developer example count`);
+  expect(!html.includes('href="/developers/getting-started/#troubleshooting"'), `${file}: obsolete developer troubleshooting menu entry`);
   expect(!html.includes("mailto:sales@123proxy.cn"), `${file}: direct sales email link bypasses contact routing`);
   expect(count(html, /rel="canonical"/g) === 1, `${file}: expected one canonical`);
   expect(html.includes(`<link rel="canonical" href="${canonical}">`), `${file}: incorrect canonical`);
-  expect(html.includes(`<link rel="alternate" hreflang="zh-CN" href="${zhCanonical}">`), `${file}: missing zh-CN alternate`);
-  expect(html.includes(`<link rel="alternate" hreflang="en" href="${enCanonical}">`), `${file}: missing en alternate`);
-  expect(html.includes(`<link rel="alternate" hreflang="x-default" href="${zhCanonical}">`), `${file}: incorrect x-default`);
+  expect(!html.includes('hreflang="en"'), `${file}: retired English alternate link detected`);
+  expect(!html.includes('rel="alternate"'), `${file}: unexpected alternate hreflang link detected`);
+  expect(html.includes('<meta name="keywords"'), `${file}: missing Chinese keywords meta tag`);
 
   const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   expect(schemaMatch, `${file}: missing JSON-LD`);
@@ -139,7 +141,7 @@ async function checkPage(route, locale, zhRoute, enRoute) {
   const organization = graph.find((item) => item["@type"] === "Organization");
   expect(organization?.description?.includes("爬虫工程师"), `${file}: Organization schema missing brand description`);
   expect(Array.isArray(organization?.contactPoint) && organization.contactPoint.length >= 2, `${file}: Organization schema missing contact routing`);
-    expect(organization?.knowsAbout?.includes("AI 爬虫代理"), `${file}: Organization schema missing GEO topics`);
+  expect(organization?.knowsAbout?.includes("AI 爬虫代理"), `${file}: Organization schema missing GEO topics`);
   const productFact = structuredProductRoutes.get(route);
   if (productFact) {
     const service = graph.find((item) => item["@type"] === "Service");
@@ -155,9 +157,8 @@ async function checkPage(route, locale, zhRoute, enRoute) {
   }
 }
 
-for (const [zhRoute, enRoute] of routePairs) {
-  await checkPage(zhRoute, "zh-CN", zhRoute, enRoute);
-  await checkPage(enRoute, "en", zhRoute, enRoute);
+for (const route of chineseRoutes) {
+  await checkPage(route);
 }
 
 for (const route of developerRoutes) {
@@ -232,7 +233,27 @@ for (const route of developerRoutes) {
   }
 }
 
-for (const route of [...routePairs.flat(), "/status/", "/contact.html", ...developerRoutes]) {
+for (const route of seoLandingRoutes) {
+  const file = fileFromRoute(route);
+  const html = await readFile(path.join(rootDir, file), "utf8");
+  expect(html.includes('<html lang="zh-CN">'), `${file}: incorrect html lang`);
+  expect(html.includes("<h1"), `${file}: missing static H1`);
+  expect(html.includes('<meta name="keywords"'), `${file}: missing keywords meta tag`);
+  expect(html.includes('<meta name="robots" content="index,follow,max-image-preview:large">'), `${file}: missing index policy`);
+  expect(html.includes(`<link rel="canonical" href="${siteUrl}${route}">`), `${file}: incorrect canonical`);
+  expect(!html.includes('hreflang="en"'), `${file}: unexpected English hreflang`);
+  expect(html.includes('/assets/seo-landing.css'), `${file}: missing seo-landing stylesheet`);
+  expect(!html.includes('href="index.html"'), `${file}: non-canonical index.html link detected`);
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  expect(schemaMatch, `${file}: missing JSON-LD`);
+  const schema = JSON.parse(schemaMatch[1]);
+  const graph = Array.isArray(schema["@graph"]) ? schema["@graph"] : [];
+  expect(graph.some((item) => item["@type"] === "Organization"), `${file}: missing Organization schema`);
+  expect(graph.some((item) => item["@type"] === "BreadcrumbList"), `${file}: missing BreadcrumbList schema`);
+  expect(graph.some((item) => item["@type"] === "FAQPage"), `${file}: missing FAQPage schema`);
+}
+
+for (const route of [...chineseRoutes, "/status/", "/contact.html", ...developerRoutes, ...seoLandingRoutes]) {
   const file = fileFromRoute(route);
   const html = await readFile(path.join(rootDir, file), "utf8");
   expect(
@@ -509,14 +530,12 @@ for (const [route, priceHref, exampleHref, consoleHref] of productLinkClosure) {
 }
 
 const sitemap = await readFile(path.join(rootDir, "sitemap.xml"), "utf8");
-expect(count(sitemap, /<loc>/g) === routePairs.length * 2 + developerRoutes.length + 2, "sitemap.xml: incorrect URL count");
-for (const [zhRoute, enRoute] of routePairs) {
+expect(count(sitemap, /<loc>/g) === chineseRoutes.length + developerRoutes.length + seoLandingRoutes.length + 2, "sitemap.xml: incorrect URL count");
+for (const zhRoute of chineseRoutes) {
   expect(sitemap.includes(`<loc>${siteUrl}${zhRoute}</loc>`), `sitemap.xml: missing ${zhRoute}`);
-  expect(sitemap.includes(`<loc>${siteUrl}${enRoute}</loc>`), `sitemap.xml: missing ${enRoute}`);
   expect(sitemap.includes(`<loc>${siteUrl}${zhRoute}</loc>\n    <lastmod>${lastModifiedForRoute(zhRoute)}</lastmod>`), `sitemap.xml: incorrect lastmod for ${zhRoute}`);
-  expect(sitemap.includes(`<loc>${siteUrl}${enRoute}</loc>\n    <lastmod>${lastModifiedForRoute(enRoute)}</lastmod>`), `sitemap.xml: incorrect lastmod for ${enRoute}`);
 }
-for (const route of developerRoutes) {
+for (const route of [...developerRoutes, ...seoLandingRoutes]) {
   expect(sitemap.includes(`<loc>${siteUrl}${route}</loc>`), `sitemap.xml: missing ${route}`);
   expect(sitemap.includes(`<loc>${siteUrl}${route}</loc>\n    <lastmod>${lastModifiedForRoute(route)}</lastmod>`), `sitemap.xml: incorrect lastmod for ${route}`);
 }
@@ -524,7 +543,8 @@ expect(sitemap.includes(`<loc>${siteUrl}/status/</loc>`), "sitemap.xml: missing 
 expect(sitemap.includes(`<loc>${siteUrl}/contact.html</loc>`), "sitemap.xml: missing /contact.html");
 expect(sitemap.includes(`<loc>${siteUrl}/status/</loc>\n    <lastmod>${lastModifiedForRoute("/status/")}</lastmod>`), "sitemap.xml: incorrect lastmod for /status/");
 expect(sitemap.includes(`<loc>${siteUrl}/contact.html</loc>\n    <lastmod>${lastModifiedForRoute("/contact.html")}</lastmod>`), "sitemap.xml: incorrect lastmod for /contact.html");
-expect(!sitemap.includes("/en/developers/"), "sitemap.xml: unpublished English documentation detected");
+expect(!sitemap.includes("/en/"), "sitemap.xml: retired English routes detected");
+expect(!sitemap.includes("hreflang"), "sitemap.xml: unexpected hreflang alternate links detected");
 
 const robots = await readFile(path.join(rootDir, "robots.txt"), "utf8");
 expect(robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`), "robots.txt: missing sitemap URL");
@@ -568,7 +588,7 @@ const refinedProductDescriptions = [
   "固定住宅出口，兼顾身份与稳定性"
 ];
 
-for (const [zhRoute, enRoute] of routePairs) {
+for (const zhRoute of chineseRoutes) {
   const file = fileFromRoute(zhRoute);
   const html = await readFile(path.join(rootDir, file), "utf8");
   expect(
@@ -576,13 +596,6 @@ for (const [zhRoute, enRoute] of routePairs) {
     `${file}: stale visual refinement asset version`
   );
   expect(html.includes("site-refined"), `${file}: missing refined production class`);
-
-  const englishFile = fileFromRoute(enRoute);
-  const englishHtml = await readFile(path.join(rootDir, englishFile), "utf8");
-  expect(
-    englishHtml.includes("assets/product-detail.css?v=20260813-05"),
-    `${englishFile}: stale public layout asset version`
-  );
 }
 
 const unlimitedProductPage = await readFile(path.join(rootDir, "unlimited-residential-proxy.html"), "utf8");
@@ -595,8 +608,12 @@ expect(codeSolutionPage.includes("公开代码同步任务"), "ai-github-proxy.h
 const pricingPage = await readFile(path.join(rootDir, "pricing.html"), "utf8");
 expect(pricingPage.includes('class="pricing-refined site-refined"'), "pricing.html: refined pricing class missing");
 expect(pricingPage.includes('assets/pricing.js?v=20260823-01'), "pricing.html: pricing asset cache version is stale");
-const englishPricingPage = await readFile(path.join(rootDir, "en", "pricing.html"), "utf8");
-expect(englishPricingPage.includes('../assets/pricing.js?v=20260823-01'), "en/pricing.html: pricing asset cache version is stale");
+expect(pricingPage.includes('href="/compare/unlimited-vs-traffic-proxy/"'), "pricing.html: missing billing comparison link");
+expect(pricingPage.includes('href="/compare/tunnel-vs-residential-vs-static/"'), "pricing.html: missing product comparison link");
+const globalNetworkPage = await readFile(path.join(rootDir, "global-network.html"), "utf8");
+for (const locationRoute of seoLandingRoutes.filter((route) => route.startsWith("/locations/"))) {
+  expect(globalNetworkPage.includes(`href="${locationRoute}"`), `global-network.html: missing location link ${locationRoute}`);
+}
 for (const description of refinedProductDescriptions) {
   expect(homepage.includes(description), `index.html: missing canonical product menu copy: ${description}`);
   expect(pricingPage.includes(description), `pricing.html: product menu copy differs from homepage: ${description}`);
@@ -697,8 +714,9 @@ for (const [file, pageMarker, formId] of authRoutes) {
 
 const documentationLinkFiles = [
   ...new Set([
-    ...routePairs.flatMap(([zhRoute, enRoute]) => [fileFromRoute(zhRoute), fileFromRoute(enRoute)]),
+    ...chineseRoutes.map(fileFromRoute),
     ...developerRoutes.map(fileFromRoute),
+    ...seoLandingRoutes.map(fileFromRoute),
     statusFile,
     "index-lite.html",
     path.join("console", "login.html"),
@@ -816,4 +834,4 @@ for (const script of [productStaticJs, productDetailJs, homepage, highBandwidthP
   expect(script.includes('classList.remove("is-hover-open"), 240'), "public mega menu close delay is missing");
 }
 
-console.log(`Static audit passed: ${routePairs.length * 2} public routes, 4 console auth routes, 1 agency manager, 1 public agreement, 1 legacy redirect, 1 noindex comparison page, metadata, JSON-LD, sitemap.xml, robots.txt`);
+console.log(`Static audit passed: ${chineseRoutes.length} Chinese public routes, ${seoLandingRoutes.length} SEO landing routes, 4 console auth routes, 1 agency manager, 1 public agreement, 1 legacy redirect, 1 noindex comparison page, metadata, JSON-LD, sitemap.xml, robots.txt`);

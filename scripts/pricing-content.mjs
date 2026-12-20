@@ -4,10 +4,11 @@ export const pricingZh = {
   zhFile: "pricing.html",
   name: "代理产品价格",
   serviceType: "代理产品定价",
-  title: "代理IP价格与免费测试 - 5类标准代理产品 | 123Proxy",
-  description: "查看 123Proxy 隧道代理、隧道住宅代理、不限量动态住宅、长效静态代理和长效静态住宅代理的实时价格、免费测试与购买条件。",
+  title: "海外代理IP价格与免费测试 - 住宅¥3/GB起与不限流量套餐 | 123Proxy",
+  keywords: "海外代理IP价格,代理IP收费标准,海外代理IP免费测试,不限流量代理价格,住宅代理多少钱",
+  description: "查看 123Proxy 5 类海外代理 IP 实时价格与免费测试：按流量住宅 ¥3/GB 起、并发隧道 ¥270/月起、不限量住宅 ¥600/月起、独享静态 ¥40/月起，享多月折扣及企业高带宽定制报价。",
   eyebrow: "PRICING & FREE TRIAL",
-  heading: "代理价格与免费测试",
+  heading: "海外代理 IP 价格与免费测试",
   lead: "五类标准代理产品实时计价；三类动态产品提供免费测试，两类静态产品直接购买付费套餐。",
   apiLoading: "正在获取实时价格",
   apiNote: "付费价格实时更新，免费测试条件按产品显示。",
@@ -170,7 +171,7 @@ export function renderPricingMain(page, { icon, escapeHtml, locale }) {
     <main class="pricing-main">
       <section class="pricing-workspace" id="configurator">
         <div class="container">
-          <div class="pricing-breadcrumb"><a href="index.html">${labels.home}</a><span>/</span><strong>${labels.current}</strong></div>
+          <div class="pricing-breadcrumb"><a href="/">${labels.home}</a><span>/</span><strong>${labels.current}</strong></div>
 
           <header class="pricing-focus-head">
             <div>
@@ -287,6 +288,13 @@ export function renderPricingMain(page, { icon, escapeHtml, locale }) {
             </table>
           </div>
           <p class="pricing-comparison-note">${isEnglish ? "Customer service confirms trial eligibility. Location inventory and paid-plan availability remain live in the console." : "免费测试资格与开通方式由客服专员确认；地区库存与付费套餐仍以控制台实时信息为准。"}</p>
+          ${!isEnglish ? `
+          <div class="pricing-guide-links">
+            <a class="pricing-guide-link" href="/compare/unlimited-vs-traffic-proxy/">不限流量代理 vs 按流量代理怎么选${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/compare/tunnel-vs-residential-vs-static/">隧道代理 vs 动态住宅 vs 长效静态区别${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/locations/us-proxy/">美国代理 IP 方案${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/locations/europe-america-proxy/">欧美不限流量代理方案${icon("arrow-right")}</a>
+          </div>` : ""}
         </div>
       </section>
 
