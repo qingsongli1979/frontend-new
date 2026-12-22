@@ -4,10 +4,11 @@ export const seoOrganization = {
   "@type": "Organization",
   "@id": `${siteUrl}/#organization`,
   name: "123Proxy",
+  alternateName: ["123Proxy", "123代理"],
   url: `${siteUrl}/`,
   email: "sales@123proxy.cn",
   logo: `${siteUrl}/assets/original-123proxy-logo-final.jpg`,
-  description: "123Proxy 面向爬虫工程师和 AI 数据团队提供海外代理 IP、住宅代理、静态代理与高带宽爬虫代理基础设施。",
+  description: "123Proxy 面向爬虫工程师和 AI 数据团队提供不限流量海外代理 IP、全球住宅代理、长效静态代理与 10Gbps+ 高带宽爬虫代理基础设施，支持国内企业对公付款与开票。",
   areaServed: "Worldwide",
   contactPoint: [
     {
@@ -25,13 +26,18 @@ export const seoOrganization = {
   ],
   knowsAbout: [
     "海外代理 IP",
+    "不限流量代理 IP",
     "住宅代理",
     "隧道代理",
+    "不限量动态住宅代理",
     "静态代理",
+    "长效静态住宅 ISP",
     "高带宽代理 IP",
     "AI 爬虫代理",
     "网页爬虫代理",
-    "数据抓取代理"
+    "数据抓取代理",
+    "SOCKS5 代理",
+    "HTTP 代理"
   ]
 };
 
@@ -49,7 +55,13 @@ export const productSeoFacts = {
       ["总网络能力", "200Gbps+"],
       ["流量方式", "不限流量"],
       ["代理池", "可按目标站点和任务定制"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      description: "按目标站点、带宽与周期项目制报价（单项目 10Gbps+ 不限流量），实际以方案评估为准",
+      url: `${siteUrl}/contact.html#solutions`
+    }
   },
   tunnel: {
     key: "tunnel",
@@ -65,7 +77,18 @@ export const productSeoFacts = {
       ["默认地区", "全球随机"],
       ["代理池", "爬虫混合池约 95% 住宅 IP + 5% 数据中心 IP；纯住宅池为 100% 住宅 IP"],
       ["计费方式", "按流量或按并发线程"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "270",
+        priceCurrency: "CNY"
+      },
+      description: "按并发线程不限流量 ¥270/月起（5 并发线程起，亦支持短期套餐），或按流量低至 ¥3/GB；支持免费测试，实时报价以价格页为准",
+      url: `${siteUrl}/pricing.html?product=tunnel`
+    }
   },
   residential: {
     key: "residential",
@@ -81,7 +104,18 @@ export const productSeoFacts = {
       ["住宅代理池", "8000万+"],
       ["覆盖范围", "190+ 国家和地区"],
       ["计费方式", "仅按流量"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "20",
+        priceCurrency: "CNY"
+      },
+      description: "仅按实际传输流量计费，1GB ¥20/月起（大流量档位低至 ¥3/GB）；支持 200MB 免费测试，实时报价以价格页为准",
+      url: `${siteUrl}/pricing.html?product=residential`
+    }
   },
   unlimitedResidential: {
     key: "unlimitedResidential",
@@ -97,7 +131,18 @@ export const productSeoFacts = {
       ["端口能力", "每端口不限流量与并发"],
       ["轮转周期", "3–30 分钟"],
       ["地区设置", "提取代理时按套餐统一设置"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "600",
+        priceCurrency: "CNY"
+      },
+      description: "按端口与周期计费，每端口不限流量与并发，5 端口 ¥600/月起；支持 5 端口 2 小时免费测试，实时报价以价格页为准",
+      url: `${siteUrl}/pricing.html?product=unlimited`
+    }
   },
   staticDatacenter: {
     key: "staticDatacenter",
@@ -113,7 +158,18 @@ export const productSeoFacts = {
       ["流量方式", "方案内不限流量"],
       ["白名单模式", "不支持 123Proxy 套餐 IP 白名单认证"],
       ["免费测试", "不提供"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "40",
+        priceCurrency: "CNY"
+      },
+      description: "独享固定数据中心 IP 不限流量，1 IP ¥40/月起（批量低至 ¥20/IP）；不提供免费测试，实时报价以价格页为准",
+      url: `${siteUrl}/pricing.html?product=static-datacenter`
+    }
   },
   staticResidential: {
     key: "staticResidential",
@@ -129,7 +185,18 @@ export const productSeoFacts = {
       ["覆盖范围", "69 个国家和地区"],
       ["流量方式", "方案内不限流量"],
       ["免费测试", "不提供"]
-    ]
+    ],
+    offers: {
+      "@type": "Offer",
+      priceCurrency: "CNY",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: "80",
+        priceCurrency: "CNY"
+      },
+      description: "独享固定真实住宅 ISP IP 不限流量，1 IP ¥80/月起（批量低至 ¥40/IP）；不提供免费测试，实时报价以价格页为准",
+      url: `${siteUrl}/pricing.html?product=static-residential`
+    }
   }
 };
 
@@ -138,56 +205,77 @@ const productFactsByPath = new Map(
 );
 
 const routeLastmod = {
-  "/": "2026-12-21",
-  "/high-bandwidth-proxy.html": "2026-12-21",
-  "/scraping-rotating-proxy.html": "2026-12-21",
-  "/residential-proxy.html": "2026-12-21",
-  "/unlimited-residential-proxy.html": "2026-12-21",
-  "/static-datacenter-proxy.html": "2026-12-21",
-  "/static-residential-proxy.html": "2026-12-21",
-  "/ai-data.html": "2026-12-21",
-  "/ai-video-proxy.html": "2026-12-21",
-  "/ai-image-proxy.html": "2026-12-21",
-  "/ai-github-proxy.html": "2026-12-21",
-  "/ai-text-proxy.html": "2026-12-21",
-  "/ai-youtube-api.html": "2026-12-21",
-  "/enterprise.html": "2026-12-21",
-  "/custom-proxy-pool.html": "2026-12-21",
-  "/data-scraping-service.html": "2026-12-21",
-  "/global-network.html": "2026-12-21",
-  "/pricing.html": "2026-12-21",
-  "/status/": "2026-12-21",
-  "/contact.html": "2026-12-21",
-  "/developers/": "2026-12-21",
-  "/developers/getting-started/": "2026-12-21",
-  "/developers/products/scraping-rotating-proxy/": "2026-12-21",
-  "/developers/products/residential-rotating-proxy/": "2026-12-21",
-  "/developers/products/unlimited-residential-proxy/": "2026-12-21",
-  "/developers/products/static-datacenter-proxy/": "2026-12-21",
-  "/developers/products/static-residential-proxy/": "2026-12-21",
-  "/developers/guides/concurrency-qps-performance/": "2026-12-21",
-  "/developers/guides/session-geo-rotation/": "2026-12-21",
-  "/developers/guides/proxy-errors-retries/": "2026-12-21",
-  "/developers/guides/proxy-product-selection/": "2026-12-21",
-  "/developers/examples/": "2026-12-21",
-  "/developers/examples/python-requests-proxy/": "2026-12-21",
-  "/developers/examples/scrapy-proxy/": "2026-12-21",
-  "/developers/examples/playwright-proxy/": "2026-12-21",
-  "/developers/examples/selenium-proxy/": "2026-12-21",
-  "/developers/examples/puppeteer-proxy/": "2026-12-21",
-  "/developers/examples/nodejs-axios-proxy/": "2026-12-21",
-  "/developers/examples/go-colly-proxy/": "2026-12-21",
-  "/developers/examples/java-jsoup-proxy/": "2026-12-21",
-  "/developers/examples/php-curl-proxy/": "2026-12-21",
-  "/locations/us-proxy/": "2026-12-21",
-  "/locations/japan-proxy/": "2026-12-21",
-  "/locations/uk-proxy/": "2026-12-21",
-  "/locations/germany-proxy/": "2026-12-21",
-  "/locations/singapore-proxy/": "2026-12-21",
-  "/locations/europe-america-proxy/": "2026-12-21",
-  "/compare/unlimited-vs-traffic-proxy/": "2026-12-21",
-  "/compare/tunnel-vs-residential-vs-static/": "2026-12-21"
+  "/": "2026-12-22",
+  "/high-bandwidth-proxy.html": "2026-12-22",
+  "/scraping-rotating-proxy.html": "2026-12-22",
+  "/residential-proxy.html": "2026-12-22",
+  "/unlimited-residential-proxy.html": "2026-12-22",
+  "/static-datacenter-proxy.html": "2026-12-22",
+  "/static-residential-proxy.html": "2026-12-22",
+  "/ai-data.html": "2026-12-22",
+  "/ai-video-proxy.html": "2026-12-22",
+  "/ai-image-proxy.html": "2026-12-22",
+  "/ai-github-proxy.html": "2026-12-22",
+  "/ai-text-proxy.html": "2026-12-22",
+  "/ai-youtube-api.html": "2026-12-22",
+  "/enterprise.html": "2026-12-22",
+  "/custom-proxy-pool.html": "2026-12-22",
+  "/data-scraping-service.html": "2026-12-22",
+  "/global-network.html": "2026-12-22",
+  "/pricing.html": "2026-12-22",
+  "/status/": "2026-12-22",
+  "/contact.html": "2026-12-22",
+  "/developers/": "2026-12-22",
+  "/developers/getting-started/": "2026-12-22",
+  "/developers/products/scraping-rotating-proxy/": "2026-12-22",
+  "/developers/products/residential-rotating-proxy/": "2026-12-22",
+  "/developers/products/unlimited-residential-proxy/": "2026-12-22",
+  "/developers/products/static-datacenter-proxy/": "2026-12-22",
+  "/developers/products/static-residential-proxy/": "2026-12-22",
+  "/developers/guides/concurrency-qps-performance/": "2026-12-22",
+  "/developers/guides/session-geo-rotation/": "2026-12-22",
+  "/developers/guides/proxy-errors-retries/": "2026-12-22",
+  "/developers/guides/proxy-product-selection/": "2026-12-22",
+  "/developers/examples/": "2026-12-22",
+  "/developers/examples/python-requests-proxy/": "2026-12-22",
+  "/developers/examples/scrapy-proxy/": "2026-12-22",
+  "/developers/examples/playwright-proxy/": "2026-12-22",
+  "/developers/examples/selenium-proxy/": "2026-12-22",
+  "/developers/examples/puppeteer-proxy/": "2026-12-22",
+  "/developers/examples/nodejs-axios-proxy/": "2026-12-22",
+  "/developers/examples/go-colly-proxy/": "2026-12-22",
+  "/developers/examples/java-jsoup-proxy/": "2026-12-22",
+  "/developers/examples/php-curl-proxy/": "2026-12-22",
+  "/locations/us-proxy/": "2026-12-22",
+  "/locations/japan-proxy/": "2026-12-22",
+  "/locations/uk-proxy/": "2026-12-22",
+  "/locations/germany-proxy/": "2026-12-22",
+  "/locations/singapore-proxy/": "2026-12-22",
+  "/locations/europe-america-proxy/": "2026-12-22",
+  "/compare/unlimited-vs-traffic-proxy/": "2026-12-22",
+  "/compare/tunnel-vs-residential-vs-static/": "2026-12-22"
 };
+
+export function offerCatalogForProducts() {
+  return {
+    "@type": "OfferCatalog",
+    name: "123Proxy 海外代理 IP 产品目录",
+    itemListElement: Object.values(productSeoFacts).map((fact) => ({
+      "@type": "Offer",
+      url: fact.offers?.url || `${siteUrl}${fact.path}`,
+      priceCurrency: "CNY",
+      ...(fact.offers?.priceSpecification ? { priceSpecification: fact.offers.priceSpecification } : {}),
+      itemOffered: {
+        "@type": "Service",
+        "@id": `${siteUrl}${fact.path}#service`,
+        name: fact.name,
+        serviceType: fact.serviceType,
+        url: `${siteUrl}${fact.path}`,
+        description: fact.description
+      }
+    }))
+  };
+}
 
 export function productSeoFactForPath(pathname) {
   return productFactsByPath.get(pathname) || null;

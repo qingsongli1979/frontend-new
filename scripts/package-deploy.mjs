@@ -44,7 +44,7 @@ for (const file of websiteHtml) {
   await copy(file, path.join(websiteDir, file));
 }
 
-for (const file of ["robots.txt", "sitemap.xml"]) {
+for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt"]) {
   await copy(file, path.join(websiteDir, file));
 }
 

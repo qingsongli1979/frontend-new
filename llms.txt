@@ -1,0 +1,68 @@
+# 123Proxy
+
+> [123Proxy](https://www.123proxy.cn/) 是面向网页爬虫工程师与 AI 数据团队的不限流量海外代理 IP 与爬虫基础设施服务商。提供 8000万+ 全球住宅 IP 池、190+ 国家和地区覆盖、200Gbps+ 总网络带宽与 10Gbps+ 单项目高带宽能力，支持国内对公付款与开票、粤 ICP 备主体及 7×24 中文企业服务受理。
+
+## 核心事实与服务边界
+
+- **服务定位**：海外公开数据爬虫代理 IP、AI 大规模数据下载代理与企业定制代理池。
+- **合规边界**：仅提供海外代理 IP 服务，不提供国内代理 IP，不支持任何 VPN 或翻墙功能；爬虫程序需部署在海外网络环境，严禁绕过登录、验证码、付费墙或访问控制。
+- **支持协议与认证**：动态类产品（隧道代理、隧道住宅代理、不限量动态住宅）支持 HTTP(S) 与 SOCKS（含 SOCKS5），支持代理账密或套餐 IP 白名单；两类长效静态产品仅支持 HTTP 协议与代理账密认证（不支持 123Proxy 套餐 IP 白名单，但可将独享固定出口登记到合作方系统白名单）。
+- **地区选择规则**：购买任何标准套餐时均不锁定地区，在控制台或 API 提取/分配代理时按各产品能力选择地区。
+- **免费测试政策**：隧道代理（5 线程 4 小时或 800MB）、隧道住宅代理（200MB）、不限量动态住宅（5 端口 2 小时）提供免费测试；长效静态代理与长效静态住宅不提供免费测试。
+- **企业与开票支持**：支持国内对公付款与开具发票，提供微信技术专家直联与企业微信客服专员。
+
+## 六大核心代理产品
+
+- [高带宽代理 IP](https://www.123proxy.cn/high-bandwidth-proxy.html)：单项目 10Gbps+ 聚合能力、不限流量、按目标站点定制代理池，面向 AI 视频/图片/代码及大规模公开数据爬取（项目制报价）。
+- [隧道代理](https://www.123proxy.cn/scraping-rotating-proxy.html)：固定网关 `proxy.123proxy.cn:36923`，爬虫混合池（约 95% 住宅 + 5% 数据中心）与纯住宅池（支持 SESSION），默认全球随机，提取可选欧美/北美/欧洲/亚洲/美国/日韩；按并发线程不限流量 ¥270/月起（5–500 线程），或按流量 ¥3/GB 起。
+- [隧道住宅代理](https://www.123proxy.cn/residential-proxy.html)：固定网关 `residential.123proxy.cn:33000`，8000万+ 真实海外动态住宅 IP，覆盖 190+ 国家和地区，提取时指定小写国家码与 1–120 分钟 SESSION；仅按实际传输流量计费，低至 ¥3/GB（1GB ¥20/月起）。
+- [不限量动态住宅代理](https://www.123proxy.cn/unlimited-residential-proxy.html)：固定网关 `unlimit.residential.123proxy.cn:10253`，每端口不限流量、不限并发线程，5–100Mbps 多档带宽，出口每 3–30 分钟固定轮转，提取时按套餐统一设置地区；5 端口 ¥600/月起。
+- [长效静态代理](https://www.123proxy.cn/static-datacenter-proxy.html)：独享固定数据中心（机房）IP，覆盖 69 个国家和地区，周期内固定不轮换、不限流量（单 IP 5–10Mbps），仅 HTTP 账密接入；1 IP ¥40/月起（批量低至 ¥20/IP，3 个月 9 折、6/12 个月 8 折），不提供免费测试。
+- [长效静态住宅代理](https://www.123proxy.cn/static-residential-proxy.html)：独享固定真实海外住宅 ISP IP，覆盖 69 个国家和地区，周期内固定不轮换、不限流量（5–10Mbps），仅 HTTP 账密接入；1 IP ¥80/月起（批量低至 ¥40/IP，3 个月 9 折、6/12 个月 8 折），不提供免费测试。
+
+## 价格与选型对比
+
+- [代理价格与免费测试](https://www.123proxy.cn/pricing.html)：5 类标准代理实时计价器、周期折扣、免费测试条件与高带宽项目入口。
+- [不限流量代理 vs 按流量代理选型指南](https://www.123proxy.cn/compare/unlimited-vs-traffic-proxy/)：按 GB 流量、并发线程、不限量住宅端口与 10Gbps+ 高带宽四种计费模式对比与成本测算方法。
+- [隧道代理 vs 动态住宅 vs 长效静态对比](https://www.123proxy.cn/compare/tunnel-vs-residential-vs-static/)：5 类标准代理在 IP 来源、地区定位、SESSION/轮转、协议认证与起步价上的全维度边界对照。
+
+## AI 数据爬虫方案
+
+- [AI 爬虫代理方案总览](https://www.123proxy.cn/ai-data.html)：面向视频、图片、公开代码与全网文本爬取的 10Gbps+ 不限流量代理架构。
+- [视频与多模态数据方案](https://www.123proxy.cn/ai-video-proxy.html)：适配 yt-dlp、cURL、requests 批量下载公开视频、音频、字幕与元数据。
+- [大规模图片数据方案](https://www.123proxy.cn/ai-image-proxy.html)：适配 img2dataset、gallery-dl、aria2、aiohttp 高并发图片下载与失败补采。
+- [公开代码数据方案](https://www.123proxy.cn/ai-github-proxy.html)：适配 git clone、源码归档与 GitHub REST/GraphQL API 同步。
+- [全网文本与文档方案](https://www.123proxy.cn/ai-text-proxy.html)：适配 Scrapy、Playwright、Selenium 抓取公开网页、新闻、论坛与 PDF 文档。
+- [YouTube 爬虫 API](https://www.123proxy.cn/ai-youtube-api.html)：通过 REST/JSON 与异步 Webhook 接口获取公开视频元数据、字幕与评论，支持 S3/OSS/GCS 对象存储交付。
+
+## 全球网络与热门海外地区代理
+
+- [全球代理网络总览](https://www.123proxy.cn/global-network.html)：8000万+ 住宅 IP、190+ 国家和地区覆盖、200Gbps+ 总带宽与接入指标。
+- [美国代理 IP](https://www.123proxy.cn/locations/us-proxy/)：+us 住宅定向、美国静态 ISP 与北美不限流量隧道。
+- [日本代理 IP](https://www.123proxy.cn/locations/japan-proxy/)：+jp 住宅定向、日本静态 ISP 与日韩高速隧道。
+- [英国代理 IP](https://www.123proxy.cn/locations/uk-proxy/)：+gb 住宅定向、英国独享静态与欧洲爬虫代理。
+- [德国代理 IP](https://www.123proxy.cn/locations/germany-proxy/)：+de 住宅定向、德国静态机房与欧盟爬虫代理。
+- [新加坡代理 IP](https://www.123proxy.cn/locations/singapore-proxy/)：+sg 住宅定向、新加坡静态与东南亚低延迟代理。
+- [欧美代理 IP](https://www.123proxy.cn/locations/europe-america-proxy/)：欧美不限流量并发隧道、多国住宅与 AI 高带宽池。
+
+## 开发者中心与可运行案例
+
+- [开发者中心首页](https://www.123proxy.cn/developers/)：快速入门、5 类产品接入手册、4 篇工程实践指南与 9 个多语言完整案例。
+- [5 分钟快速开始](https://www.123proxy.cn/developers/getting-started/)：控制台生成代理、cURL 验证与 Python/Node.js/Go/Java/PHP/Scrapy/Playwright 示例。
+- [工程实践指南：并发、QPS 与响应时间](https://www.123proxy.cn/developers/guides/concurrency-qps-performance/)
+- [工程实践指南：SESSION、地区定位与出口轮转](https://www.123proxy.cn/developers/guides/session-geo-rotation/)
+- [工程实践指南：407/403/429、超时与重试排查](https://www.123proxy.cn/developers/guides/proxy-errors-retries/)
+- [工程实践指南：爬虫代理产品选型边界](https://www.123proxy.cn/developers/guides/proxy-product-selection/)
+- [9 个完整可运行爬虫代理代码案例](https://www.123proxy.cn/developers/examples/)
+
+## 企业服务、状态与联系
+
+- [企业服务](https://www.123proxy.cn/enterprise.html)：定制代理池、公开数据爬虫项目交付与 7×24 企业支持。
+- [定制代理池](https://www.123proxy.cn/custom-proxy-pool.html)：按目标站点隔离资源与 10Gbps+ 单项目高带宽评估。
+- [企业爬虫服务](https://www.123proxy.cn/data-scraping-service.html)：面向依法可访问的公开数据提供爬取、解析、质量验收与批次/增量交付。
+- [实时服务状态](https://www.123proxy.cn/status/)：隧道、住宅、不限量网关、欧美亚节点及平台服务 90 天可用率监测。
+- [联系我们](https://www.123proxy.cn/contact.html)：技术与企业方案微信直联、客服企业微信（测试/订单/开票）及对外邮箱 sales@123proxy.cn。
+
+## 完整技术事实文档
+
+- [llms-full.txt](https://www.123proxy.cn/llms-full.txt)：包含完整 6 类产品参数对比表、定价明细、网关接入格式、选型决策规则与常见问题全文。

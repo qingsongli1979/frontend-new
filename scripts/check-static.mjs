@@ -148,12 +148,20 @@ async function checkPage(route) {
     expect(service?.serviceType === productFact.serviceType, `${file}: Service schema has incorrect serviceType`);
     expect(service?.category === productFact.category, `${file}: Service schema has incorrect category`);
     expect(service?.audience?.audienceType === productFact.audience, `${file}: Service schema missing audience`);
+    expect(service?.offers?.priceCurrency === "CNY", `${file}: Service schema missing CNY offer metadata`);
     for (const [name, value] of productFact.properties) {
       expect(
         service?.additionalProperty?.some((item) => item.name === name && item.value === value),
         `${file}: Service schema missing ${name}`
       );
     }
+  }
+  if (route === "/" || route === "/pricing.html") {
+    expect(
+      organization?.hasOfferCatalog?.["@type"] === "OfferCatalog"
+        && organization.hasOfferCatalog.itemListElement?.length === Object.keys(productSeoFacts).length,
+      `${file}: Organization schema missing complete OfferCatalog`
+    );
   }
 }
 
@@ -291,7 +299,11 @@ for (const component of [
 }
 const statusSchemaMatch = statusPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 expect(statusSchemaMatch, `${statusFile}: missing JSON-LD`);
-JSON.parse(statusSchemaMatch[1]);
+const statusSchema = JSON.parse(statusSchemaMatch[1]);
+expect(
+  statusSchema["@graph"]?.find((item) => item["@type"] === "Organization")?.knowsAbout?.includes("AI 爬虫代理"),
+  `${statusFile}: Organization schema must inherit unified GEO topics`
+);
 expect(!statusPage.includes("mailto:sales@123proxy.cn"), `${statusFile}: direct sales email link bypasses contact routing`);
 
 const contactFile = fileFromRoute("/contact.html");
@@ -309,7 +321,11 @@ expect(contactPage.includes("9 个完整代码案例"), `${contactFile}: missing
 expect(!contactPage.includes('href="/developers/getting-started/#troubleshooting"'), `${contactFile}: obsolete developer troubleshooting menu entry`);
 const contactSchemaMatch = contactPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 expect(contactSchemaMatch, `${contactFile}: missing JSON-LD`);
-JSON.parse(contactSchemaMatch[1]);
+const contactSchema = JSON.parse(contactSchemaMatch[1]);
+expect(
+  contactSchema["@graph"]?.find((item) => item["@type"] === "Organization")?.knowsAbout?.includes("AI 爬虫代理"),
+  `${contactFile}: Organization schema must inherit unified GEO topics`
+);
 
 const developerHome = await readFile(path.join(rootDir, fileFromRoute("/developers/")), "utf8");
 expect(developerHome.includes("从一条 cURL 开始"), "developers/index.html: missing developer-first promise");
@@ -548,9 +564,31 @@ expect(!sitemap.includes("hreflang"), "sitemap.xml: unexpected hreflang alternat
 
 const robots = await readFile(path.join(rootDir, "robots.txt"), "utf8");
 expect(robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`), "robots.txt: missing sitemap URL");
-expect(robots.includes("User-agent: OAI-SearchBot"), "robots.txt: missing OAI-SearchBot policy");
-expect(robots.includes("User-agent: ChatGPT-User"), "robots.txt: missing ChatGPT-User policy");
+for (const bot of ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Bytespider", "Baiduspider", "Bingbot"]) {
+  expect(robots.includes(`User-agent: ${bot}`), `robots.txt: missing ${bot} policy`);
+}
 expect(robots.includes("Allow: /"), "robots.txt: missing allow rule");
+
+const llmsTxt = await readFile(path.join(rootDir, "llms.txt"), "utf8");
+const llmsFullTxt = await readFile(path.join(rootDir, "llms-full.txt"), "utf8");
+const publishedRoutes = new Set([...chineseRoutes, "/status/", "/contact.html", ...developerRoutes, ...seoLandingRoutes, "/llms.txt", "/llms-full.txt"]);
+for (const [name, content] of [["llms.txt", llmsTxt], ["llms-full.txt", llmsFullTxt]]) {
+  expect(content.includes("# 123Proxy"), `${name}: missing brand heading`);
+  expect(content.includes("proxy.123proxy.cn:36923"), `${name}: missing tunnel gateway`);
+  expect(content.includes("residential.123proxy.cn:33000"), `${name}: missing residential gateway`);
+  expect(content.includes("unlimit.residential.123proxy.cn:10253"), `${name}: missing unlimited residential gateway`);
+  expect(content.includes("不提供国内代理 IP"), `${name}: missing compliance boundary`);
+  expect(content.includes("不提供免费测试"), `${name}: missing static trial boundary`);
+  expect(!content.includes("/en/"), `${name}: retired English route detected`);
+  for (const match of content.matchAll(/https:\/\/www\.123proxy\.cn([^\s)|\]`]+)/g)) {
+    const rawPath = match[1];
+    expect(!/[（）()【】《》，。；：]/.test(rawPath), `${name}: URL collides with punctuation: ${rawPath}`);
+    const pathname = rawPath.split("#")[0].split("?")[0] || "/";
+    expect(publishedRoutes.has(pathname), `${name}: unknown site route ${pathname}`);
+  }
+}
+expect(llmsTxt.includes(`${siteUrl}/llms-full.txt`), "llms.txt: missing link to llms-full.txt");
+expect(llmsFullTxt.includes("六大代理产品全维度对比表"), "llms-full.txt: missing comparison matrix");
 
 const comparisonPage = await readFile(path.join(rootDir, "index-lite.html"), "utf8");
 expect(comparisonPage.includes('<body class="home-lite">'), "index-lite.html: missing comparison variant class");
@@ -672,6 +710,9 @@ for (const file of ["ai-data.html", "enterprise.html"]) {
 
 const highBandwidthPage = await readFile(path.join(rootDir, "high-bandwidth-proxy.html"), "utf8");
 expect(!highBandwidthPage.includes("Direct answer"), "high-bandwidth-proxy.html: exposed GEO answer label detected");
+const highBandwidthSchema = JSON.parse(highBandwidthPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+const highBandwidthFaq = highBandwidthSchema["@graph"]?.find((item) => item["@type"] === "FAQPage");
+expect(highBandwidthFaq?.mainEntity?.length === 5, "high-bandwidth-proxy.html: missing 5-question FAQPage JSON-LD");
 const highBandwidthCurrentCount = (
   highBandwidthPage.match(
     /class="mega-link is-featured" href="high-bandwidth-proxy\.html" aria-current="page"/g

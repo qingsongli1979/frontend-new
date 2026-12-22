@@ -1,3 +1,5 @@
+import { seoOrganization } from "./seo-entities.mjs";
+
 const statusGroups = [
   {
     id: "proxy-products",
@@ -151,13 +153,7 @@ function structuredData(page, siteUrl) {
   return JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "123Proxy",
-        url: `${siteUrl}/`,
-        logo: `${siteUrl}/assets/original-123proxy-logo-final.jpg`
-      },
+      { ...seoOrganization },
       {
         "@type": "WebPage",
         "@id": `${siteUrl}${page.route}#webpage`,

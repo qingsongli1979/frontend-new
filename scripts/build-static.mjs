@@ -8,7 +8,8 @@ import { developerOrder, developerPages, renderDeveloperDocument } from "./devel
 import { networkZh, renderNetworkMain } from "./network-content.mjs";
 import { pricingZh, renderPricingMain } from "./pricing-content.mjs";
 import { renderSolutionMain, solutionOrder, solutionsZh } from "./solution-content.mjs";
-import { lastModifiedForRoute, productSeoFactForPath, seoOrganization, siteUrl } from "./seo-entities.mjs";
+import { lastModifiedForRoute, offerCatalogForProducts, productSeoFactForPath, seoOrganization, siteUrl } from "./seo-entities.mjs";
+import { renderLlmsFullTxt, renderLlmsTxt } from "./llms-content.mjs";
 import { renderSeoLandingDocument, seoLandingOrder, seoLandingPages } from "./seo-landing-content.mjs";
 import { renderStatusDocument, statusZh } from "./status-content.mjs";
 
@@ -75,7 +76,9 @@ function renderServiceSchema({ page, canonical, faqs, isHome = false }) {
   const routePath = new URL(canonical).pathname;
   const dateModified = lastModifiedForRoute(routePath);
   const productFact = productSeoFactForPath(routePath);
-  const organization = { ...seoOrganization };
+  const organization = isHome || routePath === "/pricing.html"
+    ? { ...seoOrganization, hasOfferCatalog: offerCatalogForProducts() }
+    : { ...seoOrganization };
   const graph = [organization];
 
   if (isHome) {
@@ -105,6 +108,7 @@ function renderServiceSchema({ page, canonical, faqs, isHome = false }) {
       } : undefined,
       areaServed: "Worldwide",
       dateModified,
+      ...(productFact?.offers ? { offers: productFact.offers } : {}),
       additionalProperty: productFact?.properties?.map(([name, value]) => ({
         "@type": "PropertyValue",
         name,
@@ -669,28 +673,7 @@ function renderContactHead(page) {
   const schema = JSON.stringify({
     "@context": "https://schema.org",
     "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: "123Proxy",
-        url: `${siteUrl}/`,
-        email: "sales@123proxy.cn",
-        logo: `${siteUrl}/assets/original-123proxy-logo-final.jpg`,
-        contactPoint: [
-          {
-            "@type": "ContactPoint",
-            contactType: "技术与企业方案",
-            url: `${canonical}#solutions`,
-            availableLanguage: ["zh-CN"]
-          },
-          {
-            "@type": "ContactPoint",
-            contactType: "客户服务",
-            url: `${canonical}#service`,
-            availableLanguage: ["zh-CN"]
-          }
-        ]
-      },
+      { ...seoOrganization },
       {
         "@type": "ContactPage",
         "@id": `${canonical}#webpage`,
@@ -701,7 +684,7 @@ function renderContactHead(page) {
         about: { "@id": `${siteUrl}/#organization` }
       }
     ]
-  });
+  }).replaceAll("<", "\\u003c");
   return `
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -769,17 +752,29 @@ globalThis.__CONTACT_FOOTER__ = footerMarkup();`, shellContext);
   );
 }
 
+function extractStaticFaqs(html) {
+  const faqs = [];
+  for (const match of html.matchAll(/<details class="faq-item"[^>]*>\s*<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>\s*<\/details>/g)) {
+    const question = match[1].replace(/<[^>]+>/g, "").trim();
+    const answer = match[2].replace(/<[^>]+>/g, "").trim();
+    if (question && answer) faqs.push([question, answer]);
+  }
+  return faqs;
+}
+
 async function patchChineseStaticPage(file, { name, isHome = false }) {
   const filePath = path.join(rootDir, file);
   let html = await readFile(filePath, "utf8");
   const title = readMeta(html, "title");
   const description = readMeta(html, "description");
   const canonicalPath = isHome ? "/" : `/${file}`;
+  const faqs = isHome ? [] : extractStaticFaqs(html);
   html = upsertSeo(html, seoBlock({
     title,
     description,
     canonicalPath,
     page: { name, description, file, zhFile: file },
+    faqs,
     isHome
   }));
   html = upsertFavicon(html, "assets/favicon.svg");
@@ -917,10 +912,27 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
 Sitemap: ${siteUrl}/sitemap.xml
 `;
   await writeFile(path.join(rootDir, "sitemap.xml"), sitemap, "utf8");
   await writeFile(path.join(rootDir, "robots.txt"), robots, "utf8");
+  await writeFile(path.join(rootDir, "llms.txt"), renderLlmsTxt(), "utf8");
+  await writeFile(path.join(rootDir, "llms-full.txt"), renderLlmsFullTxt(), "utf8");
 }
 
 async function build() {
@@ -945,4 +957,4 @@ async function build() {
 
 await build();
 const publicRouteCount = publicRoutes().length;
-console.log(`Static build complete: ${publicRouteCount} Chinese routes, ${statusFiles.length} status route, ${contactFiles.length} contact route, ${developerFiles.length} developer routes, ${seoLandingFiles.length} SEO landing routes, sitemap.xml, robots.txt`);
+console.log(`Static build complete: ${publicRouteCount} Chinese routes, ${statusFiles.length} status route, ${contactFiles.length} contact route, ${developerFiles.length} developer routes, ${seoLandingFiles.length} SEO landing routes, sitemap.xml, robots.txt, llms.txt, llms-full.txt`);
