@@ -47,7 +47,8 @@ const developerRoutes = [
   "/developers/examples/nodejs-axios-proxy/",
   "/developers/examples/go-colly-proxy/",
   "/developers/examples/java-jsoup-proxy/",
-  "/developers/examples/php-curl-proxy/"
+  "/developers/examples/php-curl-proxy/",
+  "/developers/examples/yt-dlp-proxy/"
 ];
 
 const seoLandingRoutes = [
@@ -58,7 +59,8 @@ const seoLandingRoutes = [
   "/locations/singapore-proxy/",
   "/locations/europe-america-proxy/",
   "/compare/unlimited-vs-traffic-proxy/",
-  "/compare/tunnel-vs-residential-vs-static/"
+  "/compare/tunnel-vs-residential-vs-static/",
+  "/compare/video-download-proxy-cost/"
 ];
 
 const googleTagId = "GT-WF3B5LNX";
@@ -89,7 +91,8 @@ const developerExampleFacts = new Map([
   ["/developers/examples/nodejs-axios-proxy/", productSeoFacts.residential],
   ["/developers/examples/go-colly-proxy/", productSeoFacts.tunnel],
   ["/developers/examples/java-jsoup-proxy/", productSeoFacts.tunnel],
-  ["/developers/examples/php-curl-proxy/", productSeoFacts.tunnel]
+  ["/developers/examples/php-curl-proxy/", productSeoFacts.tunnel],
+  ["/developers/examples/yt-dlp-proxy/", productSeoFacts.highBandwidth]
 ]);
 
 const developerExampleRoutes = new Set(developerExampleFacts.keys());
@@ -125,7 +128,7 @@ async function checkPage(route) {
   expect(html.includes('<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">'), `${file}: missing favicon`);
   expect(!html.includes('class="utility-link language-link"'), `${file}: English header entry should remain hidden`);
   expect(html.includes('href="/developers/#guides"'), `${file}: missing engineering guide mega-menu entry`);
-  expect(html.includes("9 个完整代码案例"), `${file}: missing current developer example count`);
+  expect(html.includes("10 个完整代码案例"), `${file}: missing current developer example count`);
   expect(!html.includes('href="/developers/getting-started/#troubleshooting"'), `${file}: obsolete developer troubleshooting menu entry`);
   expect(!html.includes("mailto:sales@123proxy.cn"), `${file}: direct sales email link bypasses contact routing`);
   expect(count(html, /rel="canonical"/g) === 1, `${file}: expected one canonical`);
@@ -282,7 +285,7 @@ expect(statusPage.includes('/assets/status-page.css'), `${statusFile}: missing s
 expect(statusPage.includes('/assets/status-page.js'), `${statusFile}: missing status script`);
 expect(statusPage.includes('endpoint: "/status-api/v1/summary"'), `${statusFile}: missing live status endpoint`);
 expect(statusPage.includes('href="/developers/#guides"'), `${statusFile}: missing engineering guide mega-menu entry`);
-expect(statusPage.includes("9 个完整代码案例"), `${statusFile}: missing current developer example count`);
+expect(statusPage.includes("10 个完整代码案例"), `${statusFile}: missing current developer example count`);
 expect(!statusPage.includes('href="/developers/getting-started/#troubleshooting"'), `${statusFile}: obsolete developer troubleshooting menu entry`);
 for (const component of [
   "proxy-tunnel",
@@ -317,7 +320,7 @@ expect(contactPage.includes("assets/contact-service-wecom.png"), `${contactFile}
 expect(count(contactPage, /mailto:sales@123proxy\.cn/g) === 1, `${contactFile}: email must appear only in the formal correspondence section`);
 expect(contactPage.includes(`<link rel="canonical" href="${siteUrl}/contact.html">`), `${contactFile}: incorrect canonical`);
 expect(contactPage.includes('href="/developers/#guides"'), `${contactFile}: missing engineering guide mega-menu entry`);
-expect(contactPage.includes("9 个完整代码案例"), `${contactFile}: missing current developer example count`);
+expect(contactPage.includes("10 个完整代码案例"), `${contactFile}: missing current developer example count`);
 expect(!contactPage.includes('href="/developers/getting-started/#troubleshooting"'), `${contactFile}: obsolete developer troubleshooting menu entry`);
 const contactSchemaMatch = contactPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
 expect(contactSchemaMatch, `${contactFile}: missing JSON-LD`);
@@ -440,7 +443,7 @@ for (const fact of [
 ]) {
   expect(examplesHub.includes(fact), `developers/examples/index.html: missing ${fact}`);
 }
-for (const framework of ["Requests + BeautifulSoup", "Scrapy", "Playwright", "Selenium 4", "Puppeteer", "Axios + Cheerio", "Colly", "Jsoup", "cURL + DOMXPath"]) {
+for (const framework of ["Requests + BeautifulSoup", "Scrapy", "Playwright", "Selenium 4", "yt-dlp + Python", "Puppeteer", "Axios + Cheerio", "Colly", "Jsoup", "cURL + DOMXPath"]) {
   expect(examplesHub.includes(framework), `developers/examples/index.html: missing ${framework}`);
 }
 
@@ -453,7 +456,8 @@ const exampleExpectations = [
   ["/developers/examples/nodejs-axios-proxy/", "Axios + Cheerio", "quotes-axios.jsonl", "axios.create", "residential.123proxy.cn", "33000"],
   ["/developers/examples/go-colly-proxy/", "Colly", "quotes-colly.csv", "RoundRobinProxySwitcher", "proxy.123proxy.cn", "36923"],
   ["/developers/examples/java-jsoup-proxy/", "Jsoup", "books-jsoup.csv", "context.isProxy", "proxy.123proxy.cn", "36923"],
-  ["/developers/examples/php-curl-proxy/", "cURL + DOMXPath", "quotes-php.json", "CURLOPT_PROXYUSERPWD", "proxy.123proxy.cn", "36923"]
+  ["/developers/examples/php-curl-proxy/", "cURL + DOMXPath", "quotes-php.json", "CURLOPT_PROXYUSERPWD", "proxy.123proxy.cn", "36923"],
+  ["/developers/examples/yt-dlp-proxy/", "yt-dlp + Python", "video-download-report.jsonl", "YoutubeDL", "proxy.123proxy.cn", "9000"]
 ];
 
 for (const [route, framework, output, codeFact, gateway, port] of exampleExpectations) {
@@ -648,6 +652,14 @@ expect(pricingPage.includes('class="pricing-refined site-refined"'), "pricing.ht
 expect(pricingPage.includes('assets/pricing.js?v=20260823-01'), "pricing.html: pricing asset cache version is stale");
 expect(pricingPage.includes('href="/compare/unlimited-vs-traffic-proxy/"'), "pricing.html: missing billing comparison link");
 expect(pricingPage.includes('href="/compare/tunnel-vs-residential-vs-static/"'), "pricing.html: missing product comparison link");
+expect(pricingPage.includes('href="/compare/video-download-proxy-cost/"'), "pricing.html: missing video download cost comparison link");
+const videoCostPage = await readFile(path.join(rootDir, fileFromRoute("/compare/video-download-proxy-cost/")), "utf8");
+expect(videoCostPage.includes('id="videoBandwidthCalc"'), "compare/video-download-proxy-cost/index.html: missing interactive bandwidth calculator");
+expect(videoCostPage.includes('/assets/seo-landing.css?v=20261222-01'), "compare/video-download-proxy-cost/index.html: seo-landing stylesheet cache version is stale");
+expect(videoCostPage.includes("/assets/video-bandwidth-calc.js?v=20261222-01"), "compare/video-download-proxy-cost/index.html: missing versioned bandwidth calculator script");
+const aiVideoPage = await readFile(path.join(rootDir, "ai-video-proxy.html"), "utf8");
+expect(aiVideoPage.includes('href="/compare/video-download-proxy-cost/"'), "ai-video-proxy.html: missing video cost calculator link");
+expect(aiVideoPage.includes('href="/developers/examples/yt-dlp-proxy/"'), "ai-video-proxy.html: missing yt-dlp example link");
 const globalNetworkPage = await readFile(path.join(rootDir, "global-network.html"), "utf8");
 for (const locationRoute of seoLandingRoutes.filter((route) => route.startsWith("/locations/"))) {
   expect(globalNetworkPage.includes(`href="${locationRoute}"`), `global-network.html: missing location link ${locationRoute}`);
@@ -713,6 +725,8 @@ expect(!highBandwidthPage.includes("Direct answer"), "high-bandwidth-proxy.html:
 const highBandwidthSchema = JSON.parse(highBandwidthPage.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 const highBandwidthFaq = highBandwidthSchema["@graph"]?.find((item) => item["@type"] === "FAQPage");
 expect(highBandwidthFaq?.mainEntity?.length === 5, "high-bandwidth-proxy.html: missing 5-question FAQPage JSON-LD");
+expect(highBandwidthPage.includes('href="/compare/video-download-proxy-cost/"'), "high-bandwidth-proxy.html: missing video cost comparison link");
+expect(highBandwidthPage.includes('href="/developers/examples/yt-dlp-proxy/"'), "high-bandwidth-proxy.html: missing yt-dlp example link");
 const highBandwidthCurrentCount = (
   highBandwidthPage.match(
     /class="mega-link is-featured" href="high-bandwidth-proxy\.html" aria-current="page"/g

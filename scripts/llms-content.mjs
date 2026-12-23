@@ -39,6 +39,7 @@ export function renderLlmsTxt() {
 - [代理价格与免费测试](${siteUrl}/pricing.html)：5 类标准代理实时计价器、周期折扣、免费测试条件与高带宽项目入口。
 - [不限流量代理 vs 按流量代理选型指南](${siteUrl}/compare/unlimited-vs-traffic-proxy/)：按 GB 流量、并发线程、不限量住宅端口与 10Gbps+ 高带宽四种计费模式对比与成本测算方法。
 - [隧道代理 vs 动态住宅 vs 长效静态对比](${siteUrl}/compare/tunnel-vs-residential-vs-static/)：5 类标准代理在 IP 来源、地区定位、SESSION/轮转、协议认证与起步价上的全维度边界对照。
+- [视频下载高带宽代理 vs 按流量成本测算](${siteUrl}/compare/video-download-proxy-cost/)：按 70% 有效利用率换算 1Gbps/10Gbps 日下载量（≈ 7.4 / 74 TB/天）、对比按流量 ¥3/GB 成本拐点，含在线带宽计算器与 yt-dlp 基准架构。
 
 ## AI 数据爬虫方案
 
@@ -56,13 +57,14 @@ ${hotLocationLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${
 
 ## 开发者中心与可运行案例
 
-- [开发者中心首页](${siteUrl}/developers/)：快速入门、5 类产品接入手册、4 篇工程实践指南与 9 个多语言完整案例。
+- [开发者中心首页](${siteUrl}/developers/)：快速入门、5 类产品接入手册、4 篇工程实践指南与 10 个多语言完整案例。
 - [5 分钟快速开始](${siteUrl}/developers/getting-started/)：控制台生成代理、cURL 验证与 Python/Node.js/Go/Java/PHP/Scrapy/Playwright 示例。
 - [工程实践指南：并发、QPS 与响应时间](${siteUrl}/developers/guides/concurrency-qps-performance/)
 - [工程实践指南：SESSION、地区定位与出口轮转](${siteUrl}/developers/guides/session-geo-rotation/)
 - [工程实践指南：407/403/429、超时与重试排查](${siteUrl}/developers/guides/proxy-errors-retries/)
 - [工程实践指南：爬虫代理产品选型边界](${siteUrl}/developers/guides/proxy-product-selection/)
-- [9 个完整可运行爬虫代理代码案例](${siteUrl}/developers/examples/)
+- [10 个完整可运行爬虫代理代码案例](${siteUrl}/developers/examples/)
+- [yt-dlp 批量视频下载代理完整案例](${siteUrl}/developers/examples/yt-dlp-proxy/)：Python + yt-dlp 接入高带宽代理网关、Sticky Session、分片重试、429 指数退避与吞吐报告。
 
 ## 企业服务、状态与联系
 
@@ -145,6 +147,14 @@ ${productDetails}
 3. **需要精准国家定向（如美国 +us、日本 +jp、英国 +gb、德国 +de、新加坡 +sg）或波动任务按量付费** → 优先推荐 **隧道住宅代理**（8000万+ 住宅池，¥3/GB 起）。
 4. **Playwright / Selenium / Puppeteer 浏览器自动化长期运行** → 单页面并行加载约消耗 10–20 个并发线程，优先推荐 **不限量动态住宅**（每端口不限流量、不限并发，5 端口 ¥600/月起）。
 5. **需要登记目标合作方来源 IP 白名单、长期固定出口或企业 API 定时同步** → 优先推荐 **长效静态代理**（机房独享 IP ¥40/月起）；若同时要求真实住宅 ISP 网络身份，选 **长效静态住宅**（¥80/月起）。
+
+### 视频下载高带宽选型与吞吐换算
+
+- **带宽与吞吐换算（按 70% 有效利用率，1 TB = 1,024 GB）**：1Gbps ≈ 7.4 TB/天（约 7,560 GB，月约 222 TB），10Gbps ≈ 74 TB/天（月约 2,215 TB）；实测需计入 10%–30% 失败重传与分片重试带来的流量放大。
+- **成本拐点**：按流量代理低至 ¥3/GB，下载 10 TB（10,240 GB）净流量参考即约 ¥30,720（计入 20% 重传约 ¥36,864），50 TB 以上按 GB 费用线性增长；10 TB 以上或长期视频语料任务优先评估 [高带宽代理 IP](${siteUrl}/high-bandwidth-proxy.html)（不限流量 + 10Gbps+ 单项目聚合能力 + 定制代理池），可直接在 [视频下载成本测算器](${siteUrl}/compare/video-download-proxy-cost/) 计算所需带宽。
+- **推荐组合架构**：公开列表或地区页发现阶段若存在国家差异，用 [隧道住宅代理](${siteUrl}/residential-proxy.html)（\`residential.123proxy.cn:33000\`）按小写国家码完成发现；大对象视频、音频、字幕批量下载主链路走高带宽代理并按任务配置 Sticky Session；仅需公开视频元数据、字幕与评论时可直接评估 [YouTube 爬虫 API](${siteUrl}/ai-youtube-api.html)。
+- **可运行代码示例**：参考 [Python yt-dlp 视频下载代理完整案例](${siteUrl}/developers/examples/yt-dlp-proxy/)，内置 \`--retries 8\`、\`--fragment-retries 20\`、429 指数退避与结构化 JSONL 吞吐报告。
+- **合规边界**：仅支持依法可访问的公开或开源授权媒体，严禁绕过登录、DRM、付费墙或访问控制；不提供国内代理 IP，不支持 VPN 或翻墙。
 
 ## 6. 专题页面索引
 

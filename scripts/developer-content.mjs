@@ -70,7 +70,7 @@ export const developerPages = {
     route: "/developers/",
     title: "代理 IP 开发者中心 - HTTP/SOCKS5/API 接入文档与代码示例 | 123Proxy",
     keywords: "代理IP开发文档,海外代理接入教程,HTTP代理配置,SOCKS5代理接入,爬虫代理代码示例,123Proxy文档",
-    description: "123Proxy 开发者中心提供海外代理 IP 快速接入文档、5 类产品接入手册、并发/SESSION/407 工程实践指南及 Python/Scrapy/Playwright/Go 等 9 个可运行代码案例。",
+    description: "123Proxy 开发者中心提供海外代理 IP 快速接入文档、5 类产品接入手册、并发/SESSION/407 工程实践指南及 Python/Scrapy/Playwright/yt-dlp/Go 等 10 个可运行代码案例。",
     heading: "从一条 cURL 开始，接入全球代理网络"
   },
   gettingStarted: {
@@ -962,6 +962,7 @@ function sidebarMarkup(activeKey) {
           ${item("/developers/examples/scrapy-proxy/", "Scrapy", "example-scrapy")}
           ${item("/developers/examples/playwright-proxy/", "Playwright", "example-playwright")}
           ${item("/developers/examples/selenium-proxy/", "Selenium", "example-selenium")}
+          ${item("/developers/examples/yt-dlp-proxy/", "Python yt-dlp", "example-ytdlp")}
           ${item("/developers/examples/puppeteer-proxy/", "Puppeteer", "example-puppeteer")}
           ${item("/developers/examples/nodejs-axios-proxy/", "Node.js Axios", "example-axios")}
           ${item("/developers/examples/go-colly-proxy/", "Go Colly", "example-colly")}
@@ -1079,7 +1080,7 @@ function homeMain() {
         <div class="docs-guide-list">
           <a href="/developers/guides/concurrency-qps-performance/"><span>${icon("chart-no-axes-combined")}</span><div><strong>并发、QPS 与响应时间</strong><p>从任务耗时、在途请求和浏览器子资源计算容量。</p></div>${icon("arrow-right")}</a>
           <a href="/developers/guides/session-geo-rotation/"><span>${icon("link")}</span><div><strong>什么时候使用 SESSION</strong><p>理解按请求轮转、粘性会话和固定 IP 的区别。</p></div>${icon("arrow-right")}</a>
-          <a href="/developers/examples/"><span>${icon("code-2")}</span><div><strong>9 个完整可运行案例</strong><p>覆盖 HTTP 客户端、爬虫框架与浏览器自动化。</p></div>${icon("arrow-right")}</a>
+          <a href="/developers/examples/"><span>${icon("code-2")}</span><div><strong>10 个完整可运行案例</strong><p>覆盖 HTTP 客户端、爬虫框架、yt-dlp 视频下载与浏览器自动化。</p></div>${icon("arrow-right")}</a>
           <a href="/developers/guides/proxy-errors-retries/"><span>${icon("wrench")}</span><div><strong>407、超时与出口异常</strong><p>按认证、代理链路和目标站点分层排查。</p></div>${icon("arrow-right")}</a>
         </div>
       </section>
@@ -1891,7 +1892,9 @@ function structuredData(page, siteUrl) {
     ? Object.values(productSeoFacts)
     : page.kind === "guide"
       ? guideFacts
-      : (page.key === "getting-started" || page.kind === "example" ? standardProductFacts : [productFact].filter(Boolean));
+      : page.kind === "example"
+        ? (page.exampleKey === "hub" ? Object.values(productSeoFacts) : [...new Set([productFact, ...standardProductFacts].filter(Boolean))])
+        : (page.key === "getting-started" ? standardProductFacts : [productFact].filter(Boolean));
   const relatedServices = relatedFacts.map((fact) => serviceReference(fact, siteUrl));
   let documentNode;
   if (page.key === "home" || (page.kind === "example" && page.exampleKey === "hub")) {

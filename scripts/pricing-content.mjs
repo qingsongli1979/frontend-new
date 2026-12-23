@@ -249,6 +249,7 @@ export function renderPricingMain(page, { icon, escapeHtml, locale }) {
             <div class="pricing-bandwidth-actions">
               <a class="btn btn-primary" href="${page.highBandwidth.primaryUrl}">${icon("messages-square")}${escapeHtml(page.highBandwidth.primaryLabel)}</a>
               <a class="btn" href="${page.highBandwidth.secondaryUrl}">${escapeHtml(page.highBandwidth.secondaryLabel)}${icon("arrow-right")}</a>
+              ${!isEnglish ? `<a class="btn" href="/compare/video-download-proxy-cost/">视频带宽与成本测算${icon("arrow-right")}</a>` : ""}
             </div>
           </div>
           <div class="pricing-bandwidth-detail">
@@ -292,6 +293,7 @@ export function renderPricingMain(page, { icon, escapeHtml, locale }) {
           <div class="pricing-guide-links">
             <a class="pricing-guide-link" href="/compare/unlimited-vs-traffic-proxy/">不限流量代理 vs 按流量代理怎么选${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/compare/tunnel-vs-residential-vs-static/">隧道代理 vs 动态住宅 vs 长效静态区别${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/compare/video-download-proxy-cost/">视频下载按流量 vs 高带宽成本测算${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/locations/us-proxy/">美国代理 IP 方案${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/locations/europe-america-proxy/">欧美不限流量代理方案${icon("arrow-right")}</a>
           </div>` : ""}

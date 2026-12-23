@@ -33,6 +33,7 @@ export const seoOrganization = {
     "静态代理",
     "长效静态住宅 ISP",
     "高带宽代理 IP",
+    "视频下载代理 IP",
     "AI 爬虫代理",
     "网页爬虫代理",
     "数据抓取代理",
@@ -246,6 +247,7 @@ const routeLastmod = {
   "/developers/examples/go-colly-proxy/": "2026-12-22",
   "/developers/examples/java-jsoup-proxy/": "2026-12-22",
   "/developers/examples/php-curl-proxy/": "2026-12-22",
+  "/developers/examples/yt-dlp-proxy/": "2026-12-22",
   "/locations/us-proxy/": "2026-12-22",
   "/locations/japan-proxy/": "2026-12-22",
   "/locations/uk-proxy/": "2026-12-22",
@@ -253,7 +255,8 @@ const routeLastmod = {
   "/locations/singapore-proxy/": "2026-12-22",
   "/locations/europe-america-proxy/": "2026-12-22",
   "/compare/unlimited-vs-traffic-proxy/": "2026-12-22",
-  "/compare/tunnel-vs-residential-vs-static/": "2026-12-22"
+  "/compare/tunnel-vs-residential-vs-static/": "2026-12-22",
+  "/compare/video-download-proxy-cost/": "2026-12-22"
 };
 
 export function offerCatalogForProducts() {

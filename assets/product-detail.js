@@ -590,14 +590,14 @@ function headerMarkup() {
                 <div class="mega-intro">
                   <span class="mega-label">Developers</span>
                   <strong>从首次请求到生产级爬虫</strong>
-                  <p>产品手册、工程指南与 9 个可运行代码案例。</p>
+                  <p>产品手册、工程指南与 10 个可运行代码案例。</p>
                   <a href="/developers/">开发者中心${icon("arrow-right")}</a>
                 </div>
                 <div class="mega-links">
                   <a class="mega-link is-featured" href="/developers/getting-started/"><span class="mega-link-icon">${icon("rocket")}</span><span><strong>5 分钟快速开始</strong><small>生成代理、cURL 验证与代码接入</small></span></a>
                   <a class="mega-link" href="/developers/#products"><span class="mega-link-icon">${icon("book-open")}</span><span><strong>产品接入手册</strong><small>按产品查看认证、路由与提取方式</small></span></a>
                   <a class="mega-link" href="/developers/#guides"><span class="mega-link-icon">${icon("chart-no-axes-combined")}</span><span><strong>工程实践指南</strong><small>并发、SESSION、错误重试与产品选型</small></span></a>
-                  <a class="mega-link" href="/developers/examples/"><span class="mega-link-icon">${icon("code-2")}</span><span><strong>9 个完整代码案例</strong><small>HTTP 客户端、爬虫框架与浏览器自动化</small></span></a>
+                  <a class="mega-link" href="/developers/examples/"><span class="mega-link-icon">${icon("code-2")}</span><span><strong>10 个完整代码案例</strong><small>HTTP 客户端、爬虫框架、yt-dlp 与浏览器</small></span></a>
                 </div>
               </div>
             </div>
@@ -1813,9 +1813,10 @@ function footerMarkup() {
             <a href="/developers/getting-started/">快速入门</a>
             <a href="/developers/#products">产品接入</a>
             <a href="/developers/#guides">工程实践指南</a>
-            <a href="/developers/examples/">9 个完整代码案例</a>
+            <a href="/developers/examples/">10 个完整代码案例</a>
             <a href="/compare/unlimited-vs-traffic-proxy/">不限流量 vs 按流量</a>
             <a href="/compare/tunnel-vs-residential-vs-static/">代理类型对比</a>
+            <a href="/compare/video-download-proxy-cost/">视频下载代理成本测算</a>
           </div>
           <div class="footer-col">
             <h3>公司与支持</h3>

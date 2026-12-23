@@ -604,10 +604,120 @@ http://ASSIGNED_USER:ASSIGNED_PASS@ASSIGNED_STATIC_IP:ASSIGNED_PORT`,
       ["刚启动一个新爬虫项目，最稳妥的第一步选什么？", "如果没有严格的单一国家定向和固定 IP 要求，建议先申请隧道代理免费测试（混合池速度通常最快）；如果必须精确到具体国家（如 +us/+jp/+gb），则优先测试隧道住宅代理。"],
       ["静态代理和动态住宅里的 SESSION 有什么本质区别？", "SESSION 是动态住宅池里的临时粘性路由（1–120 分钟，出口下线时可能重分配）；长效静态代理是在整个月/季/年套餐周期内独享固定的同一个 IP，不自动轮换。"],
       ["哪些产品支持在服务器上配置 IP 白名单免密接入？", "隧道代理、隧道住宅代理和不限量动态住宅均支持套餐 IP 白名单认证（注意：隧道代理使用 SESSION 时必须走账密认证）；两类长效静态代理仅支持账密认证。"],
-      ["如何同时查看各语言的完整接入代码？", "可直接进入开发者中心查看 Python Requests、Scrapy、Playwright、Selenium、Puppeteer、Axios、Go Colly、Java Jsoup 与 PHP cURL 的 9 个可运行完整案例。"]
+      ["如何同时查看各语言的完整接入代码？", "可直接进入开发者中心查看 Python Requests、Scrapy、Playwright、Selenium、Puppeteer、Axios、Go Colly、Java Jsoup、PHP cURL 与 Python yt-dlp 的 10 个可运行完整案例。"]
     ],
     ctaTitle: "对照任务需求，立即核对价格或测试",
     ctaText: "打开实时价格页查看 5 类标准代理的准确档位与周期折扣，或联系技术方案专家快速完成选型。"
+  },
+
+  compareVideoDownloadCost: {
+    key: "compare-video-download-cost",
+    kind: "compare",
+    hasVideoCalculator: true,
+    output: "compare/video-download-proxy-cost/index.html",
+    route: "/compare/video-download-proxy-cost/",
+    breadcrumbParent: { name: "视频与高带宽方案", href: "/ai-video-proxy.html" },
+    name: "视频下载代理成本测算",
+    serviceType: "视频批量下载高带宽代理选型与成本测算",
+    title: "批量下载视频用什么代理？按流量 vs 不限流量高带宽成本测算 | 123Proxy",
+    keywords: "视频下载代理IP,批量下载视频代理成本,不限流量大带宽代理,10Gbps代理IP,yt-dlp代理成本,AI多模态视频下载代理",
+    description: "面向 AI 多模态与公开视频批量下载，精确对比按 GB 流量住宅代理与 10Gbps+ 不限流量高带宽代理的成本拐点，内置在线带宽与费用测算器，附 1Gbps/10Gbps 日吞吐对照表。",
+    h1: "批量下载视频代理成本测算：按流量 vs 不限流量高带宽",
+    lead: "视频、音频与分片流是代理流量消耗最猛的负载。一旦月下载量跨过数 TB 且叠加 15%–30% 的断流重传，按 GB 买住宅代理会产生巨额账单。本页用可复算的带宽公式与真实对照表，帮你算出应该选按流量、不限流量高带宽，还是直接调用 YouTube 爬虫 API。",
+    primaryCta: { label: "评估高带宽视频方案", href: "/high-bandwidth-proxy.html", external: false, icon: "gauge" },
+    secondaryCta: { label: "查看 yt-dlp 完整代码案例", href: "/developers/examples/yt-dlp-proxy/", external: false, icon: "code-2" },
+    points: [
+      "1Gbps / 10Gbps 日吞吐量化换算",
+      "含重试放大与有效利用率测算",
+      "内置在线带宽与流量成本计算器",
+      "附 yt-dlp 自建 vs API 路线对照"
+    ],
+    panelTitle: "视频下载选型拐点速览",
+    panelBadge: "AI 多模态算账",
+    heroFacts: [
+      ["< 500 GB / 月", "按流量住宅代理（¥3/GB 起）灵活验证"],
+      ["1 – 5 TB / 月", "隧道并发线程或不限量端口控预算"],
+      ["10 TB – PB 级", "10Gbps+ 不限流量高带宽定制代理池"],
+      ["免运维元数据/字幕", "直接接入 YouTube 爬虫 API"]
+    ],
+    metrics: [
+      ["≈ 7.4 TB/天", "1Gbps 带宽按 70% 有效利用率日吞吐（约 7,560 GB）"],
+      ["≈ 74 TB/天", "10Gbps 聚合能力按 70% 利用率日吞吐（约 75,600 GB）"],
+      ["¥30.7万+", "100TB（102,400 GB）按 ¥3/GB 仅基础流量费"],
+      ["200Gbps+", "123Proxy 全球代理网络总带宽"]
+    ],
+    navLinks: [
+      ["#calculator", "在线带宽测算器"],
+      ["#comparison", "带宽与成本对照表"],
+      ["#scenarios", "三条技术路线选型"],
+      ["#code", "吞吐压测脚本"],
+      ["#faq", "常见问题"],
+      ["#related", "更多选型与地区"]
+    ],
+    tableTitle: "视频下载规模、所需带宽与按流量成本对照表",
+    tableIntro: "下表按 20% 常见视频分片重试放大与 70% 持续有效带宽利用率估算（1 TB = 1024 GB，1 Byte = 8 bit），供数据工程团队在采购前建立真实预算基线。",
+    tableHeaders: ["目标下载规模", "30 天完成建议持续带宽", "7 天完成建议持续带宽", "含 20% 重传实际传输量", "按 ¥3/GB 估算流量费", "推荐代理方案"],
+    tableRows: [
+      ["200 GB（小规模验证）", "≈ 1.1 Mbps", "≈ 4.5 Mbps", "240 GB", "约 ¥720 起", { label: "隧道住宅 / 免费测试", href: "/residential-proxy.html" }],
+      ["2 TB（轻量常态任务）", "≈ 11 Mbps", "≈ 46 Mbps", "2.4 TB（2,458 GB）", "约 ¥7,373", { label: "隧道并发 / 不限量端口", href: "/unlimited-residential-proxy.html" }],
+      ["10 TB（中型视频库）", "≈ 54 Mbps", "≈ 232 Mbps", "12 TB（12,288 GB）", "约 ¥36,864", { label: "高带宽代理 IP", href: "/high-bandwidth-proxy.html" }],
+      ["50 TB（多模态语料）", "≈ 271 Mbps", "≈ 1.16 Gbps", "60 TB（61,440 GB）", "约 ¥184,320", { label: "高带宽代理 IP", href: "/high-bandwidth-proxy.html" }],
+      ["100 TB（大模型训练）", "≈ 542 Mbps", "≈ 2.32 Gbps", "120 TB（122,880 GB）", "约 ¥368,640", { label: "高带宽代理 IP", href: "/high-bandwidth-proxy.html" }],
+      ["500 TB（集群级周期）", "≈ 2.71 Gbps", "≈ 11.6 Gbps", "600 TB（614,400 GB）", "约 ¥1,843,200", { label: "企业定制高带宽池", href: "/custom-proxy-pool.html" }]
+    ],
+    workloadsTitle: "大规模公开视频下载的三条落地路线",
+    workloadsIntro: "不同团队在工程人力、下载规模和交付格式上的约束不同，优先匹配对应架构可以少走半年弯路。",
+    workloads: [
+      { index: "01", title: "路线 A：自建 yt-dlp / aria2 集群 + 高带宽代理 IP", text: "适合已有下载队列、对象存储与校验管道的 AI 多模态与数据工程团队。使用 10Gbps+ 不限流量高带宽代理与定制池，按目标站点分配 Sticky Session，彻底消除按 GB 账单焦虑。", meta: "核心优势：TB/PB 级单价最低、吞吐可控", href: "/ai-video-proxy.html", linkLabel: "查看视频与多模态方案" },
+      { index: "02", title: "路线 B：地区视频列表发现（住宅代理）+ 媒体主下载（高带宽代理）", text: "当目标公开视频列表存在国家/地区差异时，仅把轻量的页面/API 发现请求走隧道住宅代理（+us/+jp 等），把占 98% 字节体积的视频/音轨下载全部卸载到不限流量高带宽代理。", meta: "核心优势：兼顾地区身份与极低总带宽成本", href: "/high-bandwidth-proxy.html", linkLabel: "查看高带宽代理 IP" },
+      { index: "03", title: "路线 C：免维护代理池，直接调用 YouTube 爬虫 API", text: "如果团队不愿长期维护 yt-dlp 版本升级、分片重试、反限流调度与下载节点，可直接接入 YouTube 爬虫 API 获取元数据、字幕、评论及按项目直传 S3/OSS/GCS 的媒体交付。", meta: "核心优势：上线最快、零代理运维负担", href: "/ai-youtube-api.html", linkLabel: "查看 YouTube 爬虫 API" }
+    ],
+    codeTitle: "用 25 行脚本实测视频分片吞吐与重试放大",
+    codeIntro: "正式拍板高带宽规格前，建议先抽取 20–50 个代表性公开视频对象跑一轮小规模 PoC，重点记录“有效落盘字节 / 实际代理传输字节”的重试放大比例与单节点持续吞吐。",
+    codeLabel: "Python · 视频下载有效吞吐与重试放大测算",
+    code: `import os
+import time
+from urllib.parse import quote
+import yt_dlp
+
+# 测试期可先使用隧道代理 proxy.123proxy.cn:36923；高带宽项目使用分配的高带宽网关
+user = quote(os.environ["PROXY_USER"], safe="")
+password = quote(os.environ["PROXY_PASS"], safe="")
+proxy_url = f"http://{user}:{password}@proxy.123proxy.cn:9000"
+
+urls = ["https://target.example/public-video-1"]
+opts = {
+    "proxy": proxy_url,
+    "retries": 8,
+    "fragment_retries": 20,
+    "socket_timeout": 30,
+    "writesubtitles": True,
+    "writeinfojson": True,
+    "outtmpl": "downloads/%(id)s.%(ext)s",
+}
+
+t0 = time.perf_counter()
+with yt_dlp.YoutubeDL(opts) as ydl:
+    info = ydl.extract_info(urls[0], download=True)
+elapsed = max(0.01, time.perf_counter() - t0)
+size_mb = (info.get("filesize") or info.get("filesize_approx") or 0) / (1024 * 1024)
+print(f"完成: {info.get('id')} | 体积: {size_mb:.1f} MB | 有效速度: {size_mb / elapsed:.2f} MB/s")`,
+    codeNotes: [
+      "视频下载不能只看瞬时峰值速度，必须以“校验完整落盘的有效字节 ÷ 批次总耗时”评估真实吞吐",
+      "HLS/DASH 分片视频建议配置 --retries 8 与 --fragment-retries 20，并按任务分配不同 Sticky Session",
+      "完整可运行工程代码（含 429 指数退避、字幕元数据校验与 JSONL 报告）请查看 yt-dlp 完整案例页"
+    ],
+    codeCtaHref: "/developers/examples/yt-dlp-proxy/",
+    codeCtaLabel: "打开 Python yt-dlp 完整可运行代码案例",
+    faqs: [
+      ["为什么视频下载按 GB 买住宅代理很容易超预算？", "单个 1080P/4K 视频动辄数百 MB 到数 GB，且网络抖动、HLS 分片超时或 429 重试会产生 15%–30% 以上的额外传输量。按 GB 计费会把所有重传流量全部计入账单，而高带宽不限流量模式按固定带宽周期核算，预算完全可控。"],
+      ["1Gbps 或 10Gbps 带宽是否代表单个视频的下载速度？", "不是。10Gbps+ 指的是单项目在多工作节点、多任务并发下的聚合带宽能力。单个视频文件的下载速度仍受目标源站单连接限速、对象大小、地区路由和客户端存储写入影响。"],
+      ["视频下载任务需要把 100% 请求都走高带宽代理吗？", "大规模媒体下载主链路建议全部走不限流量高带宽代理；如果前置的公开列表页、搜索结果或字幕接口依赖特定国家/地区身份，可单独把这部分极低流量的发现请求交给隧道住宅代理。"],
+      ["国内团队采购高带宽视频代理支持对公付款和开票吗？", "支持。123Proxy 为粤 ICP 备主体，支持国内企业对公付款与开具发票，并提供微信技术方案专家与 7×24 企业服务受理。"],
+      ["高带宽视频代理的使用合规边界是什么？", "仅限爬取和下载依法可访问且具有合理使用依据的公开视频、音频、字幕与元数据，严禁用于绕过登录、DRM 加密、付费墙或目标平台访问控制，不支持 VPN 或翻墙。"]
+    ],
+    ctaTitle: "带你的目标视频规模与周期，获取高带宽 PoC 测试",
+    ctaText: "提交公开视频来源类型、预计总 TB 量、完成周期和当前下载工具（yt-dlp / aria2 / 自研），由技术方案专家配置专属代理池与聚合带宽方案。"
   }
 };
 
@@ -619,7 +729,8 @@ export const seoLandingOrder = [
   "locationSingapore",
   "locationEuropeAmerica",
   "compareUnlimitedVsTraffic",
-  "compareTunnelVsResidentialVsStatic"
+  "compareTunnelVsResidentialVsStatic",
+  "compareVideoDownloadCost"
 ];
 
 export const hotLocationLinks = [
@@ -632,6 +743,7 @@ export const hotLocationLinks = [
 ];
 
 export const comparisonGuideLinks = [
+  { href: "/compare/video-download-proxy-cost/", title: "视频下载代理成本测算", desc: "10TB/100TB 视频按流量 vs 10Gbps+ 高带宽在线测算" },
   { href: "/compare/unlimited-vs-traffic-proxy/", title: "不限流量 vs 按流量代理对比", desc: "按 GB、并发线程、不限量端口与高带宽成本选型" },
   { href: "/compare/tunnel-vs-residential-vs-static/", title: "隧道 vs 住宅 vs 静态代理对比", desc: "5 类标准海外代理全维度规格与场景边界对照" }
 ];
@@ -693,7 +805,88 @@ function renderCell(cell) {
   return escapeHtml(cell);
 }
 
-export function renderSeoLandingDocument(page, { header, footer, assetVersion, refinementAssetVersion }) {
+function renderVideoCalculatorSection() {
+  return `
+      <section class="seo-section seo-section-soft" id="calculator">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>视频下载带宽与流量成本在线测算器</h2>
+            <p>输入预计下载总规模与完成周期，自动估算所需持续聚合带宽、含重试放大的实际传输量以及按流量计费参考花费。</p>
+          </header>
+          <div class="video-calc-shell" id="videoBandwidthCalc">
+            <div class="video-calc-card">
+              <h3>输入任务规模参数</h3>
+              <div class="video-calc-presets" role="group" aria-label="常用规模快捷选择">
+                <button class="video-calc-preset" type="button" data-preset-tb="1">1 TB</button>
+                <button class="video-calc-preset" type="button" data-preset-tb="10">10 TB</button>
+                <button class="video-calc-preset is-active" type="button" data-preset-tb="50">50 TB</button>
+                <button class="video-calc-preset" type="button" data-preset-tb="100">100 TB</button>
+                <button class="video-calc-preset" type="button" data-preset-tb="500">500 TB</button>
+              </div>
+              <div class="video-calc-field">
+                <label for="calcVolumeTb">预计下载公开视频总数据量（TB）</label>
+                <input id="calcVolumeTb" type="number" min="0.1" max="10000" step="0.5" value="50">
+                <small>1 TB = 1,024 GB；包含视频流、音频轨道与字幕文件总落盘量。</small>
+              </div>
+              <div class="video-calc-field">
+                <label for="calcDays">期望完成周期（天）</label>
+                <input id="calcDays" type="number" min="1" max="365" step="1" value="30">
+                <small>按连续运行天数折算持续聚合带宽需求。</small>
+              </div>
+              <div class="video-calc-field">
+                <label for="calcRetry">预估失败重传与分片重试放大</label>
+                <select id="calcRetry">
+                  <option value="0.1">+10%（源站较稳定）</option>
+                  <option value="0.2" selected>+20%（常规视频与 HLS 分片）</option>
+                  <option value="0.3">+30%（高限流 / 大文件长连接）</option>
+                </select>
+              </div>
+              <div class="video-calc-field">
+                <label for="calcUtil">有效链路带宽利用率</label>
+                <select id="calcUtil">
+                  <option value="0.6">60%（保守冗余估算）</option>
+                  <option value="0.7" selected>70%（工程常态推荐值）</option>
+                  <option value="0.8">80%（多节点满载调优）</option>
+                </select>
+              </div>
+            </div>
+            <div class="video-calc-card is-result" aria-live="polite">
+              <h3>测算结果与选型建议</h3>
+              <div class="video-calc-metrics">
+                <div class="video-calc-metric is-highlight">
+                  <span>建议持续聚合带宽</span>
+                  <strong id="calcBandwidth">271 Mbps</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>按 ¥3/GB 估算流量费</span>
+                  <strong id="calcTrafficCost">¥184,320</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>含重试实际代理传输量</span>
+                  <strong id="calcEffectiveTb">60.0 TB（约 61,440 GB）</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>日均有效吞吐目标</span>
+                  <strong id="calcDailyTb">2.00 TB / 天</strong>
+                </div>
+              </div>
+              <div class="video-calc-rec">
+                <small>系统推荐方案</small>
+                <strong id="calcRecommendation">高带宽代理 IP（10Gbps+ 不限流量定制池）</strong>
+                <p id="calcRecommendationNote">预计传输量已进入 TB 级高吞吐区间，按 GB 计费会随重传线性放大；建议采用不限流量高带宽代理，按目标站点做 PoC 并锁定固定周期成本。</p>
+              </div>
+              <div class="video-calc-actions">
+                <a class="btn btn-primary" id="calcPrimaryAction" href="/contact.html#solutions">联系架构师评估高带宽 PoC</a>
+                <button class="btn btn-on-dark" id="calcCopySummary" type="button">复制测算摘要</button>
+              </div>
+              <p class="video-calc-feedback" id="calcCopyFeedback" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>`;
+}
+
+export function renderSeoLandingDocument(page, { header, footer, assetVersion, seoLandingAssetVersion = assetVersion, refinementAssetVersion }) {
   const canonical = `${siteUrl}${page.route}`;
   const normalizedHeader = normalizeRootRelativeMarkup(
     header
@@ -727,7 +920,7 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, r
   <meta name="twitter:image" content="${siteUrl}/assets/original-123proxy-logo-final.jpg">
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="/assets/product-detail.css?v=${assetVersion}">
-  <link rel="stylesheet" href="/assets/seo-landing.css?v=${assetVersion}">
+  <link rel="stylesheet" href="/assets/seo-landing.css?v=${seoLandingAssetVersion}">
   <link rel="stylesheet" href="/assets/visual-refinement.css?v=${refinementAssetVersion}">
   <script type="application/ld+json">${renderSchema(page)}</script>
 </head>
@@ -747,8 +940,8 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, r
               <h1>${escapeHtml(page.h1)}</h1>
               <p class="seo-hero-lead">${escapeHtml(page.lead)}</p>
               <div class="seo-hero-actions">
-                <a class="btn btn-primary" href="${escapeHtml(page.primaryCta.href)}"${page.primaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon("flask-conical")}${escapeHtml(page.primaryCta.label)}</a>
-                <a class="btn" href="${escapeHtml(page.secondaryCta.href)}"${page.secondaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon("tag")}${escapeHtml(page.secondaryCta.label)}</a>
+                <a class="btn btn-primary" href="${escapeHtml(page.primaryCta.href)}"${page.primaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon(page.primaryCta.icon || "flask-conical")}${escapeHtml(page.primaryCta.label)}</a>
+                <a class="btn" href="${escapeHtml(page.secondaryCta.href)}"${page.secondaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon(page.secondaryCta.icon || "tag")}${escapeHtml(page.secondaryCta.label)}</a>
               </div>
               <div class="seo-hero-points">
                 ${page.points.map((point) => `<span class="seo-hero-point">${icon("circle-check")}${escapeHtml(point)}</span>`).join("")}
@@ -775,6 +968,8 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, r
           ${page.navLinks.map(([href, label]) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`).join("")}
         </div>
       </nav>
+
+      ${page.hasVideoCalculator ? renderVideoCalculatorSection() : ""}
 
       <section class="seo-section" id="comparison">
         <div class="container">
@@ -825,7 +1020,7 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, r
             <ul class="seo-code-notes">
               ${page.codeNotes.map((note) => `<li>${icon("check")}<span>${escapeHtml(note)}</span></li>`).join("")}
             </ul>
-            <p style="margin-top:20px;"><a class="seo-card-link" href="/developers/">进入开发者中心查看 9 个完整代码案例${icon("arrow-right")}</a></p>
+            <p style="margin-top:20px;"><a class="seo-card-link" href="${escapeHtml(page.codeCtaHref || "/developers/")}">${escapeHtml(page.codeCtaLabel || "进入开发者中心查看 10 个完整代码案例")}${icon("arrow-right")}</a></p>
           </div>
           <div class="seo-code-box">
             <div class="seo-code-head">
@@ -886,6 +1081,7 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, r
   </div>
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/assets/product-static.js?v=${assetVersion}"></script>
+  ${page.hasVideoCalculator ? `<script src="/assets/video-bandwidth-calc.js?v=${seoLandingAssetVersion}"></script>` : ""}
 </body>
 </html>`;
 }

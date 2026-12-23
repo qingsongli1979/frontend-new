@@ -134,7 +134,7 @@ with requests.get(
     zhFile: "ai-video-proxy.html",
     name: "视频与多模态数据方案",
     title: "视频与多模态爬虫代理 - 10Gbps+不限流量批量下载 | 123Proxy",
-    keywords: "视频爬虫代理,多模态数据下载代理,yt-dlp代理IP,不限流量视频代理,高带宽媒体下载",
+    keywords: "视频下载代理IP,视频爬虫代理,多模态数据下载代理,yt-dlp代理配置,10Gbps视频代理,不限流量视频代理,高带宽媒体下载",
     description: "123Proxy 视频与多模态爬虫代理提供 10Gbps+ 单项目不限流量带宽与定制代理池，适配 yt-dlp、cURL、requests 批量下载公开视频、音频、字幕与元数据，支持 Sticky Session。",
     eyebrow: "VIDEO & MULTIMODAL DATA SCRAPING",
     titleLines: ["公开视频、音频与字幕", "批量下载代理"],
@@ -142,7 +142,6 @@ with requests.get(
     primaryLabel: "获取视频下载方案",
     secondaryLabel: "查看接入示例",
     secondaryUrl: "#developers",
-    secondaryUrl: "#architecture",
     points: ["yt-dlp / curl / requests", "重试 / Sticky Session", "不限流量", "10Gbps+ 单项目带宽"],
     visual: {
       label: "多模态下载任务",
@@ -188,6 +187,8 @@ with requests.get(
       title: "视频下载主链路使用高带宽代理",
       text: "不限流量代理承载媒体下载和失败重传；公开视频列表存在地区差异时，使用住宅代理发现页面。",
       points: commonHighBandwidthPointsZh,
+      extraHref: "/compare/video-download-proxy-cost/",
+      extraLabel: "测算带宽与按流量成本",
       facts: [
         ...commonHighBandwidthFactsZh,
         ["地区页面", "住宅代理补充", "用于需要国家或地区身份的公开列表发现"]
@@ -215,7 +216,12 @@ with requests.get(
   --retries 8 \\
   --fragment-retries 20 \\
   "https://target.example/public-video"`,
-      points: ["按任务分配 SESSION", "显式设置重试与分片重试", "保存对象元数据与校验结果"]
+      points: ["按任务分配 SESSION", "显式设置重试与分片重试", "保存对象元数据与校验结果"],
+      links: [
+        ["/developers/examples/yt-dlp-proxy/", "查看 yt-dlp 完整 Python 案例"],
+        ["/compare/video-download-proxy-cost/", "视频带宽与成本测算器"]
+      ],
+      secondaryNoteLink: ["/ai-youtube-api.html", "只需公开视频元数据、字幕或评论？直接查看 YouTube 爬虫 API"]
     },
     faqs: [
       ["yt-dlp 返回 429 或 403 怎么办？", "先检查目标响应与 Retry-After，降低单站点并发并设置退避和失败上限；再按任务分配不同 SESSION，避免所有下载集中在同一出口。代理不能替代平台授权或绕过访问控制。"],
@@ -1138,6 +1144,7 @@ export function renderSolutionMain(page, { icon, escapeHtml, locale = "zh-CN" })
               <h3>${e(recommendationName)}</h3>
               <div class="solution-product-points">${page.recommendation.points.map((point) => `<span>${icon("circle-check")}${e(point)}</span>`).join("")}</div>
               <div class="hero-actions"><a class="btn btn-primary" href="${e(recommendationUrl)}">${icon(recommendationIcon)}${e(recommendationButton)}</a><a class="btn" href="${t.secondaryHref}">${icon("messages-square")}${t.sales}</a></div>
+              ${page.recommendation.extraHref ? `<p style="margin: 14px 0 0;"><a class="inline-link" href="${e(page.recommendation.extraHref)}">${e(page.recommendation.extraLabel)}${icon("arrow-right")}</a></p>` : ""}
             </article>
             <div class="solution-product-secondary">${page.recommendation.facts.map(([label, value, note]) => `<div><span>${e(label)}</span><strong>${e(value)}</strong><small>${e(note)}</small></div>`).join("")}</div>
           </div>
@@ -1159,6 +1166,8 @@ export function renderSolutionMain(page, { icon, escapeHtml, locale = "zh-CN" })
             <h2>${e(page.developer.title)}</h2>
             <p>${e(page.developer.text)}</p>
             <div class="developer-points">${page.developer.points.map((point) => `<span class="developer-point">${icon("check")}${e(point)}</span>`).join("")}</div>
+            ${page.developer.links ? `<div class="hero-actions" style="margin-top: 20px;">${page.developer.links.map(([href, label], index) => `<a class="btn ${index === 0 ? "btn-primary" : "btn-on-dark"}" href="${e(href)}">${icon(index === 0 ? "code-2" : "calculator")}${e(label)}</a>`).join("")}</div>` : ""}
+            ${page.developer.secondaryNoteLink ? `<p style="margin: 14px 0 0; font-size: 14px;"><a href="${e(page.developer.secondaryNoteLink[0])}" style="color: #93c5fd; text-decoration: underline; text-underline-offset: 4px;">${e(page.developer.secondaryNoteLink[1])}</a></p>` : ""}
           </div>
           <div class="code-window solution-code-window">
             <div class="code-head"><span>${e(page.developer.label)}</span><span>${t.code}</span></div>

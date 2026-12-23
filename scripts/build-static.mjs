@@ -19,6 +19,7 @@ const assetVersion = "20260813-05";
 const pricingAssetVersion = "20260823-01";
 const refinementAssetVersion = "20260813-05";
 const conversionAssetVersion = "20260813-01";
+const seoLandingAssetVersion = "20261222-01";
 const googleTagId = "GT-WF3B5LNX";
 const googleAnalyticsId = "G-HKXV4GGFVT";
 const googleAdsId = "AW-11399174770";
@@ -487,7 +488,7 @@ function renderNetworkHead(page) {
   <link rel="preload" as="image" href="assets/global-network-map.png">
   <link rel="stylesheet" href="assets/product-detail.css?v=${assetVersion}">
   <link rel="stylesheet" href="assets/network-detail.css?v=${assetVersion}">
-  <link rel="stylesheet" href="assets/seo-landing.css?v=${assetVersion}">
+  <link rel="stylesheet" href="assets/seo-landing.css?v=${seoLandingAssetVersion}">
   <link rel="stylesheet" href="assets/visual-refinement.css?v=${refinementAssetVersion}">
   ${block}`;
 }
@@ -571,7 +572,7 @@ function renderPricingHead(page) {
   <link rel="preconnect" href="https://unpkg.com">
   <link rel="stylesheet" href="assets/product-detail.css?v=${assetVersion}">
   <link rel="stylesheet" href="assets/pricing-detail.css?v=${pricingAssetVersion}">
-  <link rel="stylesheet" href="assets/seo-landing.css?v=${assetVersion}">
+  <link rel="stylesheet" href="assets/seo-landing.css?v=${seoLandingAssetVersion}">
   <link rel="stylesheet" href="assets/visual-refinement.css?v=${refinementAssetVersion}">
   ${block}`;
 }
@@ -885,6 +886,7 @@ globalThis.__SEO_FOOTER__ = footerMarkup();`, shellContext);
         header: shellContext.__SEO_HEADER__,
         footer: shellContext.__SEO_FOOTER__,
         assetVersion,
+        seoLandingAssetVersion,
         refinementAssetVersion
       }),
       "utf8"

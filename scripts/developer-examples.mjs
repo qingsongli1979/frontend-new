@@ -5,9 +5,9 @@ export const developerExamplePages = {
     exampleKey: "hub",
     output: "developers/examples/index.html",
     route: "/developers/examples/",
-    title: "爬虫代理接入案例 | Scrapy、Playwright、Puppeteer、Colly | 123Proxy",
-    keywords: "爬虫代理代码示例,Python爬虫代理,Scrapy代理,Playwright代理,Selenium代理,Puppeteer代理",
-    description: "123Proxy 完整爬虫代理接入案例：Python Requests、Scrapy、Playwright、Node.js Puppeteer、Golang Colly、Java Jsoup 和 PHP cURL，使用真实网关域名并输出结构化数据。",
+    title: "爬虫代理接入案例 | Scrapy、Playwright、yt-dlp、Puppeteer、Colly | 123Proxy",
+    keywords: "爬虫代理代码示例,Python爬虫代理,Scrapy代理,Playwright代理,yt-dlp代理配置,Selenium代理,Puppeteer代理",
+    description: "123Proxy 10 个完整可运行爬虫代理接入案例：Python Requests、Scrapy、Playwright、Selenium、yt-dlp 视频下载、Node.js Puppeteer、Axios、Golang Colly、Java Jsoup 和 PHP cURL，使用真实网关域名并输出结构化数据。",
     heading: "可直接运行的爬虫代理案例"
   },
   exampleRequests: {
@@ -148,6 +148,23 @@ export const developerExamplePages = {
     runtimePlatform: "PHP 8.1+",
     framework: "cURL + DOMXPath",
     targetType: "静态分页网页"
+  },
+  exampleYtDlp: {
+    key: "example-ytdlp",
+    kind: "example",
+    exampleKey: "ytdlp",
+    output: "developers/examples/yt-dlp-proxy/index.html",
+    route: "/developers/examples/yt-dlp-proxy/",
+    title: "yt-dlp 代理配置与批量视频下载完整案例 | 123Proxy",
+    keywords: "yt-dlp代理配置,yt-dlp批量下载代理,yt-dlp 429限流,yt-dlp高带宽代理,视频爬虫代理代码,Sticky Session视频下载",
+    description: "Python 调用 yt-dlp 通过 123Proxy 高带宽代理网关批量下载公开开源视频、字幕与元数据，包含代理账密 URL 编码、Sticky Session、分片重试、429 指数退避与 JSONL 吞吐报告输出。",
+    heading: "Python yt-dlp 视频下载代理",
+    programmingLanguage: "Python",
+    runtimePlatform: "Python 3.10+ / yt-dlp",
+    framework: "yt-dlp + Python",
+    targetType: "公开视频、字幕与元数据",
+    productKey: "highBandwidth",
+    consoleProduct: "tunnel"
   }
 };
 
@@ -161,7 +178,8 @@ export const developerExampleOrder = [
   "exampleAxios",
   "exampleColly",
   "exampleJsoup",
-  "examplePhp"
+  "examplePhp",
+  "exampleYtDlp"
 ];
 
 export const developerExampleSearch = [
@@ -224,6 +242,12 @@ export const developerExampleSearch = [
     section: "框架案例",
     href: "/developers/examples/php-curl-proxy/",
     keywords: "php curl proxy domdocument xpath json"
+  },
+  {
+    title: "Python yt-dlp 视频下载代理",
+    section: "框架案例",
+    href: "/developers/examples/yt-dlp-proxy/",
+    keywords: "yt-dlp python video download proxy high bandwidth sticky session fragment retries 429 jsonl 视频下载 高带宽"
   }
 ];
 
@@ -1097,7 +1121,136 @@ file_put_contents(
     'quotes-php.json',
     json_encode($records, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE)
 );
-echo 'saved ' . count($records) . " records to quotes-php.json\\n";`
+echo 'saved ' . count($records) . " records to quotes-php.json\\n";`,
+
+  ytdlp: `# requirements:
+#   python -m pip install yt-dlp
+# run:
+#   export PROXY_USER="替换为控制台或高带宽项目下发的完整代理用户名"
+#   export PROXY_PASS="替换为控制台或高带宽项目下发的代理密码"
+#   python download_videos.py
+#
+# 说明：
+# 1. 高带宽代理项目网关示例为 proxy.123proxy.cn:9000（实际端口以项目交付为准）；
+#    小规模 PoC 可改为隧道代理固定网关 proxy.123proxy.cn:36923；
+#    如需按国家定向发现公开元数据，可改为 residential.123proxy.cn:33000。
+# 2. Sticky Session 参数属于完整代理用户名的一部分，请直接写入 PROXY_USER，
+#    使单个视频的页面清单与媒体分片保持在同一出口 IP。
+# 3. 仅用于依法可访问的公开/开源授权媒体，请遵守目标站点条款与版权要求。
+import json
+import os
+import random
+import time
+from pathlib import Path
+from urllib.parse import quote
+
+from yt_dlp import YoutubeDL
+from yt_dlp.utils import DownloadError
+
+PROXY_HOST = "proxy.123proxy.cn"
+PROXY_PORT = 9000
+PROXY_USER = os.environ["PROXY_USER"]
+PROXY_PASS = os.environ["PROXY_PASS"]
+
+# 使用 Internet Archive 开源公开电影 Big Buck Bunny (CC-BY 3.0) 作为安全测试目标
+TARGET_URLS = [
+    "https://archive.org/details/BigBuckBunny_124",
+]
+OUTPUT_DIR = Path("downloads")
+REPORT_FILE = Path("video-download-report.jsonl")
+MAX_TASK_ATTEMPTS = 3
+
+proxy_user = quote(PROXY_USER, safe="")
+proxy_pass = quote(PROXY_PASS, safe="")
+proxy_url = f"http://{proxy_user}:{proxy_pass}@{PROXY_HOST}:{PROXY_PORT}"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def build_ydl_options() -> dict:
+    return {
+        "proxy": proxy_url,
+        "format": "best[ext=mp4][height<=480]/best[height<=480]/best",
+        "outtmpl": str(OUTPUT_DIR / "%(id)s.%(ext)s"),
+        "retries": 8,
+        "fragment_retries": 20,
+        "socket_timeout": 30,
+        "continuedl": True,
+        "writesubtitles": True,
+        "writeinfojson": True,
+        "noplaylist": True,
+        "quiet": True,
+        "no_warnings": True,
+        "noprogress": True,
+    }
+
+
+def is_retryable_error(message: str) -> bool:
+    lowered = message.lower()
+    retry_tokens = ("429", "too many requests", "502", "503", "504", "timed out", "connection reset", "econnreset")
+    return any(token in lowered for token in retry_tokens)
+
+
+def download_one(url: str) -> dict:
+    started_at = time.perf_counter()
+    last_error = ""
+    attempts_made = 0
+
+    for attempt in range(1, MAX_TASK_ATTEMPTS + 1):
+        attempts_made = attempt
+        try:
+            with YoutubeDL(build_ydl_options()) as ydl:
+                info = ydl.extract_info(url, download=True)
+                requested = info.get("requested_downloads") or []
+                downloaded_path = requested[0].get("filepath") if requested else ""
+                filepath = Path(downloaded_path or ydl.prepare_filename(info))
+            elapsed = max(time.perf_counter() - started_at, 0.001)
+            file_bytes = filepath.stat().st_size if filepath.exists() else 0
+            throughput_mbps = round((file_bytes * 8) / (elapsed * 1_000_000), 2)
+            return {
+                "source_url": url,
+                "video_id": info.get("id", ""),
+                "title": info.get("title", ""),
+                "duration_sec": info.get("duration"),
+                "output_file": str(filepath),
+                "file_bytes": file_bytes,
+                "elapsed_sec": round(elapsed, 2),
+                "throughput_mbps": throughput_mbps,
+                "attempts": attempts_made,
+                "status": "ok",
+                "error": "",
+            }
+        except DownloadError as exc:
+            last_error = str(exc)
+            if attempt >= MAX_TASK_ATTEMPTS or not is_retryable_error(last_error):
+                break
+            backoff = min(30.0, (2 ** attempt) + random.uniform(0.5, 1.8))
+            time.sleep(backoff)
+
+    elapsed = max(time.perf_counter() - started_at, 0.001)
+    return {
+        "source_url": url,
+        "video_id": "",
+        "title": "",
+        "duration_sec": None,
+        "output_file": "",
+        "file_bytes": 0,
+        "elapsed_sec": round(elapsed, 2),
+        "throughput_mbps": 0.0,
+        "attempts": attempts_made,
+        "status": "failed",
+        "error": last_error,
+    }
+
+
+records = [download_one(target_url) for target_url in TARGET_URLS]
+
+with REPORT_FILE.open("w", encoding="utf-8") as handle:
+    for record in records:
+        handle.write(json.dumps(record, ensure_ascii=False) + "\\n")
+
+ok_count = sum(1 for item in records if item["status"] == "ok")
+print(f"completed {ok_count}/{len(records)} tasks, report saved to {REPORT_FILE}")`
 };
 
 const gatewayRows = [
@@ -1118,6 +1271,12 @@ const gatewayRows = [
     "unlimit.residential.123proxy.cn",
     "10253",
     "不限流量住宅任务"
+  ],
+  [
+    "高带宽代理 IP",
+    "proxy.123proxy.cn",
+    "9000（项目示例）",
+    "10Gbps+ 视频/图片/大对象下载"
   ],
   [
     "两类静态代理",
@@ -1396,6 +1555,54 @@ const guides = {
       ["PHP缺少DOMDocument怎么办？", "需要启用dom扩展；缺少cURL时也必须先启用curl扩展。"],
       ["如何改为SOCKS5？", "将CURLOPT_PROXYTYPE改为CURLPROXY_SOCKS5_HOSTNAME，并使用控制台生成的SOCKS接入信息。"]
     ]
+  },
+  ytdlp: {
+    label: "PYTHON MEDIA DOWNLOADER",
+    title: "批量下载公开视频、字幕、元数据并输出吞吐报告",
+    lead: "通过 Python 调用 yt-dlp 接入 123Proxy 高带宽代理网关，统一处理代理账密 URL 编码、Sticky Session、分片重试、HTTP 429 指数退避，并将每个视频的大小、耗时与实测吞吐写入结构化 JSON Lines 报告。",
+    language: "Python 3.10+",
+    framework: "yt-dlp + Python",
+    target: "Internet Archive 开源视频",
+    targetUrl: "https://archive.org/details/BigBuckBunny_124",
+    output: "video-download-report.jsonl",
+    codeLabel: "download_videos.py",
+    code: developerExampleSnippets.ytdlp,
+    gateway: "proxy.123proxy.cn",
+    port: 9000,
+    productName: "高带宽代理 IP",
+    consoleProduct: "tunnel",
+    productGuide: "/high-bandwidth-proxy.html",
+    productGuideLabel: "查看 10Gbps+ 不限流量高带宽代理方案",
+    primaryActionHref: "/contact.html#solutions",
+    primaryActionLabel: "申请高带宽测试与报价",
+    envComment: "高带宽项目网关示例：proxy.123proxy.cn:9000（小规模 PoC 可改为隧道代理固定网关 proxy.123proxy.cn:36923）",
+    gatewayNote: "代码默认指向高带宽代理项目网关示例 <code>proxy.123proxy.cn:9000</code>（生产项目端口与带宽按目标站点与数据规模评估交付；小规模 PoC 可直接改为隧道代理固定网关 <code>proxy.123proxy.cn:36923</code>）。你只需把控制台或项目下发的完整代理用户名与密码写入环境变量 <code>PROXY_USER</code>、<code>PROXY_PASS</code>。",
+    relatedLinks: [
+      ["/compare/video-download-proxy-cost/", "视频下载代理成本测算器", "输入 TB 数据量与工期，对比按流量 vs 高带宽方案"],
+      ["/ai-video-proxy.html", "视频与多模态数据代理方案", "查看 10Gbps+ 视频、音频、字幕批量下载架构"],
+      ["/ai-youtube-api.html", "YouTube 爬虫 API", "只需公开视频元数据、字幕与评论时的托管 JSON 接口"],
+      ["/developers/guides/proxy-errors-retries/", "407/403/429 错误与重试指南", "按认证、代理链路与源站限流分层排查中断原因"]
+    ],
+    docs: [
+      ["yt-dlp 官方仓库与参数文档", "https://github.com/yt-dlp/yt-dlp"],
+      ["yt-dlp 代理与网络选项", "https://github.com/yt-dlp/yt-dlp#network-options"],
+      ["yt-dlp 下载重试选项", "https://github.com/yt-dlp/yt-dlp#download-options"],
+      ["开源测试视频（Big Buck Bunny, CC-BY 3.0）", "https://archive.org/details/BigBuckBunny_124"]
+    ],
+    checks: [
+      "PROXY_USER 与 PROXY_PASS 经 urllib.parse.quote 编码，避免特殊字符破坏代理 URL",
+      "支持 Sticky Session 完整代理用户名，避免拉清单与下载媒体分片时切换出口 IP",
+      "显式配置 retries、fragment_retries、socket_timeout 与 continuedl 断点续传",
+      "仅对 429、5xx、超时和连接重置执行带抖动的指数退避，403/404 不盲目死循环重试",
+      "落盘后统计 file_bytes、elapsed_sec 与 throughput_mbps，输出结构化 video-download-report.jsonl"
+    ],
+    faq: [
+      ["yt-dlp 下载返回 429 或 403 怎么处理？", "先降低单目标域名并发并增加指数退避与随机抖动，不要在 429 后立即高频重试；同时为不同下载任务分配独立 Sticky Session 避免单出口过载。403 或平台授权限制不可通过盲目重跑绕过，需确认目标内容为依法可访问的公开资源。"],
+      ["大视频或 HLS/DASH 分片中途报 ECONNRESET 怎么办？", "在 YoutubeDL 选项中同时设置 retries、fragment_retries、socket_timeout 与 continuedl，并在任务层把失败 URL 写入死信队列延后补跑。长期大文件任务应切至 123Proxy 高带宽代理，避免按 GB 计费被失败重传放大成本。"],
+      ["如何给每个视频任务保持同一个出口 IP（Sticky Session）？", "123Proxy 的会话参数属于完整代理用户名的一部分。将控制台或高带宽项目配置生成的带 SESSION 完整代理用户名写入 PROXY_USER，单个视频的页面清单、字幕与媒体分片就会走同一出口。"],
+      ["小规模 PoC 和 TB 级批量下载分别选哪个网关？", "几十 GB 内的功能验证可先用隧道代理固定网关 proxy.123proxy.cn:36923（支持免费测试），或用隧道住宅代理 residential.123proxy.cn:33000 完成按国家定向的公开列表发现；进入 10TB 以上持续视频下载后，建议切至 10Gbps+ 不限流量高带宽代理。"],
+      ["如果只需要视频元数据、字幕和评论，必须自己跑 yt-dlp 吗？", "不需要。若核心目标是结构化获取公开视频标题、描述、字幕文本与评论，可直接评估 123Proxy YouTube 爬虫 API，通过 REST/JSON 与 Webhook 交付到对象存储，省去下载集群与代理池维护。"]
+    ]
   }
 };
 
@@ -1416,9 +1623,9 @@ function articleHeader(page, icon, guide = null) {
         ["输出", guide.output]
       ]
     : [
-        ["框架", "9种完整案例"],
+        ["框架", "10种完整案例"],
         ["网关", "123Proxy固定域名"],
-        ["测试目标", "3类公开沙箱"],
+        ["测试目标", "4类公开测试目标"],
         ["交付", "结构化文件"]
       ];
   return `
@@ -1435,7 +1642,7 @@ function articleHeader(page, icon, guide = null) {
         ${facts.map(([label, value]) => `<span><small>${label}</small><strong>${value}</strong></span>`).join("")}
       </div>
       <div class="docs-article-actions">
-        <a class="btn btn-primary" href="${guide ? `https://console.123proxy.cn/app/#extract?product=${guide.consoleProduct || page.consoleProduct || "tunnel"}` : "https://console.123proxy.cn/app/"}">${icon("terminal")}${guide ? "打开对应产品提取" : "打开控制台获取账密"}</a>
+        <a class="btn btn-primary" href="${guide ? (guide.primaryActionHref || `https://console.123proxy.cn/app/#extract?product=${guide.consoleProduct || page.consoleProduct || "tunnel"}`) : "https://console.123proxy.cn/app/"}">${icon("terminal")}${guide ? (guide.primaryActionLabel || "打开对应产品提取") : "打开控制台获取账密"}</a>
         ${guide ? `<a class="btn docs-secondary-button" href="${guide.targetUrl}" target="_blank" rel="noreferrer">${icon("external-link")}查看测试目标</a>` : ""}
       </div>
     </header>`;
@@ -1447,6 +1654,7 @@ function exampleCards(icon) {
     ["scrapy-proxy", "Python", "Scrapy", "列表 + 详情 + 分页", "books.jsonl", "workflow"],
     ["playwright-proxy", "Python", "Playwright", "JavaScript渲染", "quotes-playwright.json", "panels-top-left"],
     ["selenium-proxy", "Python", "Selenium 4", "JavaScript渲染", "quotes-selenium.json", "monitor-dot"],
+    ["yt-dlp-proxy", "Python", "yt-dlp + Python", "公开视频/字幕/元数据", "video-download-report.jsonl", "video"],
     ["puppeteer-proxy", "Node.js", "Puppeteer", "无限滚动页面", "quotes-puppeteer.json", "mouse-pointer-2"],
     ["nodejs-axios-proxy", "Node.js", "Axios + Cheerio", "静态分页网页", "quotes-axios.jsonl", "send"],
     ["go-colly-proxy", "Go", "Colly", "并发分页爬取", "quotes-colly.csv", "boxes"],
@@ -1501,6 +1709,7 @@ function renderHub(page, helpers) {
         <article>${icon("network")}<div><strong>httpbin</strong><p>验证出口IP、请求头、状态码与超时，不承担业务爬取。</p><code>https://httpbin.org/ip</code></div></article>
         <article>${icon("list-tree")}<div><strong>Quotes to Scrape</strong><p>覆盖静态分页、JavaScript渲染和无限滚动页面。</p><code>https://quotes.toscrape.com/</code></div></article>
         <article>${icon("library")}<div><strong>Books to Scrape</strong><p>覆盖商品列表、详情页、相对链接和多页目录。</p><code>https://books.toscrape.com/</code></div></article>
+        <article>${icon("video")}<div><strong>Internet Archive 开源视频</strong><p>公开 CC-BY 开源影片，验证 yt-dlp 代理下载、字幕提取与吞吐统计。</p><code>https://archive.org/details/BigBuckBunny_124</code></div></article>
       </div>
       <p class="docs-quiet-note">${icon("shield-check")}这些站点专用于爬虫学习和技术验证。迁移到业务目标前，仍需确认访问授权、robots规则、服务条款、个人信息和数据使用边界。</p>
     </section>
@@ -1509,6 +1718,7 @@ function renderHub(page, helpers) {
       <div class="docs-section-title"><span>05</span><div><small>PRODUCT MAPPING</small><h2>按爬虫行为选择代理套餐</h2></div></div>
       <div class="docs-compare-table">
         <div class="docs-compare-head"><span>爬虫行为</span><span>推荐起点</span><span>代码调整</span></div>
+        <div><strong>TB 级视频/音频/大对象下载</strong><span>高带宽代理 IP（10Gbps+ 不限流量）</span><span>配置项目网关并按任务使用 Sticky Session</span></div>
         <div><strong>高频HTTP列表与详情</strong><span>隧道代理（爬虫混合池）</span><span>默认网关即可运行</span></div>
         <div><strong>明确国家与连续SESSION</strong><span>隧道住宅代理</span><span>替换网关并使用完整路由用户名</span></div>
         <div><strong>持续浏览器自动化</strong><span>不限量动态住宅</span><span>固定网关端口10253</span></div>
@@ -1530,12 +1740,13 @@ function renderGuide(page, guide, helpers) {
   const port = guide.port || 36923;
   const productName = guide.productName || "隧道代理";
   const productGuide = guide.productGuide || "/developers/products/scraping-rotating-proxy/";
+  const envComment = guide.envComment || `${productName}固定网关：${gateway}:${port}`;
   const envBash = `export PROXY_USER="替换为控制台代理用户名"
 export PROXY_PASS="替换为控制台代理密码"
-# ${productName}固定网关：${gateway}:${port}`;
+# ${envComment}`;
   const envPowerShell = `$env:PROXY_USER="替换为控制台代理用户名"
 $env:PROXY_PASS="替换为控制台代理密码"
-# ${productName}固定网关：${gateway}:${port}`;
+# ${envComment}`;
   const content = `
     ${articleHeader(page, icon, guide)}
 
@@ -1546,7 +1757,8 @@ $env:PROXY_PASS="替换为控制台代理密码"
         <span><small>运行时</small><strong>${guide.language}</strong><code>${guide.framework}</code></span>
         <span><small>输出文件</small><strong>结构化数据</strong><code>${guide.output}</code></span>
       </div>
-      <p>代码直接连接${productName}固定网关 <code>${gateway}:${port}</code>。主机与端口无需替换，出口路由由当前产品配置决定；你只需设置控制台生成的完整代理用户名和密码。</p>
+      <p>${guide.gatewayNote || `代码直接连接${productName}固定网关 <code>${gateway}:${port}</code>。主机与端口无需替换，出口路由由当前产品配置决定；你只需设置控制台生成的完整代理用户名和密码。`}</p>
+      ${guide.relatedLinks ? `<div class="docs-guide-list" style="margin-top: 16px;">${guide.relatedLinks.map(([href, title, desc]) => `<a href="${href}"><span>${icon("arrow-up-right")}</span><div><strong>${title}</strong><p>${desc}</p></div>${icon("arrow-right")}</a>`).join("")}</div>` : ""}
     </section>
 
     <section id="credentials">
@@ -1599,7 +1811,7 @@ $env:PROXY_PASS="替换为控制台代理密码"
 
     <nav class="docs-next">
       <span>对应产品手册</span>
-      <a href="${productGuide}"><div><small>${productName}</small><strong>查看认证、地区与轮转规则</strong></div>${icon("arrow-right")}</a>
+      <a href="${productGuide}"><div><small>${productName}</small><strong>${guide.productGuideLabel || "查看认证、地区与轮转规则"}</strong></div>${icon("arrow-right")}</a>
     </nav>`;
   return articleLayout(page, content, [
     ["#result", "案例结果"],

@@ -25,6 +25,7 @@
 - [代理价格与免费测试](https://www.123proxy.cn/pricing.html)：5 类标准代理实时计价器、周期折扣、免费测试条件与高带宽项目入口。
 - [不限流量代理 vs 按流量代理选型指南](https://www.123proxy.cn/compare/unlimited-vs-traffic-proxy/)：按 GB 流量、并发线程、不限量住宅端口与 10Gbps+ 高带宽四种计费模式对比与成本测算方法。
 - [隧道代理 vs 动态住宅 vs 长效静态对比](https://www.123proxy.cn/compare/tunnel-vs-residential-vs-static/)：5 类标准代理在 IP 来源、地区定位、SESSION/轮转、协议认证与起步价上的全维度边界对照。
+- [视频下载高带宽代理 vs 按流量成本测算](https://www.123proxy.cn/compare/video-download-proxy-cost/)：按 70% 有效利用率换算 1Gbps/10Gbps 日下载量（≈ 7.4 / 74 TB/天）、对比按流量 ¥3/GB 成本拐点，含在线带宽计算器与 yt-dlp 基准架构。
 
 ## AI 数据爬虫方案
 
@@ -47,13 +48,14 @@
 
 ## 开发者中心与可运行案例
 
-- [开发者中心首页](https://www.123proxy.cn/developers/)：快速入门、5 类产品接入手册、4 篇工程实践指南与 9 个多语言完整案例。
+- [开发者中心首页](https://www.123proxy.cn/developers/)：快速入门、5 类产品接入手册、4 篇工程实践指南与 10 个多语言完整案例。
 - [5 分钟快速开始](https://www.123proxy.cn/developers/getting-started/)：控制台生成代理、cURL 验证与 Python/Node.js/Go/Java/PHP/Scrapy/Playwright 示例。
 - [工程实践指南：并发、QPS 与响应时间](https://www.123proxy.cn/developers/guides/concurrency-qps-performance/)
 - [工程实践指南：SESSION、地区定位与出口轮转](https://www.123proxy.cn/developers/guides/session-geo-rotation/)
 - [工程实践指南：407/403/429、超时与重试排查](https://www.123proxy.cn/developers/guides/proxy-errors-retries/)
 - [工程实践指南：爬虫代理产品选型边界](https://www.123proxy.cn/developers/guides/proxy-product-selection/)
-- [9 个完整可运行爬虫代理代码案例](https://www.123proxy.cn/developers/examples/)
+- [10 个完整可运行爬虫代理代码案例](https://www.123proxy.cn/developers/examples/)
+- [yt-dlp 批量视频下载代理完整案例](https://www.123proxy.cn/developers/examples/yt-dlp-proxy/)：Python + yt-dlp 接入高带宽代理网关、Sticky Session、分片重试、429 指数退避与吞吐报告。
 
 ## 企业服务、状态与联系
 
