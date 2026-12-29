@@ -1,3 +1,5 @@
+import { renderStaticPublishedTiersSection } from "./public-pricing-catalog.mjs";
+
 export const pricingZh = {
   key: "pricing",
   file: "pricing.html",
@@ -291,14 +293,20 @@ export function renderPricingMain(page, { icon, escapeHtml, locale }) {
           <p class="pricing-comparison-note">${isEnglish ? "Customer service confirms trial eligibility. Location inventory and paid-plan availability remain live in the console." : "免费测试资格与开通方式由客服专员确认；地区库存与付费套餐仍以控制台实时信息为准。"}</p>
           ${!isEnglish ? `
           <div class="pricing-guide-links">
+            <a class="pricing-guide-link" href="/compare/">2027 竞品与方案对比中心${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/benchmarks/">2027 每 TB 成本与性能基准${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/tools/">免费在线带宽/并发计算器${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/compare/unlimited-vs-traffic-proxy/">不限流量代理 vs 按流量代理怎么选${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/compare/tunnel-vs-residential-vs-static/">隧道代理 vs 动态住宅 vs 长效静态区别${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/compare/video-download-proxy-cost/">视频下载按流量 vs 高带宽成本测算${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/locations/us-proxy/">美国代理 IP 方案${icon("arrow-right")}</a>
             <a class="pricing-guide-link" href="/locations/europe-america-proxy/">欧美不限流量代理方案${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/about/">关于 123Proxy 与对公开票${icon("arrow-right")}</a>
+            <a class="pricing-guide-link" href="/compliance/">合规使用边界${icon("arrow-right")}</a>
           </div>` : ""}
         </div>
       </section>
+      ${!isEnglish ? renderStaticPublishedTiersSection({ icon, escapeHtml }) : ""}
 
       <section class="pricing-faq-section" id="faq">
         <div class="container pricing-faq-layout">

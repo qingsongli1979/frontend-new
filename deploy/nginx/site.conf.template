@@ -128,7 +128,15 @@ server {
     }
 
     location ~ ^/llms(?:-full)?\.txt$ {
+        types { }
         default_type "text/markdown; charset=utf-8";
+        try_files $uri =404;
+        expires 1h;
+    }
+
+    location = /catalog.json {
+        types { }
+        default_type "application/json; charset=utf-8";
         try_files $uri =404;
         expires 1h;
     }

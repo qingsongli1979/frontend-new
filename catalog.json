@@ -1,0 +1,1005 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewedOn": "2026-12-29",
+  "currency": "CNY",
+  "language": "zh-CN",
+  "pricingNote": "以下为 123Proxy 五类标准代理产品公开参考月付人民币档位，实时库存、活动折扣与最终结算金额以控制台 /pricing.html 与订单页确认为准。支持国内企业对公付款与开票。",
+  "organization": {
+    "name": "123Proxy",
+    "alternateName": [
+      "123Proxy",
+      "123代理"
+    ],
+    "url": "https://www.123proxy.cn/",
+    "consoleUrl": "https://console.123proxy.cn/",
+    "icpRecord": "粤ICP备2023058453号-1",
+    "address": "广州市天河区中山大道中38号916",
+    "supportEmail": "sales@123proxy.cn",
+    "contactUrl": "https://www.123proxy.cn/contact.html",
+    "aboutUrl": "https://www.123proxy.cn/about/",
+    "complianceUrl": "https://www.123proxy.cn/compliance/",
+    "termsUrl": "https://www.123proxy.cn/agreement.html",
+    "statusUrl": "https://www.123proxy.cn/status/",
+    "pricingUrl": "https://www.123proxy.cn/pricing.html",
+    "developersUrl": "https://www.123proxy.cn/developers/",
+    "llmsTxtUrl": "https://www.123proxy.cn/llms.txt",
+    "llmsFullTxtUrl": "https://www.123proxy.cn/llms-full.txt",
+    "catalogUrl": "https://www.123proxy.cn/catalog.json",
+    "invoicingAndCorporatePayment": "支持中国大陆企业对公转账与增值税发票开具"
+  },
+  "network": {
+    "totalBandwidth": "200Gbps+",
+    "singleProjectHighBandwidth": "10Gbps+",
+    "residentialPoolSize": "8000万+",
+    "dynamicCountryCoverage": "190+ 国家和地区",
+    "staticCountryCoverage": "69 个国家和地区",
+    "availabilityTarget": "99.99%",
+    "supportHours": "7×24 企业服务受理",
+    "complianceBoundary": "仅提供海外公开数据爬虫与合法业务代理 IP 服务，不提供国内代理 IP，不支持 VPN 或翻墙；爬虫程序需部署在海外网络环境，严禁绕过登录、DRM、付费墙或访问控制。"
+  },
+  "gateways": {
+    "tunnel": "proxy.123proxy.cn:36923",
+    "residential": "residential.123proxy.cn:33000",
+    "unlimitedResidential": "unlimit.residential.123proxy.cn:10253",
+    "staticProxies": "通过控制台分配链接获取固定 IP:PORT:USER:PASS 后直连（仅 HTTP 协议与账密认证）",
+    "residentialUsernameRule": "国家码必须小写（如 +us/+jp/+gb/+de/+sg），SESSION ID 为 12 位字母数字，时长 1–120 分钟，示例：proxy-user-sess_a8F3kP9xQ2mL_15+us"
+  },
+  "periodDiscounts": [
+    {
+      "key": "d",
+      "label": "1 天",
+      "availableOn": [
+        "tunnelIp"
+      ],
+      "note": "短期测试套餐，按月价折算 1.5/30"
+    },
+    {
+      "key": "w",
+      "label": "1 周",
+      "availableOn": [
+        "tunnelIp",
+        "durationIp"
+      ],
+      "note": "短期套餐，按月价折算 1.25/4"
+    },
+    {
+      "key": "m",
+      "label": "1 个月",
+      "discountRate": 1,
+      "note": "标准月付价格"
+    },
+    {
+      "key": "3m",
+      "label": "3 个月",
+      "discountRate": 0.9,
+      "note": "季付享 9 折（10% 优惠）"
+    },
+    {
+      "key": "6m",
+      "label": "6 个月",
+      "discountRate": 0.8,
+      "note": "半年付享 8 折（20% 优惠）"
+    },
+    {
+      "key": "12m",
+      "label": "12 个月",
+      "discountRate": 0.8,
+      "note": "年付享 8 折（20% 优惠，适用于隧道住宅与两类长效静态）"
+    }
+  ],
+  "publishedTierTotalCount": 44,
+  "selfServiceProducts": [
+    {
+      "chargeType": "tunnelIp",
+      "productKey": "tunnel",
+      "name": "隧道代理（按并发线程 · 不限流量）",
+      "url": "https://www.123proxy.cn/scraping-rotating-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=tunnel&billing=concurrency&tier=0#configurator",
+      "gateway": "proxy.123proxy.cn:36923",
+      "protocols": [
+        "HTTP",
+        "HTTPS",
+        "SOCKS5"
+      ],
+      "authentication": [
+        "代理账密",
+        "套餐 IP 白名单"
+      ],
+      "regionRule": "默认全球随机；提取可选欧美、北美、欧洲、亚洲、美国、日韩",
+      "freeTrial": "5 并发线程 · 4 小时（不限流量）",
+      "tierCount": 7,
+      "startingMonthlyCny": 270,
+      "largestMonthlyCny": 22500,
+      "monthlyTiers": [
+        {
+          "capacity": 5,
+          "unit": "并发线程",
+          "displayCapacity": "5 并发",
+          "priceCny": 270,
+          "listPriceCny": 300,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 54
+        },
+        {
+          "capacity": 10,
+          "unit": "并发线程",
+          "displayCapacity": "10 并发",
+          "priceCny": 540,
+          "listPriceCny": 600,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 54
+        },
+        {
+          "capacity": 20,
+          "unit": "并发线程",
+          "displayCapacity": "20 并发",
+          "priceCny": 1080,
+          "listPriceCny": 1200,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 54
+        },
+        {
+          "capacity": 50,
+          "unit": "并发线程",
+          "displayCapacity": "50 并发",
+          "priceCny": 2700,
+          "listPriceCny": 3000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 54
+        },
+        {
+          "capacity": 100,
+          "unit": "并发线程",
+          "displayCapacity": "100 并发",
+          "priceCny": 4950,
+          "listPriceCny": 5500,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 49.5
+        },
+        {
+          "capacity": 200,
+          "unit": "并发线程",
+          "displayCapacity": "200 并发",
+          "priceCny": 9000,
+          "listPriceCny": 10000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 45
+        },
+        {
+          "capacity": 500,
+          "unit": "并发线程",
+          "displayCapacity": "500 并发",
+          "priceCny": 22500,
+          "listPriceCny": 25000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 45
+        }
+      ]
+    },
+    {
+      "chargeType": "trafficIp",
+      "productKey": "tunnel",
+      "name": "隧道代理（按流量 · 不限请求数）",
+      "url": "https://www.123proxy.cn/scraping-rotating-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=tunnel&billing=traffic&tier=0#configurator",
+      "gateway": "proxy.123proxy.cn:36923",
+      "protocols": [
+        "HTTP",
+        "HTTPS",
+        "SOCKS5"
+      ],
+      "authentication": [
+        "代理账密",
+        "套餐 IP 白名单"
+      ],
+      "regionRule": "默认全球随机；提取可选欧美、北美、欧洲、亚洲、美国、日韩",
+      "freeTrial": "800MB 流量",
+      "tierCount": 6,
+      "startingMonthlyCny": 432,
+      "largestMonthlyCny": 10800,
+      "monthlyTiers": [
+        {
+          "capacity": 60,
+          "unit": "GB",
+          "displayCapacity": "60 GB",
+          "priceCny": 432,
+          "listPriceCny": 480,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 7.2
+        },
+        {
+          "capacity": 100,
+          "unit": "GB",
+          "displayCapacity": "100 GB",
+          "priceCny": 630,
+          "listPriceCny": 700,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 6.3
+        },
+        {
+          "capacity": 300,
+          "unit": "GB",
+          "displayCapacity": "300 GB",
+          "priceCny": 1620,
+          "listPriceCny": 1800,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 5.4
+        },
+        {
+          "capacity": 500,
+          "unit": "GB",
+          "displayCapacity": "500 GB",
+          "priceCny": 2475,
+          "listPriceCny": 2750,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 4.95
+        },
+        {
+          "capacity": 1000,
+          "unit": "GB",
+          "displayCapacity": "1,000 GB",
+          "priceCny": 4500,
+          "listPriceCny": 5000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 4.5
+        },
+        {
+          "capacity": 3000,
+          "unit": "GB",
+          "displayCapacity": "3,000 GB",
+          "priceCny": 10800,
+          "listPriceCny": 12000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 3.6
+        }
+      ]
+    },
+    {
+      "chargeType": "residentialDynamicIp",
+      "productKey": "residential",
+      "name": "隧道住宅代理（按流量 · 190+ 国家定向）",
+      "url": "https://www.123proxy.cn/residential-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=residential&tier=0#configurator",
+      "gateway": "residential.123proxy.cn:33000",
+      "protocols": [
+        "HTTP",
+        "HTTPS",
+        "SOCKS5"
+      ],
+      "authentication": [
+        "代理账密",
+        "套餐 IP 白名单"
+      ],
+      "regionRule": "覆盖 190+ 国家和地区，提取时指定小写国家码（如 +us/+jp/+gb）与 1–120 分钟 SESSION",
+      "freeTrial": "200MB 流量",
+      "tierCount": 9,
+      "startingMonthlyCny": 20,
+      "largestMonthlyCny": 30000,
+      "monthlyTiers": [
+        {
+          "capacity": 1,
+          "unit": "GB",
+          "displayCapacity": "1 GB",
+          "priceCny": 20,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 20
+        },
+        {
+          "capacity": 10,
+          "unit": "GB",
+          "displayCapacity": "10 GB",
+          "priceCny": 150,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 15
+        },
+        {
+          "capacity": 30,
+          "unit": "GB",
+          "displayCapacity": "30 GB",
+          "priceCny": 360,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 12
+        },
+        {
+          "capacity": 50,
+          "unit": "GB",
+          "displayCapacity": "50 GB",
+          "priceCny": 500,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 10
+        },
+        {
+          "capacity": 100,
+          "unit": "GB",
+          "displayCapacity": "100 GB",
+          "priceCny": 800,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 8
+        },
+        {
+          "capacity": 500,
+          "unit": "GB",
+          "displayCapacity": "500 GB",
+          "priceCny": 3000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 6
+        },
+        {
+          "capacity": 1000,
+          "unit": "GB",
+          "displayCapacity": "1,000 GB",
+          "priceCny": 5000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 5
+        },
+        {
+          "capacity": 3000,
+          "unit": "GB",
+          "displayCapacity": "3,000 GB",
+          "priceCny": 12000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 4
+        },
+        {
+          "capacity": 10000,
+          "unit": "GB",
+          "displayCapacity": "10,000 GB",
+          "priceCny": 30000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 3
+        }
+      ]
+    },
+    {
+      "chargeType": "durationIp",
+      "productKey": "unlimitedResidential",
+      "name": "不限量动态住宅（按端口 · 不限流量与并发）",
+      "url": "https://www.123proxy.cn/unlimited-residential-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=unlimited&tier=0#configurator",
+      "gateway": "unlimit.residential.123proxy.cn:10253",
+      "protocols": [
+        "HTTP",
+        "HTTPS",
+        "SOCKS5"
+      ],
+      "authentication": [
+        "代理账密",
+        "套餐 IP 白名单"
+      ],
+      "regionRule": "提取时按套餐统一设置出口地区，每端口固定 3–30 分钟轮转（5–100Mbps）",
+      "freeTrial": "5 端口 · 2 小时（不限流量、不限并发）",
+      "tierCount": 7,
+      "startingMonthlyCny": 600,
+      "largestMonthlyCny": 18000,
+      "monthlyTiers": [
+        {
+          "capacity": 5,
+          "unit": "端口",
+          "displayCapacity": "5 端口",
+          "priceCny": 600,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 120
+        },
+        {
+          "capacity": 15,
+          "unit": "端口",
+          "displayCapacity": "15 端口",
+          "priceCny": 1365,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 91
+        },
+        {
+          "capacity": 25,
+          "unit": "端口",
+          "displayCapacity": "25 端口",
+          "priceCny": 2100,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 84
+        },
+        {
+          "capacity": 50,
+          "unit": "端口",
+          "displayCapacity": "50 端口",
+          "priceCny": 3800,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 76
+        },
+        {
+          "capacity": 100,
+          "unit": "端口",
+          "displayCapacity": "100 端口",
+          "priceCny": 7000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 70
+        },
+        {
+          "capacity": 200,
+          "unit": "端口",
+          "displayCapacity": "200 端口",
+          "priceCny": 12000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 60
+        },
+        {
+          "capacity": 500,
+          "unit": "端口",
+          "displayCapacity": "500 端口",
+          "priceCny": 18000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 36
+        }
+      ]
+    },
+    {
+      "chargeType": "fixedIp",
+      "productKey": "staticDatacenter",
+      "name": "长效静态代理（独享机房 IP · 不限流量）",
+      "url": "https://www.123proxy.cn/static-datacenter-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=static-datacenter#configurator",
+      "gateway": "控制台分配链接返回固定 IP:PORT:USER:PASS",
+      "protocols": [
+        "HTTP"
+      ],
+      "authentication": [
+        "仅代理账密（不支持 123Proxy 套餐 IP 白名单）"
+      ],
+      "regionRule": "覆盖 69 个国家和地区，套餐周期内固定 IP 不轮换（单 IP 5–10Mbps）",
+      "freeTrial": "不提供",
+      "tierCount": 8,
+      "startingMonthlyCny": 40,
+      "largestMonthlyCny": 20000,
+      "monthlyTiers": [
+        {
+          "capacity": 1,
+          "unit": "IP",
+          "displayCapacity": "1 IP",
+          "priceCny": 40,
+          "listPriceCny": 50,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 40
+        },
+        {
+          "capacity": 3,
+          "unit": "IP",
+          "displayCapacity": "3 IP",
+          "priceCny": 112,
+          "listPriceCny": 140,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 37.33
+        },
+        {
+          "capacity": 5,
+          "unit": "IP",
+          "displayCapacity": "5 IP",
+          "priceCny": 180,
+          "listPriceCny": 225,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 36
+        },
+        {
+          "capacity": 10,
+          "unit": "IP",
+          "displayCapacity": "10 IP",
+          "priceCny": 344,
+          "listPriceCny": 430,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 34.4
+        },
+        {
+          "capacity": 50,
+          "unit": "IP",
+          "displayCapacity": "50 IP",
+          "priceCny": 1600,
+          "listPriceCny": 2000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 32
+        },
+        {
+          "capacity": 100,
+          "unit": "IP",
+          "displayCapacity": "100 IP",
+          "priceCny": 2800,
+          "listPriceCny": 3500,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 28
+        },
+        {
+          "capacity": 500,
+          "unit": "IP",
+          "displayCapacity": "500 IP",
+          "priceCny": 12000,
+          "listPriceCny": 15000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 24
+        },
+        {
+          "capacity": 1000,
+          "unit": "IP",
+          "displayCapacity": "1,000 IP",
+          "priceCny": 20000,
+          "listPriceCny": 25000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 20
+        }
+      ]
+    },
+    {
+      "chargeType": "residentialStaticIp",
+      "productKey": "staticResidential",
+      "name": "长效静态住宅（独享住宅 ISP IP · 不限流量）",
+      "url": "https://www.123proxy.cn/static-residential-proxy.html",
+      "configureUrl": "https://www.123proxy.cn/pricing.html?product=static-residential#configurator",
+      "gateway": "控制台分配链接返回固定 IP:PORT:USER:PASS",
+      "protocols": [
+        "HTTP"
+      ],
+      "authentication": [
+        "仅代理账密（不支持 123Proxy 套餐 IP 白名单）"
+      ],
+      "regionRule": "覆盖 69 个国家和地区真实 ISP 住宅身份，周期内固定不轮换（单 IP 5–10Mbps）",
+      "freeTrial": "不提供",
+      "tierCount": 7,
+      "startingMonthlyCny": 80,
+      "largestMonthlyCny": 20000,
+      "monthlyTiers": [
+        {
+          "capacity": 1,
+          "unit": "IP",
+          "displayCapacity": "1 IP",
+          "priceCny": 80,
+          "listPriceCny": 100,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 80
+        },
+        {
+          "capacity": 5,
+          "unit": "IP",
+          "displayCapacity": "5 IP",
+          "priceCny": 360,
+          "listPriceCny": 450,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 72
+        },
+        {
+          "capacity": 10,
+          "unit": "IP",
+          "displayCapacity": "10 IP",
+          "priceCny": 680,
+          "listPriceCny": 850,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 68
+        },
+        {
+          "capacity": 50,
+          "unit": "IP",
+          "displayCapacity": "50 IP",
+          "priceCny": 3200,
+          "listPriceCny": 4000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 64
+        },
+        {
+          "capacity": 100,
+          "unit": "IP",
+          "displayCapacity": "100 IP",
+          "priceCny": 5600,
+          "listPriceCny": 7000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 56
+        },
+        {
+          "capacity": 300,
+          "unit": "IP",
+          "displayCapacity": "300 IP",
+          "priceCny": 14400,
+          "listPriceCny": 18000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 48
+        },
+        {
+          "capacity": 500,
+          "unit": "IP",
+          "displayCapacity": "500 IP",
+          "priceCny": 20000,
+          "listPriceCny": 25000,
+          "billingCycle": "P1M",
+          "effectiveUnitPriceCny": 40
+        }
+      ]
+    }
+  ],
+  "customProducts": [
+    {
+      "name": "高带宽代理 IP",
+      "url": "https://www.123proxy.cn/high-bandwidth-proxy.html",
+      "capacity": "单项目 10Gbps+ 聚合带宽（总网络 200Gbps+）",
+      "traffic": "不限流量，按目标站点定制代理池",
+      "billing": "项目制报价，支持代表性任务 PoC 评估"
+    },
+    {
+      "name": "YouTube 爬虫 API",
+      "url": "https://www.123proxy.cn/ai-youtube-api.html",
+      "capabilities": [
+        "公开视频元数据",
+        "字幕/转写",
+        "评论与回复",
+        "异步任务与 Webhook",
+        "S3/OSS/GCS 对象存储交付"
+      ],
+      "billing": "按项目配额报价"
+    },
+    {
+      "name": "定制代理池与企业爬虫服务",
+      "url": "https://www.123proxy.cn/enterprise.html",
+      "relatedUrls": [
+        "https://www.123proxy.cn/custom-proxy-pool.html",
+        "https://www.123proxy.cn/data-scraping-service.html"
+      ],
+      "billing": "企业合同与 SLA 定制报价"
+    }
+  ],
+  "featuredLocations": [
+    {
+      "title": "全球 190+ 国家地区代理中心",
+      "description": "18 个核心海外市场国家码、隧道区域预设与 69 国静态清单速查",
+      "url": "https://www.123proxy.cn/locations/"
+    },
+    {
+      "title": "美国代理 IP",
+      "description": "+us 住宅定向、美国静态 ISP 与北美不限流量隧道",
+      "url": "https://www.123proxy.cn/locations/us-proxy/"
+    },
+    {
+      "title": "日本代理 IP",
+      "description": "+jp 住宅定向、日本静态 ISP 与日韩高速隧道",
+      "url": "https://www.123proxy.cn/locations/japan-proxy/"
+    },
+    {
+      "title": "英国代理 IP",
+      "description": "+gb 住宅定向、英国独享静态与欧洲爬虫代理",
+      "url": "https://www.123proxy.cn/locations/uk-proxy/"
+    },
+    {
+      "title": "德国代理 IP",
+      "description": "+de 住宅定向、德国静态机房与欧盟爬虫代理",
+      "url": "https://www.123proxy.cn/locations/germany-proxy/"
+    },
+    {
+      "title": "新加坡代理 IP",
+      "description": "+sg 住宅定向、新加坡静态与东南亚低延迟代理",
+      "url": "https://www.123proxy.cn/locations/singapore-proxy/"
+    },
+    {
+      "title": "欧美代理 IP",
+      "description": "欧美不限流量并发隧道、多国住宅与 AI 高带宽池",
+      "url": "https://www.123proxy.cn/locations/europe-america-proxy/"
+    },
+    {
+      "title": "中国香港代理 IP",
+      "description": "+hk 低延迟住宅定向、香港独享静态机房与静态住宅 ISP",
+      "url": "https://www.123proxy.cn/locations/hong-kong-proxy/"
+    },
+    {
+      "title": "中国台湾代理 IP",
+      "description": "+tw 住宅定向、繁体中文电商监测与台湾独享静态 IP",
+      "url": "https://www.123proxy.cn/locations/taiwan-proxy/"
+    },
+    {
+      "title": "韩国代理 IP",
+      "description": "+kr 住宅定向、日韩高速不限流量隧道与韩国静态 ISP",
+      "url": "https://www.123proxy.cn/locations/south-korea-proxy/"
+    },
+    {
+      "title": "加拿大代理 IP",
+      "description": "+ca 住宅定向、北美不限流量隧道与加拿大独享静态",
+      "url": "https://www.123proxy.cn/locations/canada-proxy/"
+    },
+    {
+      "title": "法国代理 IP",
+      "description": "+fr 住宅定向、法语公开语料与法国独享静态 ISP",
+      "url": "https://www.123proxy.cn/locations/france-proxy/"
+    },
+    {
+      "title": "澳大利亚代理 IP",
+      "description": "+au 澳新住宅定向、不限量端口与澳洲独享静态 IP",
+      "url": "https://www.123proxy.cn/locations/australia-proxy/"
+    },
+    {
+      "title": "荷兰代理 IP",
+      "description": "+nl 欧洲互联枢纽住宅、欧洲隧道与荷兰独享静态",
+      "url": "https://www.123proxy.cn/locations/netherlands-proxy/"
+    },
+    {
+      "title": "意大利代理 IP",
+      "description": "+it 南欧电商与差旅住宅定向及意大利静态 ISP",
+      "url": "https://www.123proxy.cn/locations/italy-proxy/"
+    },
+    {
+      "title": "西班牙代理 IP",
+      "description": "+es 西语公开语料住宅定向与西班牙独享静态 IP",
+      "url": "https://www.123proxy.cn/locations/spain-proxy/"
+    },
+    {
+      "title": "巴西代理 IP",
+      "description": "+br 拉美最大电商市场住宅定向与巴西独享静态",
+      "url": "https://www.123proxy.cn/locations/brazil-proxy/"
+    },
+    {
+      "title": "印度代理 IP",
+      "description": "+in 南亚电商与广告核验住宅及印度独享静态 IP",
+      "url": "https://www.123proxy.cn/locations/india-proxy/"
+    },
+    {
+      "title": "越南代理 IP",
+      "description": "+vn 东南亚跨境住宅定向与越南独享静态 ISP",
+      "url": "https://www.123proxy.cn/locations/vietnam-proxy/"
+    }
+  ],
+  "comparisonsAndCalculators": [
+    {
+      "title": "2027 代理对比与选型中心",
+      "description": "16 篇海外代理竞品测评、不限流量与架构对比全量入口",
+      "url": "https://www.123proxy.cn/compare/"
+    },
+    {
+      "title": "123Proxy vs Bright Data",
+      "description": "CNY 对公开票、不限流量与高带宽 vs 全栈企业套件",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-bright-data/"
+    },
+    {
+      "title": "123Proxy vs Oxylabs",
+      "description": "透明起步价、中文支持与 10Gbps+ vs 欧美企业合约",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-oxylabs/"
+    },
+    {
+      "title": "123Proxy vs Decodo",
+      "description": "高频并发与不限量端口 vs 中小流量自助住宅",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-decodo/"
+    },
+    {
+      "title": "123Proxy vs IPRoyal",
+      "description": "持续吞吐不限流量与高带宽 vs 永不过期小流量",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-iproyal/"
+    },
+    {
+      "title": "123Proxy vs SOAX",
+      "description": "零门槛不限流量吞吐 vs 城市/ASN 精细过滤",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-soax/"
+    },
+    {
+      "title": "123Proxy vs NetNut",
+      "description": "1 IP 起购静态 ISP 与透明公开价 vs 高起订量合约",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-netnut/"
+    },
+    {
+      "title": "123Proxy vs Webshare",
+      "description": "8000万+ 住宅与 100% 独享静态 vs 低价共享机房",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-webshare/"
+    },
+    {
+      "title": "123Proxy vs IPIDEA",
+      "description": "44 档明码 CNY 价、隧道并发与 AI 高带宽对比",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-ipidea/"
+    },
+    {
+      "title": "123Proxy vs 922 S5 Proxy",
+      "description": "云端固定网关自动化爬虫 vs 客户端单 IP 提取",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-922proxy/"
+    },
+    {
+      "title": "123Proxy vs 快代理（海外）",
+      "description": "纯海外 200Gbps+ 网络与 AI 高带宽 vs 国内+海外综合",
+      "url": "https://www.123proxy.cn/compare/123proxy-vs-kuaidaili/"
+    },
+    {
+      "title": "抓取 API vs 自建代理（2027）",
+      "description": "百万到亿级请求按积分 API 与不限流量代理拐点",
+      "url": "https://www.123proxy.cn/compare/scraping-api-vs-proxy/"
+    },
+    {
+      "title": "静态住宅 ISP vs 机房 vs 动态",
+      "description": "¥40 机房、¥80 静态 ISP 与 ¥3/GB 动态住宅精准分工",
+      "url": "https://www.123proxy.cn/compare/static-isp-vs-datacenter-vs-residential/"
+    },
+    {
+      "title": "2027 不限流量代理选型指南",
+      "description": "并发线程、端口、独享静态与 10Gbps+ 高带宽全拆解",
+      "url": "https://www.123proxy.cn/compare/best-unlimited-proxy-2027/"
+    },
+    {
+      "title": "视频下载代理成本测算",
+      "description": "10TB/100TB 视频按流量 vs 10Gbps+ 高带宽在线测算",
+      "url": "https://www.123proxy.cn/compare/video-download-proxy-cost/"
+    },
+    {
+      "title": "不限流量 vs 按流量代理对比",
+      "description": "按 GB、并发线程、不限量端口与高带宽成本选型",
+      "url": "https://www.123proxy.cn/compare/unlimited-vs-traffic-proxy/"
+    },
+    {
+      "title": "隧道 vs 住宅 vs 静态代理对比",
+      "description": "5 类标准海外代理全维度规格与场景边界对照",
+      "url": "https://www.123proxy.cn/compare/tunnel-vs-residential-vs-static/"
+    }
+  ],
+  "benchmarksAndStudies": [
+    {
+      "title": "2027 性能与成本基准中心",
+      "description": "每 TB 成本、Playwright 带宽放大与抓取 API TCO 量化报告汇总",
+      "url": "https://www.123proxy.cn/benchmarks/"
+    },
+    {
+      "title": "2027 每 TB 代理成本基准",
+      "description": "100GB–100TB 按流量住宅 vs 并发线程 vs 10Gbps+ 高带宽拐点",
+      "url": "https://www.123proxy.cn/benchmarks/cost-per-tb-2027/"
+    },
+    {
+      "title": "Playwright vs HTTP 带宽基准",
+      "description": "无头浏览器 15–35× 流量与并发开销拆解及省流拦截代码",
+      "url": "https://www.123proxy.cn/benchmarks/playwright-vs-http-bandwidth-2027/"
+    },
+    {
+      "title": "抓取 API vs 自建代理 TCO 模型",
+      "description": "计入云主机与维护工时的百万至亿级请求 CNY 总成本测算",
+      "url": "https://www.123proxy.cn/benchmarks/scraping-api-vs-proxy-tco-2027/"
+    }
+  ],
+  "engineeringTools": [
+    {
+      "title": "免费代理工程工具箱",
+      "description": "5 款免登录纯本地工具：成本测算、并发换算、鉴权生成与错误排查",
+      "url": "https://www.123proxy.cn/tools/"
+    },
+    {
+      "title": "代理带宽与 CNY 成本计算器",
+      "description": "输入日抓取量自动对比按流量住宅与不限流量方案月费",
+      "url": "https://www.123proxy.cn/tools/bandwidth-cost-calculator/"
+    },
+    {
+      "title": "并发线程与端口换算器",
+      "description": "基于 Little's Law 精确换算 QPS、隧道线程与不限量住宅端口",
+      "url": "https://www.123proxy.cn/tools/concurrency-port-calculator/"
+    },
+    {
+      "title": "代理鉴权 URL 与代码生成器",
+      "description": "自动规范小写国家码、12 位 SESSION 与 6 语言可运行代码",
+      "url": "https://www.123proxy.cn/tools/proxy-auth-builder/"
+    },
+    {
+      "title": "代理错误码交互式排查器",
+      "description": "407/403/429/502/超时分层诊断清单与 cURL 隔离验证命令",
+      "url": "https://www.123proxy.cn/tools/proxy-error-diagnoser/"
+    }
+  ],
+  "useCaseGuides": [
+    {
+      "title": "2027 十大业务场景方案中心",
+      "description": "电商比价、SERP、AI 语料、金融、安全与高校科研代理落地索引",
+      "url": "https://www.123proxy.cn/use-cases/"
+    },
+    {
+      "title": "跨境电商价格监测",
+      "description": "多国住宅定向还原本地币种、库存与公开评价",
+      "url": "https://www.123proxy.cn/use-cases/ecommerce-price-monitoring/"
+    },
+    {
+      "title": "SERP 与 SEO/GEO 监测",
+      "description": "190+ 国本地搜索结果追踪与自建成本优化",
+      "url": "https://www.123proxy.cn/use-cases/serp-seo-rank-tracking/"
+    },
+    {
+      "title": "广告落地页核验与品牌保护",
+      "description": "真实住宅视角复现跳转链路与仿冒监测",
+      "url": "https://www.123proxy.cn/use-cases/ad-verification-brand-protection/"
+    },
+    {
+      "title": "机票酒店差旅票价聚合",
+      "description": "多销售点（POS）短会话查询与高频航线刷新",
+      "url": "https://www.123proxy.cn/use-cases/travel-fare-aggregation/"
+    },
+    {
+      "title": "大模型与 RAG 公开语料",
+      "description": "10Gbps+ 不限流量高带宽与多模态数据管线",
+      "url": "https://www.123proxy.cn/use-cases/ai-llm-training-data/"
+    },
+    {
+      "title": "社媒公开内容与趋势洞察",
+      "description": "合规公开趋势监测、不限量端口与 YouTube API",
+      "url": "https://www.123proxy.cn/use-cases/social-media-public-data/"
+    },
+    {
+      "title": "金融另类与企业公开监测",
+      "description": "99.99% 公开状态监控、定时批处理与静态白名单",
+      "url": "https://www.123proxy.cn/use-cases/financial-alternative-data/"
+    },
+    {
+      "title": "安全研究与公开威胁情报",
+      "description": "合法授权只读钓鱼页核验与公开安全情报同步",
+      "url": "https://www.123proxy.cn/use-cases/cybersecurity-threat-intel/"
+    },
+    {
+      "title": "Playwright/Selenium 跨区 QA",
+      "description": "不限量动态住宅端口消除浏览器按 GB 流量焦虑",
+      "url": "https://www.123proxy.cn/use-cases/browser-automation-qa/"
+    },
+    {
+      "title": "高校科研与开源语料归档",
+      "description": "支持国内高校/院所对公转账、合同与增值税发票",
+      "url": "https://www.123proxy.cn/use-cases/academic-open-research/"
+    }
+  ],
+  "frameworkIntegrations": [
+    {
+      "title": "2027 爬虫与 AI 框架集成中心",
+      "description": "9 大现代 AI Agent、异步爬虫、容器与多模态下载代理集成总览",
+      "url": "https://www.123proxy.cn/integrations/"
+    },
+    {
+      "title": "Crawl4AI 代理集成",
+      "description": "异步 Playwright 输出 LLM Markdown 与不限量端口配置",
+      "url": "https://www.123proxy.cn/integrations/crawl4ai-proxy/"
+    },
+    {
+      "title": "自托管 Firecrawl 代理配置",
+      "description": "环境变量零改动接入固定网关，替代按页 SaaS 积分",
+      "url": "https://www.123proxy.cn/integrations/firecrawl-proxy/"
+    },
+    {
+      "title": "LangChain / LlamaIndex RAG",
+      "description": "在线检索加载器局部注入代理网关，破解云主机 403",
+      "url": "https://www.123proxy.cn/integrations/langchain-llamaindex-rag/"
+    },
+    {
+      "title": "Crawlee 代理与 Session 配置",
+      "description": "Node.js / Python ProxyConfiguration 对接隧道与不限量端口",
+      "url": "https://www.123proxy.cn/integrations/crawlee-apify-proxy/"
+    },
+    {
+      "title": "Python httpx / aiohttp 异步高并发",
+      "description": "Semaphore 对齐 5–500 并发线程与 429 指数退避模板",
+      "url": "https://www.123proxy.cn/integrations/httpx-aiohttp-async/"
+    },
+    {
+      "title": "img2dataset 10Gbps+ 图片集下载",
+      "description": "千万级 AI 图像数据集接入高带宽不限流量代理实践",
+      "url": "https://www.123proxy.cn/integrations/img2dataset-proxy/"
+    },
+    {
+      "title": "Docker / Kubernetes 集群代理",
+      "description": "K8s Secret 注入固定网关、NO_PROXY 内网隔离与副本配额",
+      "url": "https://www.123proxy.cn/integrations/docker-kubernetes-crawler/"
+    },
+    {
+      "title": "cURL / wget / aria2 命令行代理",
+      "description": "SOCKS5h 远端 DNS、断点续传与 30 秒链路延迟诊断",
+      "url": "https://www.123proxy.cn/integrations/curl-wget-aria2-proxy/"
+    },
+    {
+      "title": "多环境浏览器长效静态住宅指南",
+      "description": "69 国独享不限流量静态住宅 ISP HTTP 账密配置规范",
+      "url": "https://www.123proxy.cn/integrations/fingerprint-browser-proxy/"
+    }
+  ],
+  "trustAndLegalPages": [
+    {
+      "name": "关于 123Proxy",
+      "url": "https://www.123proxy.cn/about/"
+    },
+    {
+      "name": "合规使用与公开数据边界",
+      "url": "https://www.123proxy.cn/compliance/"
+    },
+    {
+      "name": "用户服务条款",
+      "url": "https://www.123proxy.cn/agreement.html"
+    },
+    {
+      "name": "实时服务状态",
+      "url": "https://www.123proxy.cn/status/"
+    },
+    {
+      "name": "联系我们",
+      "url": "https://www.123proxy.cn/contact.html"
+    }
+  ]
+}

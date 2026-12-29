@@ -626,7 +626,7 @@ function headerMarkup() {
         </div>
         <div class="nav-actions">
           <a class="btn btn-ghost" href="https://console.123proxy.cn/login.html">登录</a>
-          <a class="btn btn-primary" href="https://console.123proxy.cn/register.html">免费测试 1GB</a>
+          <a class="btn btn-primary" href="https://console.123proxy.cn/register.html">免费测试</a>
           <button class="btn icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开导航">${icon("menu")}</button>
         </div>
       </nav>
@@ -1796,6 +1796,7 @@ function footerMarkup() {
             <a href="unlimited-residential-proxy.html">不限量动态住宅</a>
             <a href="static-datacenter-proxy.html">长效静态代理</a>
             <a href="static-residential-proxy.html">长效静态住宅</a>
+            <a href="/locations/">全球 190+ 地区目录</a>
             <a href="/locations/us-proxy/">美国代理 IP</a>
             <a href="/locations/japan-proxy/">日本代理 IP</a>
           </div>
@@ -1807,6 +1808,7 @@ function footerMarkup() {
             <a href="ai-github-proxy.html">公开代码数据</a>
             <a href="ai-text-proxy.html">文本与文档</a>
             <a href="ai-youtube-api.html">YouTube 爬虫 API</a>
+            <a href="/use-cases/">十大业务场景方案</a>
           </div>
           <div class="footer-col">
             <h3>开发者</h3>
@@ -1814,6 +1816,10 @@ function footerMarkup() {
             <a href="/developers/#products">产品接入</a>
             <a href="/developers/#guides">工程实践指南</a>
             <a href="/developers/examples/">10 个完整代码案例</a>
+            <a href="/integrations/">2027 框架与 AI 集成</a>
+            <a href="/compare/">2027 品牌与方案对比</a>
+            <a href="/benchmarks/">2027 性能与成本基准</a>
+            <a href="/tools/">免费代理工程工具箱</a>
             <a href="/compare/unlimited-vs-traffic-proxy/">不限流量 vs 按流量</a>
             <a href="/compare/tunnel-vs-residential-vs-static/">代理类型对比</a>
             <a href="/compare/video-download-proxy-cost/">视频下载代理成本测算</a>
@@ -1825,6 +1831,9 @@ function footerMarkup() {
               <a href="data-scraping-service.html">爬虫服务</a>
             <a href="global-network.html">全球代理网络</a>
             <a href="/locations/europe-america-proxy/">欧美代理 IP</a>
+            <a href="/about/">关于 123Proxy</a>
+            <a href="/compliance/">合规使用边界</a>
+            <a href="/agreement.html">用户服务条款</a>
             <a href="contact.html">联系我们</a>
           </div>
         </div>

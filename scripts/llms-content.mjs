@@ -1,6 +1,7 @@
 import { pricingZh } from "./pricing-content.mjs";
+import { catalogReviewedOn } from "./public-pricing-catalog.mjs";
 import { productSeoFacts, siteUrl } from "./seo-entities.mjs";
-import { comparisonGuideLinks, hotLocationLinks } from "./seo-landing-content.mjs";
+import { benchmarkLinks, comparePhase2Links, comparisonGuideLinks, hotLocationLinks, phase3IntegrationLinks, phase3LocationLinks, phase3UseCaseLinks, toolLinks, trustPageLinks } from "./seo-landing-content.mjs";
 
 const productOrder = [
   "highBandwidth",
@@ -36,10 +37,20 @@ export function renderLlmsTxt() {
 
 ## 价格与选型对比
 
-- [代理价格与免费测试](${siteUrl}/pricing.html)：5 类标准代理实时计价器、周期折扣、免费测试条件与高带宽项目入口。
+- [代理价格与免费测试](${siteUrl}/pricing.html)：5 类标准代理实时计价器、44 档静态公开月付参考价、周期折扣、免费测试条件与高带宽项目入口。
+- [机器可读定价与规格目录（catalog.json）](${siteUrl}/catalog.json)：结构化 JSON 格式的 44 档人民币月付公开定价、多月折扣、网关地址、免费测试规则与实体信息（核验日期：${catalogReviewedOn}）。
+- [2027 品牌与架构对比中心](${siteUrl}/compare/)：汇总 16 篇客观对比（含 Bright Data、Oxylabs、Decodo、IPRoyal、SOAX、NetNut、Webshare、IPIDEA、922Proxy、快代理及抓取 API / 静态 ISP / 不限流量专题）。
 - [不限流量代理 vs 按流量代理选型指南](${siteUrl}/compare/unlimited-vs-traffic-proxy/)：按 GB 流量、并发线程、不限量住宅端口与 10Gbps+ 高带宽四种计费模式对比与成本测算方法。
 - [隧道代理 vs 动态住宅 vs 长效静态对比](${siteUrl}/compare/tunnel-vs-residential-vs-static/)：5 类标准代理在 IP 来源、地区定位、SESSION/轮转、协议认证与起步价上的全维度边界对照。
 - [视频下载高带宽代理 vs 按流量成本测算](${siteUrl}/compare/video-download-proxy-cost/)：按 70% 有效利用率换算 1Gbps/10Gbps 日下载量（≈ 7.4 / 74 TB/天）、对比按流量 ¥3/GB 成本拐点，含在线带宽计算器与 yt-dlp 基准架构。
+
+## 2027 性能与成本基准研究
+
+${benchmarkLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}。`).join("\n")}
+
+## 免费在线工程工具箱
+
+${toolLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}。`).join("\n")}
 
 ## AI 数据爬虫方案
 
@@ -53,7 +64,13 @@ export function renderLlmsTxt() {
 ## 全球网络与热门海外地区代理
 
 - [全球代理网络总览](${siteUrl}/global-network.html)：8000万+ 住宅 IP、190+ 国家和地区覆盖、200Gbps+ 总带宽与接入指标。
+- [全球 190+ 国家地区代理中心](${siteUrl}/locations/)：美/英/德/法/加/日/韩/新/港/台/澳/荷/意/西/巴/印/越等 18 个核心海外市场国家码与 69 国静态清单。
 ${hotLocationLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}。`).join("\n")}
+
+## 2027 业务场景与现代框架集成
+
+- [2027 十大业务场景方案中心](${siteUrl}/use-cases/)：跨境电商比价、SERP/SEO 监测、广告核验、差旅票价、大模型语料、社媒公开趋势、金融另类数据、威胁情报、Playwright 跨区 QA 与高校科研。
+- [2027 爬虫与 AI 框架集成中心](${siteUrl}/integrations/)：Crawl4AI、自托管 Firecrawl、LangChain/LlamaIndex RAG、Crawlee、httpx/aiohttp、img2dataset、Docker/Kubernetes、cURL/aria2 与多环境浏览器长效静态住宅。
 
 ## 开发者中心与可运行案例
 
@@ -72,11 +89,13 @@ ${hotLocationLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${
 - [定制代理池](${siteUrl}/custom-proxy-pool.html)：按目标站点隔离资源与 10Gbps+ 单项目高带宽评估。
 - [企业爬虫服务](${siteUrl}/data-scraping-service.html)：面向依法可访问的公开数据提供爬取、解析、质量验收与批次/增量交付。
 - [实时服务状态](${siteUrl}/status/)：隧道、住宅、不限量网关、欧美亚节点及平台服务 90 天可用率监测。
+${trustPageLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}。`).join("\n")}
 - [联系我们](${siteUrl}/contact.html)：技术与企业方案微信直联、客服企业微信（测试/订单/开票）及对外邮箱 sales@123proxy.cn。
 
-## 完整技术事实文档
+## 完整技术事实文档与机器可读目录
 
 - [llms-full.txt](${siteUrl}/llms-full.txt)：包含完整 6 类产品参数对比表、定价明细、网关接入格式、选型决策规则与常见问题全文。
+- [catalog.json](${siteUrl}/catalog.json)：机器可读 JSON 目录，覆盖全部 44 档 CNY 公开月付套餐、多月折扣与服务实体信息。
 `;
 }
 
@@ -115,7 +134,8 @@ ${offerLine}`;
   - 全球住宅代理 IP 池：8000万+，覆盖 190+ 国家和地区
   - 长效静态代理与长效静态住宅支持地区：69 个国家和地区（含 US、JP、GB、DE、SG 等主流海外市场）
   - 可用性目标：99.99%，提供 7×24 企业服务受理
-  - 商务与合规：粤ICP备2023058453号-1，支持国内企业对公付款与开票；仅限海外公开数据爬虫与合法业务使用，不提供国内代理 IP，不支持 VPN 或翻墙。
+  - 商务与合规：粤ICP备2023058453号-1，联系地址广州市天河区中山大道中38号916，支持国内企业对公付款与开票；仅限海外公开数据爬虫与合法业务使用，不提供国内代理 IP，不支持 VPN 或翻墙。
+  - 机器可读定价目录：[catalog.json](${siteUrl}/catalog.json)（44 档公开月付 CNY 定价，核验日期：${catalogReviewedOn}）
 
 ## 2. 六大代理产品全维度对比表
 
@@ -158,11 +178,26 @@ ${productDetails}
 
 ## 6. 专题页面索引
 
-### 热门海外地区代理
-${hotLocationLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+### 热门海外地区代理（18 个核心市场 + 目录）
+${[phase3LocationLinks[0], ...hotLocationLinks, ...phase3LocationLinks.slice(1)].map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
 
-### 选型对比指南
-${comparisonGuideLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+### 2027 十大业务场景落地指南
+${phase3UseCaseLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+
+### 2027 爬虫、AI Agent 与容器框架集成
+${phase3IntegrationLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+
+### 选型与 2027 品牌对比指南
+${[...comparePhase2Links, ...comparisonGuideLinks].map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+
+### 2027 性能与成本基准研究
+${benchmarkLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+
+### 免费在线工程工具箱
+${toolLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
+
+### 品牌主体、合规与协议
+${trustPageLinks.map((item) => `- [${item.title}](${siteUrl}${item.href})：${item.desc}`).join("\n")}
 
 ## 7. 购买与接入常见问题（FAQ）
 

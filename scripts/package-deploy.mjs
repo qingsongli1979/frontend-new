@@ -44,7 +44,7 @@ for (const file of websiteHtml) {
   await copy(file, path.join(websiteDir, file));
 }
 
-for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt"]) {
+for (const file of ["robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt", "catalog.json"]) {
   await copy(file, path.join(websiteDir, file));
 }
 
@@ -60,6 +60,12 @@ await copy("assets", path.join(websiteDir, "assets"));
 await copy("developers", path.join(websiteDir, "developers"));
 await copy("locations", path.join(websiteDir, "locations"));
 await copy("compare", path.join(websiteDir, "compare"));
+await copy("benchmarks", path.join(websiteDir, "benchmarks"));
+await copy("tools", path.join(websiteDir, "tools"));
+await copy("use-cases", path.join(websiteDir, "use-cases"));
+await copy("integrations", path.join(websiteDir, "integrations"));
+await copy("about", path.join(websiteDir, "about"));
+await copy("compliance", path.join(websiteDir, "compliance"));
 await copy("status", path.join(websiteDir, "status"));
 
 const consoleSourceDir = path.join(rootDir, "console");
@@ -92,12 +98,18 @@ const consoleAppEntries = await readdir(path.join(consoleSourceDir, "app"), { wi
 const developerFileCount = await countHtmlFiles(path.join(rootDir, "developers"));
 const locationFileCount = await countHtmlFiles(path.join(rootDir, "locations"));
 const compareFileCount = await countHtmlFiles(path.join(rootDir, "compare"));
+const benchmarkFileCount = await countHtmlFiles(path.join(rootDir, "benchmarks"));
+const toolFileCount = await countHtmlFiles(path.join(rootDir, "tools"));
+const useCaseFileCount = await countHtmlFiles(path.join(rootDir, "use-cases"));
+const integrationFileCount = await countHtmlFiles(path.join(rootDir, "integrations"));
+const aboutFileCount = await countHtmlFiles(path.join(rootDir, "about"));
+const complianceFileCount = await countHtmlFiles(path.join(rootDir, "compliance"));
 const statusFileCount = await countHtmlFiles(path.join(rootDir, "status"));
 const manifest = {
   name: packageJson.name,
   builtAt: new Date().toISOString(),
   revision: process.env.BUILD_REVISION || "local",
-  websiteFiles: websiteHtml.length + statusFileCount + locationFileCount + compareFileCount,
+  websiteFiles: websiteHtml.length + statusFileCount + locationFileCount + compareFileCount + benchmarkFileCount + toolFileCount + useCaseFileCount + integrationFileCount + aboutFileCount + complianceFileCount,
   developerFiles: developerFileCount,
   consoleFiles: consoleEntries.filter((entry) => entry.isFile() && entry.name.endsWith(".html")).length,
   consoleAppFiles: consoleAppEntries.filter((entry) => entry.isFile()).length,

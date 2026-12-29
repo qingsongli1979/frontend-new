@@ -17,7 +17,7 @@ const productCatalog = {
     statusClass: "",
     resource: null,
     plans: [
-      ["免费测试 1GB", "验证真实目标站点、成功率与接入代码", "申请测试", true, "https://www.123proxy.cn/contact.html?intent=trial#service"],
+      ["免费测试（5 线程 4h / 800MB）", "验证真实目标站点、成功率与接入代码", "申请测试", true, "https://www.123proxy.cn/contact.html?intent=trial#service"],
       ["按流量套餐", "按实际代理传输流量扣减", "选择套餐", false],
       ["按并发线程套餐", "不限流量，按同时在途请求数计费", "选择套餐", false]
     ],
@@ -42,7 +42,7 @@ const productCatalog = {
     statusClass: "",
     resource: null,
     plans: [
-      ["免费测试 1GB", "验证地区、SESSION 与目标站点成功率", "申请测试", true, "https://www.123proxy.cn/contact.html?intent=trial#service"],
+      ["免费测试（200MB 流量）", "验证地区、SESSION 与目标站点成功率", "申请测试", true, "https://www.123proxy.cn/contact.html?intent=trial#service"],
       ["标准流量套餐", "从实时套餐中选择所需流量", "购买流量", false],
       ["补充流量包", "不改变当前套餐有效期", "补充流量", false]
     ],

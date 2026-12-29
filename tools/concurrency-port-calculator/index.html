@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <meta name="description" content="免费在线并发线程与端口换算器：基于 Little&#39;s Law 输入目标 QPS、平均响应延迟与运行引擎（HTTP / Playwright），精确计算所需在途并发线程数，自动匹配 123Proxy 隧道并发与不限量动态住宅端口档位。">
+  <meta name="keywords" content="爬虫并发线程计算器,QPS换算并发数,Little Law代理并发,Playwright需要多少并发,不限量动态住宅端口计算">
+  <title>并发线程、QPS 与不限量住宅端口换算器（Little&#39;s Law）| 123Proxy</title>
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://www.123proxy.cn/tools/concurrency-port-calculator/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="123Proxy">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="并发线程、QPS 与不限量住宅端口换算器（Little&#39;s Law）| 123Proxy">
+  <meta property="og:description" content="免费在线并发线程与端口换算器：基于 Little&#39;s Law 输入目标 QPS、平均响应延迟与运行引擎（HTTP / Playwright），精确计算所需在途并发线程数，自动匹配 123Proxy 隧道并发与不限量动态住宅端口档位。">
+  <meta property="og:url" content="https://www.123proxy.cn/tools/concurrency-port-calculator/">
+  <meta property="og:image" content="https://www.123proxy.cn/assets/original-123proxy-logo-final.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="并发线程、QPS 与不限量住宅端口换算器（Little&#39;s Law）| 123Proxy">
+  <meta name="twitter:description" content="免费在线并发线程与端口换算器：基于 Little&#39;s Law 输入目标 QPS、平均响应延迟与运行引擎（HTTP / Playwright），精确计算所需在途并发线程数，自动匹配 123Proxy 隧道并发与不限量动态住宅端口档位。">
+  <meta name="twitter:image" content="https://www.123proxy.cn/assets/original-123proxy-logo-final.jpg">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="/assets/product-detail.css?v=20260813-05">
+  <link rel="stylesheet" href="/assets/seo-landing.css?v=20261222-01">
+  <link rel="stylesheet" href="/assets/visual-refinement.css?v=20260813-05">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.123proxy.cn/#organization","name":"123Proxy","alternateName":["123Proxy","123代理"],"url":"https://www.123proxy.cn/","publishingPrinciples":"https://www.123proxy.cn/compliance/","termsOfService":"https://www.123proxy.cn/agreement.html","email":"sales@123proxy.cn","logo":"https://www.123proxy.cn/assets/original-123proxy-logo-final.jpg","description":"123Proxy 面向爬虫工程师和 AI 数据团队提供不限流量海外代理 IP、全球住宅代理、长效静态代理与 10Gbps+ 高带宽爬虫代理基础设施，支持国内企业对公付款与开票。","areaServed":"Worldwide","contactPoint":[{"@type":"ContactPoint","contactType":"技术支持、定制咨询与企业咨询","url":"https://www.123proxy.cn/contact.html#solutions","availableLanguage":["zh-CN"]},{"@type":"ContactPoint","contactType":"免费测试、开票与基础客服","url":"https://www.123proxy.cn/contact.html#service","availableLanguage":["zh-CN"]}],"knowsAbout":["海外代理 IP","不限流量代理 IP","住宅代理","隧道代理","不限量动态住宅代理","静态代理","长效静态住宅 ISP","高带宽代理 IP","视频下载代理 IP","AI 爬虫代理","网页爬虫代理","数据抓取代理","SOCKS5 代理","HTTP 代理"]},{"@type":"WebApplication","@id":"https://www.123proxy.cn/tools/concurrency-port-calculator/#tool","name":"并发线程与不限量端口换算器","headline":"并发线程、QPS 与不限量住宅端口在线换算器","description":"免费在线并发线程与端口换算器：基于 Little's Law 输入目标 QPS、平均响应延迟与运行引擎（HTTP / Playwright），精确计算所需在途并发线程数，自动匹配 123Proxy 隧道并发与不限量动态住宅端口档位。","url":"https://www.123proxy.cn/tools/concurrency-port-calculator/","applicationCategory":"DeveloperApplication","operatingSystem":"Web","inLanguage":"zh-CN","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},"publisher":{"@id":"https://www.123proxy.cn/#organization"},"dateModified":"2026-12-29"},{"@type":"BreadcrumbList","@id":"https://www.123proxy.cn/tools/concurrency-port-calculator/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.123proxy.cn/"},{"@type":"ListItem","position":2,"name":"在线工具箱","item":"https://www.123proxy.cn/tools/"},{"@type":"ListItem","position":3,"name":"并发线程与不限量端口换算器","item":"https://www.123proxy.cn/tools/concurrency-port-calculator/"}]},{"@type":"FAQPage","@id":"https://www.123proxy.cn/tools/concurrency-port-calculator/#faq","mainEntity":[{"@type":"Question","name":"10 并发线程是不是等于每秒只能发 10 个请求（10 QPS）？","acceptedAnswer":{"@type":"Answer","text":"不是。并发线程指的是“同一时刻正在传输或等待响应的在途请求数”。如果目标响应只需 0.5 秒，10 并发线程理论可达 20 QPS；如果目标响应要 2 秒，10 并发线程稳态约 5 QPS。"}},{"@type":"Question","name":"不限量动态住宅的推荐端口数是怎么估算出来的？","acceptedAnswer":{"@type":"Answer","text":"由于不限量动态住宅每个端口不限制并发数，端口数量主要取决于独立工作节点（Worker）数量与每 IP 频控阈值。工具会按单个端口承载合理并发与带宽上限给出 5–500 端口的保守起步档位。"}},{"@type":"Question","name":"如果我的任务偶发峰值很高，平时很低，应该按峰值买并发吗？","acceptedAnswer":{"@type":"Answer","text":"如果高峰期仅占全天 1–2 小时，可考虑用队列削峰填谷以买更低档并发；若全天大部分时间闲置且月流量不大，按流量购买隧道代理（60GB ¥432 起）或隧道住宅（1GB ¥20 起）反而更省钱。"}},{"@type":"Question","name":"可以中途升级更高的并发线程档位吗？","acceptedAnswer":{"@type":"Answer","text":"可以在控制台随时增购或升级套餐；上线前推荐先用 5 并发线程 4 小时免费测试实测真实响应时间（ms），再填入换算器一步选准档位。"}}]}]}</script>
+<!-- GOOGLE_TAG_START -->
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=GT-WF3B5LNX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'GT-WF3B5LNX');
+    gtag('config', 'G-HKXV4GGFVT');
+    gtag('config', 'AW-11399174770');
+    window.ProxyGoogleAdsConfig = {"adsId":"AW-11399174770","labels":{"registration":"jcW6CPnl2OAcEPK0xrsq","trial":"hua4CP7U1uAcEPK0xrsq","consultation":"oIxHCIT4yOAcEPK0xrsq","purchase":"SuudCJ3Tyv4YEPK0xrsq","recharge":""}};
+  </script>
+  <script defer src="/assets/google-ads.js?v=20260813-01"></script>
+  <!-- GOOGLE_TAG_END -->
+</head>
+<body class="site-refined" data-seo-landing="tool-concurrency-port">
+  <div class="page">
+    
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="utility-status"><span class="status-dot"></span>全球代理网络运行正常</span>
+          <span>为爬虫工程师与 AI 数据团队提供服务</span>
+        </div>
+        <div class="utility-right">
+          <a class="utility-link" href="/status/">服务状态</a>
+          <a class="utility-link" href="/developers/">开发文档</a>
+          <a class="utility-link" href="/contact.html">联系我们</a>
+        </div>
+      </div>
+    </div>
+    <header class="header">
+      <nav class="container nav" aria-label="主导航">
+        <a class="brand" href="/" aria-label="123Proxy 首页">
+          
+    <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="12" y="0" width="20" height="20" rx="4" fill="#1116ef"></rect>
+      <rect x="0" y="24" width="20" height="20" rx="4" fill="#2f80ed"></rect>
+      <rect x="24" y="24" width="20" height="20" rx="4" fill="#4cc9ed"></rect>
+      <text x="22" y="15.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">1</text>
+      <text x="10" y="39.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">2</text>
+      <text x="34" y="39.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">3</text>
+    </svg>
+    <span class="brand-wordmark"><img class="wordmark-proxy-original" src="/assets/123proxy-proxy-original.svg" alt="Proxy"></span>
+        </a>
+        <div class="nav-links">
+          <div class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false">代理产品<i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            
+    <div class="mega-menu">
+      <div class="mega-layout">
+        <div class="mega-intro">
+          <span class="mega-label">Proxy products</span>
+                  <strong>六类代理产品</strong>
+                  <p>覆盖全球轮换、地区住宅、不限量端口和固定出口。</p>
+          <a href="/#products">查看全部代理产品<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="mega-links">
+          
+            <a class="mega-link is-featured" href="/high-bandwidth-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="gauge" aria-hidden="true"></i></span>
+              <span><strong>高带宽代理 IP</strong><small>不限流量，面向 AI 大规模数据下载</small></span>
+            </a>
+            <a class="mega-link" href="/scraping-rotating-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="route" aria-hidden="true"></i></span>
+              <span><strong>隧道代理</strong><small>混合与纯住宅双池，默认全球随机</small></span>
+            </a>
+            <a class="mega-link" href="/residential-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="house" aria-hidden="true"></i></span>
+              <span><strong>隧道住宅代理</strong><small>8000万+ 住宅 IP，国家/地区定向</small></span>
+            </a>
+            <a class="mega-link" href="/unlimited-residential-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></span>
+              <span><strong>不限量动态住宅</strong><small>每端口不限流量与并发</small></span>
+            </a>
+            <a class="mega-link" href="/static-datacenter-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="server" aria-hidden="true"></i></span>
+              <span><strong>长效静态代理</strong><small>独享固定机房 IP，稳定长会话</small></span>
+            </a>
+            <a class="mega-link" href="/static-residential-proxy.html">
+              <span class="mega-link-icon"><i data-lucide="radio-tower" aria-hidden="true"></i></span>
+              <span><strong>长效静态住宅</strong><small>固定住宅出口，兼顾身份与稳定性</small></span>
+            </a>
+        </div>
+      </div>
+    </div>
+          </div>
+          <div class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false">AI 数据方案<i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            <div class="mega-menu">
+              <div class="mega-layout">
+                <div class="mega-intro">
+                  <span class="mega-label">AI data workloads</span>
+            <strong>AI 爬虫代理</strong>
+                  <p>面向视频、图片、代码和文本数据的持续下载与爬取。</p>
+                  <a href="/ai-data.html">查看 AI 数据方案<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="mega-links">
+                  <a class="mega-link is-featured" href="/high-bandwidth-proxy.html"><span class="mega-link-icon"><i data-lucide="gauge" aria-hidden="true"></i></span><span><strong>高带宽代理 IP</strong><small>AI 数据任务的核心代理产品</small></span></a>
+                  <a class="mega-link" href="/ai-video-proxy.html"><span class="mega-link-icon"><i data-lucide="video" aria-hidden="true"></i></span><span><strong>视频与多模态数据</strong><small>视频、音频、字幕与元数据下载</small></span></a>
+                  <a class="mega-link" href="/ai-image-proxy.html"><span class="mega-link-icon"><i data-lucide="images" aria-hidden="true"></i></span><span><strong>大规模图片数据</strong><small>高并发图片数据集构建</small></span></a>
+                  <a class="mega-link" href="/ai-github-proxy.html"><span class="mega-link-icon"><i data-lucide="file-code-2" aria-hidden="true"></i></span><span><strong>公开代码数据</strong><small>代码仓库与 Code LLM 数据爬取</small></span></a>
+                  <a class="mega-link" href="/ai-text-proxy.html"><span class="mega-link-icon"><i data-lucide="files" aria-hidden="true"></i></span><span><strong>全网文本与文档</strong><small>新闻、论坛、博客与公开文档</small></span></a>
+                  <a class="mega-link" href="/ai-youtube-api.html"><span class="mega-link-icon"><i data-lucide="braces" aria-hidden="true"></i></span><span><strong>YouTube 爬虫 API</strong><small>视频元数据、字幕与评论接口</small></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <a href="/global-network.html">全球网络</a>
+          <div class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false">开发者<i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            <div class="mega-menu is-compact">
+              <div class="mega-layout">
+                <div class="mega-intro">
+                  <span class="mega-label">Developers</span>
+                  <strong>从首次请求到生产级爬虫</strong>
+                  <p>产品手册、工程指南与 10 个可运行代码案例。</p>
+                  <a href="/developers/">开发者中心<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="mega-links">
+                  <a class="mega-link is-featured" href="/developers/getting-started/"><span class="mega-link-icon"><i data-lucide="rocket" aria-hidden="true"></i></span><span><strong>5 分钟快速开始</strong><small>生成代理、cURL 验证与代码接入</small></span></a>
+                  <a class="mega-link" href="/developers/#products"><span class="mega-link-icon"><i data-lucide="book-open" aria-hidden="true"></i></span><span><strong>产品接入手册</strong><small>按产品查看认证、路由与提取方式</small></span></a>
+                  <a class="mega-link" href="/developers/#guides"><span class="mega-link-icon"><i data-lucide="chart-no-axes-combined" aria-hidden="true"></i></span><span><strong>工程实践指南</strong><small>并发、SESSION、错误重试与产品选型</small></span></a>
+                  <a class="mega-link" href="/developers/examples/"><span class="mega-link-icon"><i data-lucide="code-2" aria-hidden="true"></i></span><span><strong>10 个完整代码案例</strong><small>HTTP 客户端、爬虫框架、yt-dlp 与浏览器</small></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false">企业服务<i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            <div class="mega-menu is-compact is-enterprise">
+              <div class="mega-layout">
+                <div class="mega-intro">
+                  <span class="mega-label">Enterprise</span>
+                  <strong>企业代理与数据服务</strong>
+                  <p>定制代理池、高带宽项目和公开爬虫项目交付。</p>
+                  <a href="/enterprise.html">企业服务总览<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+                </div>
+                <div class="mega-links">
+                  <a class="mega-link is-featured" href="/custom-proxy-pool.html"><span class="mega-link-icon"><i data-lucide="network" aria-hidden="true"></i></span><span><strong>定制代理池</strong><small>按目标、任务与带宽配置资源</small></span></a>
+            <a class="mega-link" href="/data-scraping-service.html"><span class="mega-link-icon"><i data-lucide="database-zap" aria-hidden="true"></i></span><span><strong>爬虫服务</strong><small>公开数据项目实施与交付</small></span></a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-item">
+            <button class="nav-trigger" type="button" aria-expanded="false">价格<i data-lucide="chevron-down" aria-hidden="true"></i></button>
+            <div class="mega-menu is-pricing">
+      <div class="mega-layout">
+        <div class="mega-intro">
+          <span class="mega-label">Pricing</span>
+          <strong>代理价格与计费方式</strong>
+          <p>快速比较流量、线程、端口与固定 IP 方案。</p>
+          <a href="/pricing.html">查看全部价格与免费测试<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+        </div>
+        <div class="mega-links">
+          <a class="mega-link is-featured" href="/pricing.html?product=tunnel">
+              <span class="mega-link-icon"><i data-lucide="route" aria-hidden="true"></i></span>
+              <span><strong>隧道代理</strong><small class="mega-price"><b>¥45/线程</b><em>或 ¥3/GB</em></small></span>
+            </a><a class="mega-link" href="/pricing.html?product=residential">
+              <span class="mega-link-icon"><i data-lucide="house" aria-hidden="true"></i></span>
+              <span><strong>隧道住宅代理</strong><small class="mega-price"><b>¥3/GB 起</b><em>按实际流量计费</em></small></span>
+            </a><a class="mega-link" href="/pricing.html?product=unlimited">
+              <span class="mega-link-icon"><i data-lucide="refresh-cw" aria-hidden="true"></i></span>
+              <span><strong>不限量动态住宅</strong><small class="mega-price"><b>¥600 起</b><em>按端口与周期计费</em></small></span>
+            </a><a class="mega-link" href="/pricing.html?product=static-datacenter">
+              <span class="mega-link-icon"><i data-lucide="server" aria-hidden="true"></i></span>
+              <span><strong>长效静态代理</strong><small class="mega-price"><b>¥20/个 起</b><em>按固定 IP 与周期计费</em></small></span>
+            </a><a class="mega-link" href="/pricing.html?product=static-residential">
+              <span class="mega-link-icon"><i data-lucide="radio-tower" aria-hidden="true"></i></span>
+              <span><strong>长效静态住宅</strong><small class="mega-price"><b>¥40/个 起</b><em>按住宅 IP 与周期计费</em></small></span>
+            </a><a class="mega-link" href="/contact.html#solutions">
+              <span class="mega-link-icon"><i data-lucide="gauge" aria-hidden="true"></i></span>
+              <span><strong>高带宽与定制方案</strong><small class="mega-price"><b>项目报价</b><em>按带宽、目标与规模配置</em></small></span>
+            </a>
+        </div>
+      </div>
+    </div>
+          </div>
+        </div>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="https://console.123proxy.cn/login.html">登录</a>
+          <a class="btn btn-primary" href="https://console.123proxy.cn/register.html">免费测试</a>
+          <button class="btn icon-btn mobile-menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="打开导航"><i data-lucide="menu" aria-hidden="true"></i></button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <details>
+          <summary>代理产品<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="mobile-submenu">
+            <a href="/high-bandwidth-proxy.html">高带宽代理 IP</a><a href="/scraping-rotating-proxy.html">隧道代理</a><a href="/residential-proxy.html">隧道住宅代理</a><a href="/unlimited-residential-proxy.html">不限量动态住宅</a><a href="/static-datacenter-proxy.html">长效静态代理</a><a href="/static-residential-proxy.html">长效静态住宅</a>
+          </div>
+        </details>
+        <details>
+          <summary>AI 数据方案<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="mobile-submenu">
+            <a href="/high-bandwidth-proxy.html">高带宽代理 IP</a>
+            <a href="/ai-data.html">方案总览</a>
+            <a href="/ai-video-proxy.html">视频数据</a>
+            <a href="/ai-image-proxy.html">图片数据</a>
+            <a href="/ai-github-proxy.html">代码数据</a>
+            <a href="/ai-text-proxy.html">文本与文档</a>
+            <a href="/ai-youtube-api.html">YouTube API</a>
+          </div>
+        </details>
+        <a href="/global-network.html">全球网络<i data-lucide="chevron-right" aria-hidden="true"></i></a>
+        <details>
+          <summary>开发者<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="mobile-submenu">
+            <a href="/developers/">文档首页</a>
+            <a href="/developers/getting-started/">快速开始</a>
+            <a href="/developers/#products">产品接入</a>
+            <a href="/developers/#guides">工程指南</a>
+            <a href="/developers/examples/">代码案例</a>
+          </div>
+        </details>
+        <details>
+          <summary>企业服务<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="mobile-submenu">
+            <a href="/enterprise.html">企业服务总览</a>
+            <a href="/custom-proxy-pool.html">定制代理池</a>
+            <a href="/data-scraping-service.html">爬虫服务</a>
+          </div>
+        </details>
+        <details>
+          <summary>价格<i data-lucide="chevron-down" aria-hidden="true"></i></summary>
+          <div class="mobile-submenu">
+            <a href="/pricing.html?product=tunnel">隧道代理<span>¥45/线程</span></a><a href="/pricing.html?product=residential">隧道住宅代理<span>¥3/GB 起</span></a><a href="/pricing.html?product=unlimited">不限量动态住宅<span>¥600 起</span></a><a href="/pricing.html?product=static-datacenter">长效静态代理<span>¥20/个 起</span></a><a href="/pricing.html?product=static-residential">长效静态住宅<span>¥40/个 起</span></a>
+          </div>
+        </details>
+        <a href="/contact.html">联系我们<i data-lucide="chevron-right" aria-hidden="true"></i></a>
+      </div>
+    </header>
+    <main class="seo-landing-main">
+      <section class="seo-hero">
+        <div class="container">
+          <nav class="seo-breadcrumb" aria-label="面包屑导航">
+            <a href="/">首页</a><span>/</span>
+            <a href="/tools/">在线工具箱</a><span>/</span>
+            <strong>并发线程与不限量端口换算器</strong>
+          </nav>
+          <div class="seo-hero-grid">
+            <div class="seo-hero-copy">
+              <h1>并发线程、QPS 与不限量住宅端口在线换算器</h1>
+              <p class="seo-hero-lead">买少了并发线程频频报错、买多了又白花预算？根据排队论 Little&#39;s Law（并发数 = QPS × 平均响应秒数），输入你的目标吞吐、实测延迟与引擎类型，一键算出精准线程与端口档位。</p>
+              <div class="seo-hero-actions">
+                <a class="btn btn-primary" href="#tool"><i data-lucide="gauge" aria-hidden="true"></i>立即开始换算</a>
+                <a class="btn" href="/developers/guides/concurrency-qps-performance/"><i data-lucide="book-open" aria-hidden="true"></i>阅读并发与性能工程指南</a>
+              </div>
+              <div class="seo-hero-points">
+                <span class="seo-hero-point"><i data-lucide="circle-check" aria-hidden="true"></i>严格基于 Little&#39;s Law 排队论公式</span><span class="seo-hero-point"><i data-lucide="circle-check" aria-hidden="true"></i>自动计入浏览器单页 6–15× 并行子请求</span><span class="seo-hero-point"><i data-lucide="circle-check" aria-hidden="true"></i>映射 123Proxy 5–500 并发与 5–500 端口档位</span><span class="seo-hero-point"><i data-lucide="circle-check" aria-hidden="true"></i>内置峰值与重试安全冗余系数</span>
+              </div>
+            </div>
+            <aside class="seo-hero-panel" aria-label="Little&#39;s Law 核心关系">
+              <div class="seo-hero-panel-head">
+                <strong>Little&#39;s Law 核心关系</strong>
+                <span>并发容量规划</span>
+              </div>
+              <dl class="seo-panel-facts">
+                <div><dt>HTTP 直连公式</dt><dd>并发线程 = QPS × (延迟ms ÷ 1000) × 冗余</dd></div><div><dt>浏览器放大系数</dt><dd>拦截后约 6× · 全资源加载约 15×</dd></div><div><dt>隧道并发档位</dt><dd>5 / 10 / 20 / 50 / 100 / 200 / 500 线程</dd></div><div><dt>不限量端口档位</dt><dd>5 / 15 / 25 / 50 / 100 / 200 / 500 端口</dd></div>
+              </dl>
+            </aside>
+          </div>
+          <div class="seo-metrics">
+            <div class="seo-metric-item"><strong>5–500 线程</strong><span>隧道代理按并发不限流量全档位</span></div><div class="seo-metric-item"><strong>5–500 端口</strong><span>不限量动态住宅每端口不限并发</span></div><div class="seo-metric-item"><strong>1.4×</strong><span>工程常态推荐峰值安全冗余</span></div><div class="seo-metric-item"><strong>0 秒换算</strong><span>同步给出人民币月费参考</span></div>
+          </div>
+        </div>
+      </section>
+
+      <nav class="seo-subnav" aria-label="页面导航">
+        <div class="container seo-subnav-inner">
+          <a href="#tool">交互式换算器</a><a href="#comparison">QPS 与并发速查表</a><a href="#scenarios">并发调优要点</a><a href="#code">并发控制代码参考</a><a href="#faq">常见问题</a>
+        </div>
+      </nav>
+
+      
+      
+      <section class="seo-section seo-section-soft" id="tool">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>在线换算：目标 QPS、并发线程数与不限量住宅端口配置</h2>
+            <p>基于排队论 Little's Law（在途并发 = 吞吐率 × 平均端到端响应时间），自动折算 HTTP 并发线程与浏览器并行子请求开销。</p>
+          </header>
+          <div class="video-calc-shell" id="concurrencyPortTool">
+            <div class="video-calc-card">
+              <h3>输入吞吐与响应时间参数</h3>
+              <div class="video-calc-presets" role="group" aria-label="并发典型预设">
+                <button class="video-calc-preset" type="button" data-cp-preset="small-http">轻量 HTTP（10 QPS）</button>
+                <button class="video-calc-preset is-active" type="button" data-cp-preset="mid-scrapy">高频 Scrapy（40 QPS）</button>
+                <button class="video-calc-preset" type="button" data-cp-preset="playwright">Playwright 集群（8 页/秒）</button>
+                <button class="video-calc-preset" type="button" data-cp-preset="large-crawl">大型全网抓取（250 QPS）</button>
+              </div>
+              <div class="video-calc-field">
+                <label for="cpTargetQps">目标稳态吞吐（页面/请求数 每秒）</label>
+                <input id="cpTargetQps" type="number" min="0.1" max="10000" step="1" value="40">
+                <small>例如：每天抓取 345 万页 ≈ 40 页/秒（按 24 小时均匀运行）。</small>
+              </div>
+              <div class="video-calc-field">
+                <label for="cpLatencyMs">平均端到端响应时间（毫秒 ms）</label>
+                <input id="cpLatencyMs" type="number" min="100" max="60000" step="100" value="1200">
+                <small>含代理握手、目标站点处理与响应体下载总耗时；HTTP 常见 600–1,800ms，浏览器常见 2,500–8,000ms。</small>
+              </div>
+              <div class="video-calc-field">
+                <label for="cpMode">运行引擎类型</label>
+                <select id="cpMode">
+                  <option value="http" selected>HTTP 直连代码爬虫（1 请求 = 1 并发线程）</option>
+                  <option value="browser-opt">Playwright / Selenium（已拦截图片字体，约 6 子请求/页）</option>
+                  <option value="browser-full">Playwright / Selenium（全资源加载，约 15 子请求/页）</option>
+                </select>
+              </div>
+              <div class="video-calc-field">
+                <label for="cpHeadroom">峰值突发与重试安全冗余系数</label>
+                <select id="cpHeadroom">
+                  <option value="1.2">1.2×（平稳定时队列）</option>
+                  <option value="1.4" selected>1.4×（工程常态推荐冗余）</option>
+                  <option value="1.8">1.8×（高峰突发 / 偶发慢响应）</option>
+                </select>
+              </div>
+            </div>
+            <div class="video-calc-card is-result" aria-live="polite">
+              <h3>所需并发线程与端口档位测算</h3>
+              <div class="video-calc-metrics">
+                <div class="video-calc-metric is-highlight">
+                  <span>所需稳态并发线程（含冗余）</span>
+                  <strong id="cpOutThreads">68 线程</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>等价日处理能力（24h）</span>
+                  <strong id="cpOutDaily">3,456,000 次 / 天</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>匹配隧道并发档位</span>
+                  <strong id="cpOutTunnelTier">100 并发 · ¥4,950/月</strong>
+                </div>
+                <div class="video-calc-metric">
+                  <span>匹配不限量住宅端口参考</span>
+                  <strong id="cpOutPortTier">15 端口 · ¥1,365/月</strong>
+                </div>
+              </div>
+              <div class="video-calc-rec">
+                <small>架构选型建议</small>
+                <strong id="cpOutRecTitle">推荐：隧道代理 100 并发线程（不限流量）</strong>
+                <p id="cpOutRecNote">基于 Little's Law 与引擎并发放大系数自动匹配最经济的 123Proxy 套餐档位。</p>
+              </div>
+              <div class="video-calc-actions">
+                <a class="btn btn-primary" id="cpOutAction" href="/pricing.html?product=tunnel&billing=concurrency&tier=0#configurator">去价格页查看对应档位</a>
+                <button class="btn btn-on-dark" id="cpCopyBtn" type="button">复制换算摘要</button>
+              </div>
+              <p class="video-calc-feedback" id="cpCopyFeedback" role="status"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-section" id="comparison">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>常见 HTTP 爬虫 QPS 与 123Proxy 隧道并发档位速查表</h2>
+            <p>以常规 1.4× 峰值冗余、HTTP 直连代码爬虫为前提，不同响应延迟下对应推荐的 123Proxy 隧道并发档位：</p>
+          </header>
+          <div class="seo-table-wrap">
+            <table class="seo-table">
+              <thead>
+                <tr><th scope="col">目标稳态 QPS</th><th scope="col">平均响应 500ms 所需线程</th><th scope="col">平均响应 1,500ms 所需线程</th><th scope="col">平均响应 3,000ms 所需线程</th><th scope="col">1,500ms 对应 123Proxy 档位（CNY）</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">5 QPS（≈ 43 万/天）</th><td>4 线程</td><td>11 线程</td><td>21 线程</td><td>20 并发 · ¥1,080/月</td></tr><tr><th scope="row">15 QPS（≈ 130 万/天）</th><td>11 线程</td><td>32 线程</td><td>63 线程</td><td>50 并发 · ¥2,700/月</td></tr><tr><th scope="row">40 QPS（≈ 345 万/天）</th><td>28 线程</td><td>84 线程</td><td>168 线程</td><td>100 并发 · ¥4,950/月</td></tr><tr><th scope="row">100 QPS（≈ 864 万/天）</th><td>70 线程</td><td>210 线程</td><td>420 线程</td><td>200–500 并发 · ¥9,000–¥22,500/月</td></tr><tr><th scope="row">浏览器 5 页/秒（全加载）</th><td>约 38–60 并发连接</td><td>约 100–160 并发连接</td><td>约 200+ 并发连接</td><td>改选不限量动态住宅 15–25 端口 · ¥1,365–¥2,100/月</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="seo-compliance-note">可见响应延迟翻倍，所需在途并发线程就会同步翻倍；把爬虫部署在目标就近的海外云区域并启用连接池，能直接降低所需线程档位。</div>
+        </div>
+      </section>
+
+      <section class="seo-section seo-section-soft" id="scenarios">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>提高单线程产出、少买并发档位的三个工程技巧</h2>
+            <p>在扩容并发之前，先检查以下三个最容易白白占用在途线程的隐患：</p>
+          </header>
+          <div class="seo-card-grid">
+            
+              <article class="seo-card">
+                <span class="seo-card-index">01</span>
+                <h3>设置合理的 connect/read 超时，防止慢请求“占坑”</h3>
+                <p>不设超时或超时高达 120 秒时，少量挂起连接会把整个并发槽位堵死。建议设置 timeout=(10, 25)，快速释放无效占位。</p>
+                <div class="seo-card-meta">排查参考：超时与重试指南</div>
+                <a class="seo-card-link" href="/developers/guides/proxy-errors-retries/">查看超时与重试指南<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              </article>
+              <article class="seo-card">
+                <span class="seo-card-index">02</span>
+                <h3>浏览器任务坚决不走按并发线程套餐</h3>
+                <p>一个 Playwright 页面同时拉取十几个静态子资源，会瞬间吃掉 10–20 个线程。浏览器负载直接上不限量动态住宅端口，单端口内不限并发。</p>
+                <div class="seo-card-meta">数据支撑：Playwright vs HTTP 基准</div>
+                <a class="seo-card-link" href="/benchmarks/playwright-vs-http-bandwidth-2027/">查看浏览器基准报告<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              </article>
+              <article class="seo-card">
+                <span class="seo-card-index">03</span>
+                <h3>在爬虫框架层做显式并发限流（Semaphore）</h3>
+                <p>把 Scrapy <code>CONCURRENT_REQUESTS</code> 或 <code>asyncio.Semaphore</code> 设置为购买并发数的 85%–95%，避免客户端盲目堆压触发网关限流。</p>
+                <div class="seo-card-meta">代码示例：Scrapy 代理完整案例</div>
+                <a class="seo-card-link" href="/developers/examples/scrapy-proxy/">查看 Scrapy 代理配置<i data-lucide="arrow-right" aria-hidden="true"></i></a>
+              </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-section" id="code">
+        <div class="container seo-code-layout">
+          <div>
+            <header class="seo-section-head">
+              <h2>Scrapy 精准对齐隧道并发线程的核心配置项</h2>
+              <p>在 <code>settings.py</code> 中直接将全局并发数与超时参数与购买的 123Proxy 隧道并发档位对齐：</p>
+            </header>
+            <ul class="seo-code-notes">
+              <li><i data-lucide="check" aria-hidden="true"></i><span>如需要持续监测运行中的并发占用率，可在 123Proxy 控制台实时查看线程使用曲线</span></li><li><i data-lucide="check" aria-hidden="true"></i><span>500 并发以上或大规模多模态媒体下载需求，建议直接评估 10Gbps+ 高带宽代理 IP</span></li><li><i data-lucide="check" aria-hidden="true"></i><span>同时需要评估带宽与月流量费用时，可联动使用 /tools/bandwidth-cost-calculator/</span></li>
+            </ul>
+            <p style="margin-top:20px;"><a class="seo-card-link" href="/tools/bandwidth-cost-calculator/">继续使用代理带宽与 CNY 成本计算器<i data-lucide="arrow-right" aria-hidden="true"></i></a></p>
+          </div>
+          <div class="seo-code-box">
+            <div class="seo-code-head">
+              <span>Python Scrapy · settings.py 并发与超时调优模板</span>
+              <span>Scrapy Concurrency</span>
+            </div>
+            <pre><code># 假设已购买 123Proxy 隧道代理 50 并发线程套餐（proxy.123proxy.cn:36923）
+CONCURRENT_REQUESTS = 45            # 预留约 10% 缓冲，防止重定向/重试瞬时超限
+CONCURRENT_REQUESTS_PER_DOMAIN = 16 # 保护单一目标域名，降低 429 频控概率
+DOWNLOAD_TIMEOUT = 25               # 及时释放慢连接，提高有效 QPS
+RETRY_TIMES = 2
+RETRY_HTTP_CODES = [429, 500, 502, 503, 504]</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-section seo-section-soft" id="faq">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>常见问题</h2>
+            <p>澄清并发线程、QPS、连接池与不限量端口在工程计算上的常见误区。</p>
+          </header>
+          <div class="seo-faq-list">
+            
+              <details class="seo-faq-item" open>
+                <summary>10 并发线程是不是等于每秒只能发 10 个请求（10 QPS）？</summary>
+                <p>不是。并发线程指的是“同一时刻正在传输或等待响应的在途请求数”。如果目标响应只需 0.5 秒，10 并发线程理论可达 20 QPS；如果目标响应要 2 秒，10 并发线程稳态约 5 QPS。</p>
+              </details>
+              <details class="seo-faq-item">
+                <summary>不限量动态住宅的推荐端口数是怎么估算出来的？</summary>
+                <p>由于不限量动态住宅每个端口不限制并发数，端口数量主要取决于独立工作节点（Worker）数量与每 IP 频控阈值。工具会按单个端口承载合理并发与带宽上限给出 5–500 端口的保守起步档位。</p>
+              </details>
+              <details class="seo-faq-item">
+                <summary>如果我的任务偶发峰值很高，平时很低，应该按峰值买并发吗？</summary>
+                <p>如果高峰期仅占全天 1–2 小时，可考虑用队列削峰填谷以买更低档并发；若全天大部分时间闲置且月流量不大，按流量购买隧道代理（60GB ¥432 起）或隧道住宅（1GB ¥20 起）反而更省钱。</p>
+              </details>
+              <details class="seo-faq-item">
+                <summary>可以中途升级更高的并发线程档位吗？</summary>
+                <p>可以在控制台随时增购或升级套餐；上线前推荐先用 5 并发线程 4 小时免费测试实测真实响应时间（ms），再填入换算器一步选准档位。</p>
+              </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-section" id="related">
+        <div class="container">
+          <header class="seo-section-head">
+            <h2>继续使用其他免费在线工程工具</h2>
+            <p>规划完并发容量后，可一键生成标准代理代码或诊断联调报错。</p>
+          </header>
+          <div class="seo-related-grid">
+            
+              <a class="seo-related-link" href="/tools/">
+                <strong>免费代理工程工具箱</strong>
+                <span>5 款免登录纯本地工具：成本测算、并发换算、鉴权生成与错误排查</span>
+              </a>
+              <a class="seo-related-link" href="/tools/bandwidth-cost-calculator/">
+                <strong>代理带宽与 CNY 成本计算器</strong>
+                <span>输入日抓取量自动对比按流量住宅与不限流量方案月费</span>
+              </a>
+              <a class="seo-related-link" href="/tools/proxy-auth-builder/">
+                <strong>代理鉴权 URL 与代码生成器</strong>
+                <span>自动规范小写国家码、12 位 SESSION 与 6 语言可运行代码</span>
+              </a>
+              <a class="seo-related-link" href="/tools/proxy-error-diagnoser/">
+                <strong>代理错误码交互式排查器</strong>
+                <span>407/403/429/502/超时分层诊断清单与 cURL 隔离验证命令</span>
+              </a>
+              <a class="seo-related-link" href="/compare/video-download-proxy-cost/">
+                <strong>视频下载代理成本测算</strong>
+                <span>10TB/100TB 视频按流量 vs 10Gbps+ 高带宽在线测算</span>
+              </a>
+              <a class="seo-related-link" href="/benchmarks/cost-per-tb-2027/">
+                <strong>2027 每 TB 代理成本基准</strong>
+                <span>100GB–100TB 按流量住宅 vs 并发线程 vs 10Gbps+ 高带宽拐点</span>
+              </a>
+              <a class="seo-related-link" href="/integrations/">
+                <strong>2027 爬虫与 AI 框架集成中心</strong>
+                <span>9 大现代 AI Agent、异步爬虫、容器与多模态下载代理集成总览</span>
+              </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="seo-cta">
+        <div class="container seo-cta-inner">
+          <div>
+            <h2>想先用免费测试测出目标站点的真实平均延迟？</h2>
+            <p>隧道代理提供 5 线程 4 小时免费测试，不限量动态住宅提供 5 端口 2 小时免费测试，实测后再精确选档。</p>
+          </div>
+          <div class="seo-cta-actions">
+            <a class="btn btn-primary" href="https://console.123proxy.cn/register.html" target="_blank" rel="noreferrer"><i data-lucide="flask-conical" aria-hidden="true"></i>免费测试动态代理</a>
+            <a class="btn btn-on-dark" href="/contact.html#solutions"><i data-lucide="messages-square" aria-hidden="true"></i>联系技术方案专家</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="footer" id="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+    <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="12" y="0" width="20" height="20" rx="4" fill="#1116ef"></rect>
+      <rect x="0" y="24" width="20" height="20" rx="4" fill="#2f80ed"></rect>
+      <rect x="24" y="24" width="20" height="20" rx="4" fill="#4cc9ed"></rect>
+      <text x="22" y="15.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">1</text>
+      <text x="10" y="39.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">2</text>
+      <text x="34" y="39.2" fill="#fff" font-family="Montserrat, Arial, sans-serif" font-size="14.5" font-weight="600" text-anchor="middle">3</text>
+    </svg>
+    <span class="brand-wordmark"><img class="wordmark-proxy-original" src="/assets/123proxy-proxy-original.svg" alt="Proxy"></span></a>
+            <p>面向爬虫工程师和 AI 数据团队的全球代理与爬虫基础设施。</p>
+          </div>
+          <div class="footer-col">
+            <h3>代理产品</h3>
+            <a href="/scraping-rotating-proxy.html">隧道代理</a>
+            <a href="/residential-proxy.html">隧道住宅代理</a>
+            <a href="/unlimited-residential-proxy.html">不限量动态住宅</a>
+            <a href="/static-datacenter-proxy.html">长效静态代理</a>
+            <a href="/static-residential-proxy.html">长效静态住宅</a>
+            <a href="/locations/">全球 190+ 地区目录</a>
+            <a href="/locations/us-proxy/">美国代理 IP</a>
+            <a href="/locations/japan-proxy/">日本代理 IP</a>
+          </div>
+          <div class="footer-col">
+            <h3>AI 数据方案</h3>
+            <a href="/high-bandwidth-proxy.html">高带宽代理 IP</a>
+            <a href="/ai-video-proxy.html">视频爬虫</a>
+            <a href="/ai-image-proxy.html">图片爬虫</a>
+            <a href="/ai-github-proxy.html">公开代码数据</a>
+            <a href="/ai-text-proxy.html">文本与文档</a>
+            <a href="/ai-youtube-api.html">YouTube 爬虫 API</a>
+            <a href="/use-cases/">十大业务场景方案</a>
+          </div>
+          <div class="footer-col">
+            <h3>开发者</h3>
+            <a href="/developers/getting-started/">快速入门</a>
+            <a href="/developers/#products">产品接入</a>
+            <a href="/developers/#guides">工程实践指南</a>
+            <a href="/developers/examples/">10 个完整代码案例</a>
+            <a href="/integrations/">2027 框架与 AI 集成</a>
+            <a href="/compare/">2027 品牌与方案对比</a>
+            <a href="/benchmarks/">2027 性能与成本基准</a>
+            <a href="/tools/">免费代理工程工具箱</a>
+            <a href="/compare/unlimited-vs-traffic-proxy/">不限流量 vs 按流量</a>
+            <a href="/compare/tunnel-vs-residential-vs-static/">代理类型对比</a>
+            <a href="/compare/video-download-proxy-cost/">视频下载代理成本测算</a>
+          </div>
+          <div class="footer-col">
+            <h3>公司与支持</h3>
+            <a href="/enterprise.html">企业服务</a>
+            <a href="/custom-proxy-pool.html">定制代理池</a>
+              <a href="/data-scraping-service.html">爬虫服务</a>
+            <a href="/global-network.html">全球代理网络</a>
+            <a href="/locations/europe-america-proxy/">欧美代理 IP</a>
+            <a href="/about/">关于 123Proxy</a>
+            <a href="/compliance/">合规使用边界</a>
+            <a href="/agreement.html">用户服务条款</a>
+            <a href="/contact.html">联系我们</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 123Proxy. All rights reserved.</span>
+          <span>广州市天河区中山大道中38号916 · 粤ICP备2023058453号-1</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="/assets/product-static.js?v=20260813-05"></script>
+  
+  <script src="/assets/proxy-tools.js?v=20261222-01"></script>
+</body>
+</html>

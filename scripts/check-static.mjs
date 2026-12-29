@@ -60,7 +60,66 @@ const seoLandingRoutes = [
   "/locations/europe-america-proxy/",
   "/compare/unlimited-vs-traffic-proxy/",
   "/compare/tunnel-vs-residential-vs-static/",
-  "/compare/video-download-proxy-cost/"
+  "/compare/video-download-proxy-cost/",
+  "/about/",
+  "/compliance/",
+  "/compare/",
+  "/compare/123proxy-vs-bright-data/",
+  "/compare/123proxy-vs-oxylabs/",
+  "/compare/123proxy-vs-decodo/",
+  "/compare/123proxy-vs-iproyal/",
+  "/compare/123proxy-vs-soax/",
+  "/compare/123proxy-vs-netnut/",
+  "/compare/123proxy-vs-webshare/",
+  "/compare/123proxy-vs-ipidea/",
+  "/compare/123proxy-vs-922proxy/",
+  "/compare/123proxy-vs-kuaidaili/",
+  "/compare/scraping-api-vs-proxy/",
+  "/compare/static-isp-vs-datacenter-vs-residential/",
+  "/compare/best-unlimited-proxy-2027/",
+  "/benchmarks/",
+  "/benchmarks/cost-per-tb-2027/",
+  "/benchmarks/playwright-vs-http-bandwidth-2027/",
+  "/benchmarks/scraping-api-vs-proxy-tco-2027/",
+  "/tools/",
+  "/tools/bandwidth-cost-calculator/",
+  "/tools/concurrency-port-calculator/",
+  "/tools/proxy-auth-builder/",
+  "/tools/proxy-error-diagnoser/",
+  "/locations/",
+  "/locations/hong-kong-proxy/",
+  "/locations/taiwan-proxy/",
+  "/locations/south-korea-proxy/",
+  "/locations/canada-proxy/",
+  "/locations/france-proxy/",
+  "/locations/australia-proxy/",
+  "/locations/netherlands-proxy/",
+  "/locations/italy-proxy/",
+  "/locations/spain-proxy/",
+  "/locations/brazil-proxy/",
+  "/locations/india-proxy/",
+  "/locations/vietnam-proxy/",
+  "/use-cases/",
+  "/use-cases/ecommerce-price-monitoring/",
+  "/use-cases/serp-seo-rank-tracking/",
+  "/use-cases/ad-verification-brand-protection/",
+  "/use-cases/travel-fare-aggregation/",
+  "/use-cases/ai-llm-training-data/",
+  "/use-cases/social-media-public-data/",
+  "/use-cases/financial-alternative-data/",
+  "/use-cases/cybersecurity-threat-intel/",
+  "/use-cases/browser-automation-qa/",
+  "/use-cases/academic-open-research/",
+  "/integrations/",
+  "/integrations/crawl4ai-proxy/",
+  "/integrations/firecrawl-proxy/",
+  "/integrations/langchain-llamaindex-rag/",
+  "/integrations/crawlee-apify-proxy/",
+  "/integrations/httpx-aiohttp-async/",
+  "/integrations/img2dataset-proxy/",
+  "/integrations/docker-kubernetes-crawler/",
+  "/integrations/curl-wget-aria2-proxy/",
+  "/integrations/fingerprint-browser-proxy/"
 ];
 
 const googleTagId = "GT-WF3B5LNX";
@@ -262,6 +321,20 @@ for (const route of seoLandingRoutes) {
   expect(graph.some((item) => item["@type"] === "Organization"), `${file}: missing Organization schema`);
   expect(graph.some((item) => item["@type"] === "BreadcrumbList"), `${file}: missing BreadcrumbList schema`);
   expect(graph.some((item) => item["@type"] === "FAQPage"), `${file}: missing FAQPage schema`);
+  expect(!html.includes("mailto:sales@123proxy.cn"), `${file}: direct sales email link bypasses contact routing`);
+  if (route === "/about/") {
+    expect(graph.some((item) => item["@type"] === "AboutPage"), `${file}: missing AboutPage schema`);
+  }
+  if (route === "/compliance/") {
+    expect(graph.some((item) => item["@type"] === "TechArticle"), `${file}: missing TechArticle schema`);
+  }
+  if (["/compare/", "/benchmarks/", "/tools/", "/locations/", "/use-cases/", "/integrations/"].includes(route)) {
+    expect(graph.some((item) => item["@type"] === "CollectionPage"), `${file}: missing CollectionPage schema`);
+  }
+  if (route.startsWith("/tools/") && route !== "/tools/") {
+    expect(graph.some((item) => item["@type"] === "WebApplication"), `${file}: missing WebApplication schema`);
+    expect(html.includes('/assets/proxy-tools.js?v=20261222-01'), `${file}: missing proxy-tools.js script`);
+  }
 }
 
 for (const route of [...chineseRoutes, "/status/", "/contact.html", ...developerRoutes, ...seoLandingRoutes]) {
@@ -550,7 +623,7 @@ for (const [route, priceHref, exampleHref, consoleHref] of productLinkClosure) {
 }
 
 const sitemap = await readFile(path.join(rootDir, "sitemap.xml"), "utf8");
-expect(count(sitemap, /<loc>/g) === chineseRoutes.length + developerRoutes.length + seoLandingRoutes.length + 2, "sitemap.xml: incorrect URL count");
+expect(count(sitemap, /<loc>/g) === chineseRoutes.length + developerRoutes.length + seoLandingRoutes.length + 3, "sitemap.xml: incorrect URL count");
 for (const zhRoute of chineseRoutes) {
   expect(sitemap.includes(`<loc>${siteUrl}${zhRoute}</loc>`), `sitemap.xml: missing ${zhRoute}`);
   expect(sitemap.includes(`<loc>${siteUrl}${zhRoute}</loc>\n    <lastmod>${lastModifiedForRoute(zhRoute)}</lastmod>`), `sitemap.xml: incorrect lastmod for ${zhRoute}`);
@@ -561,21 +634,50 @@ for (const route of [...developerRoutes, ...seoLandingRoutes]) {
 }
 expect(sitemap.includes(`<loc>${siteUrl}/status/</loc>`), "sitemap.xml: missing /status/");
 expect(sitemap.includes(`<loc>${siteUrl}/contact.html</loc>`), "sitemap.xml: missing /contact.html");
+expect(sitemap.includes(`<loc>${siteUrl}/agreement.html</loc>`), "sitemap.xml: missing /agreement.html");
 expect(sitemap.includes(`<loc>${siteUrl}/status/</loc>\n    <lastmod>${lastModifiedForRoute("/status/")}</lastmod>`), "sitemap.xml: incorrect lastmod for /status/");
 expect(sitemap.includes(`<loc>${siteUrl}/contact.html</loc>\n    <lastmod>${lastModifiedForRoute("/contact.html")}</lastmod>`), "sitemap.xml: incorrect lastmod for /contact.html");
+expect(sitemap.includes(`<loc>${siteUrl}/agreement.html</loc>\n    <lastmod>${lastModifiedForRoute("/agreement.html")}</lastmod>`), "sitemap.xml: incorrect lastmod for /agreement.html");
 expect(!sitemap.includes("/en/"), "sitemap.xml: retired English routes detected");
 expect(!sitemap.includes("hreflang"), "sitemap.xml: unexpected hreflang alternate links detected");
 
 const robots = await readFile(path.join(rootDir, "robots.txt"), "utf8");
 expect(robots.includes(`Sitemap: ${siteUrl}/sitemap.xml`), "robots.txt: missing sitemap URL");
-for (const bot of ["OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Claude-SearchBot", "Bytespider", "Baiduspider", "Bingbot"]) {
+expect(robots.includes(`${siteUrl}/catalog.json`), "robots.txt: missing catalog.json discovery note");
+for (const bot of [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "PerplexityBot",
+  "ClaudeBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Amazonbot",
+  "Meta-ExternalAgent",
+  "DuckAssistBot",
+  "Bytespider",
+  "Baiduspider",
+  "Bingbot"
+]) {
   expect(robots.includes(`User-agent: ${bot}`), `robots.txt: missing ${bot} policy`);
 }
 expect(robots.includes("Allow: /"), "robots.txt: missing allow rule");
 
 const llmsTxt = await readFile(path.join(rootDir, "llms.txt"), "utf8");
 const llmsFullTxt = await readFile(path.join(rootDir, "llms-full.txt"), "utf8");
-const publishedRoutes = new Set([...chineseRoutes, "/status/", "/contact.html", ...developerRoutes, ...seoLandingRoutes, "/llms.txt", "/llms-full.txt"]);
+const publishedRoutes = new Set([
+  ...chineseRoutes,
+  "/status/",
+  "/contact.html",
+  "/agreement.html",
+  ...developerRoutes,
+  ...seoLandingRoutes,
+  "/llms.txt",
+  "/llms-full.txt",
+  "/catalog.json"
+]);
 for (const [name, content] of [["llms.txt", llmsTxt], ["llms-full.txt", llmsFullTxt]]) {
   expect(content.includes("# 123Proxy"), `${name}: missing brand heading`);
   expect(content.includes("proxy.123proxy.cn:36923"), `${name}: missing tunnel gateway`);
@@ -592,7 +694,26 @@ for (const [name, content] of [["llms.txt", llmsTxt], ["llms-full.txt", llmsFull
   }
 }
 expect(llmsTxt.includes(`${siteUrl}/llms-full.txt`), "llms.txt: missing link to llms-full.txt");
+expect(llmsTxt.includes(`${siteUrl}/catalog.json`), "llms.txt: missing link to catalog.json");
+expect(llmsTxt.includes(`${siteUrl}/about/`), "llms.txt: missing link to /about/");
+expect(llmsTxt.includes(`${siteUrl}/compliance/`), "llms.txt: missing link to /compliance/");
 expect(llmsFullTxt.includes("六大代理产品全维度对比表"), "llms-full.txt: missing comparison matrix");
+expect(llmsFullTxt.includes(`${siteUrl}/catalog.json`), "llms-full.txt: missing link to catalog.json");
+
+const catalogRaw = await readFile(path.join(rootDir, "catalog.json"), "utf8");
+const catalog = JSON.parse(catalogRaw);
+expect(catalog.currency === "CNY", "catalog.json: currency must be CNY");
+expect(catalog.language === "zh-CN", "catalog.json: language must be zh-CN");
+expect(catalog.publishedTierTotalCount === 44, "catalog.json: expected 44 published monthly CNY tiers");
+expect(Array.isArray(catalog.selfServiceProducts) && catalog.selfServiceProducts.length === 6, "catalog.json: expected 6 self-service billing meters");
+expect(catalog.organization?.icpRecord === "粤ICP备2023058453号-1", "catalog.json: missing ICP record");
+expect(catalog.organization?.catalogUrl === `${siteUrl}/catalog.json`, "catalog.json: missing self catalogUrl");
+expect(Array.isArray(catalog.benchmarksAndStudies) && catalog.benchmarksAndStudies.length === 4, "catalog.json: missing 4 benchmarksAndStudies entries");
+expect(Array.isArray(catalog.engineeringTools) && catalog.engineeringTools.length === 5, "catalog.json: missing 5 engineeringTools entries");
+expect(Array.isArray(catalog.comparisonsAndCalculators) && catalog.comparisonsAndCalculators.length === 17, "catalog.json: expected 17 comparisonsAndCalculators entries");
+expect(Array.isArray(catalog.featuredLocations) && catalog.featuredLocations.length === 19, "catalog.json: expected 19 featuredLocations entries");
+expect(Array.isArray(catalog.useCaseGuides) && catalog.useCaseGuides.length === 11, "catalog.json: expected 11 useCaseGuides entries");
+expect(Array.isArray(catalog.frameworkIntegrations) && catalog.frameworkIntegrations.length === 10, "catalog.json: expected 10 frameworkIntegrations entries");
 
 const comparisonPage = await readFile(path.join(rootDir, "index-lite.html"), "utf8");
 expect(comparisonPage.includes('<body class="home-lite">'), "index-lite.html: missing comparison variant class");
@@ -650,6 +771,15 @@ expect(codeSolutionPage.includes("公开代码同步任务"), "ai-github-proxy.h
 const pricingPage = await readFile(path.join(rootDir, "pricing.html"), "utf8");
 expect(pricingPage.includes('class="pricing-refined site-refined"'), "pricing.html: refined pricing class missing");
 expect(pricingPage.includes('assets/pricing.js?v=20260823-01'), "pricing.html: pricing asset cache version is stale");
+expect(pricingPage.includes('id="published-tiers"'), "pricing.html: missing static published CNY tiers section");
+expect(pricingPage.includes('href="/catalog.json"'), "pricing.html: missing catalog.json link");
+expect(pricingPage.includes('href="/about/"'), "pricing.html: missing /about/ link");
+expect(pricingPage.includes('href="/compliance/"'), "pricing.html: missing /compliance/ link");
+expect(pricingPage.includes('href="/agreement.html"'), "pricing.html: missing /agreement.html link");
+expect(homepage.includes('href="/about/"'), "index.html: missing /about/ footer link");
+expect(homepage.includes('href="/compliance/"'), "index.html: missing /compliance/ footer link");
+expect(homepage.includes('href="/agreement.html"'), "index.html: missing /agreement.html footer link");
+expect(!homepage.includes("免费测试 1GB"), "index.html: misaligned 1GB free-trial CTA remains");
 expect(pricingPage.includes('href="/compare/unlimited-vs-traffic-proxy/"'), "pricing.html: missing billing comparison link");
 expect(pricingPage.includes('href="/compare/tunnel-vs-residential-vs-static/"'), "pricing.html: missing product comparison link");
 expect(pricingPage.includes('href="/compare/video-download-proxy-cost/"'), "pricing.html: missing video download cost comparison link");
@@ -832,6 +962,8 @@ expect(agreementPage.includes('id="other"'), "agreement.html: incomplete agreeme
 expect(agreementPage.includes('href="assets/favicon.svg"'), "agreement.html: missing favicon");
 expect(agreementPage.includes('href="assets/agreement.css?v=20260813-04"'), "agreement.html: legal stylesheet cache version is stale");
 expect(agreementPage.includes('href="https://console.123proxy.cn/register.html"'), "agreement.html: registration link must use the console origin");
+expect(agreementPage.includes('"@type":"WebPage"'), "agreement.html: missing WebPage JSON-LD");
+expect(agreementPage.includes('href="https://www.123proxy.cn/compliance/"'), "agreement.html: missing compliance header link");
 
 const agreementCss = await readFile(path.join(rootDir, "assets", "agreement.css"), "utf8");
 expect(/\.auth-brand-mark\s*\{[^}]*width:\s*36px/.test(agreementCss), "agreement.css: desktop brand mark is not 36px");

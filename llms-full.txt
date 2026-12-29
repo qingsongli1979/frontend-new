@@ -14,7 +14,8 @@
   - 全球住宅代理 IP 池：8000万+，覆盖 190+ 国家和地区
   - 长效静态代理与长效静态住宅支持地区：69 个国家和地区（含 US、JP、GB、DE、SG 等主流海外市场）
   - 可用性目标：99.99%，提供 7×24 企业服务受理
-  - 商务与合规：粤ICP备2023058453号-1，支持国内企业对公付款与开票；仅限海外公开数据爬虫与合法业务使用，不提供国内代理 IP，不支持 VPN 或翻墙。
+  - 商务与合规：粤ICP备2023058453号-1，联系地址广州市天河区中山大道中38号916，支持国内企业对公付款与开票；仅限海外公开数据爬虫与合法业务使用，不提供国内代理 IP，不支持 VPN 或翻墙。
+  - 机器可读定价目录：[catalog.json](https://www.123proxy.cn/catalog.json)（44 档公开月付 CNY 定价，核验日期：2026-12-29）
 
 ## 2. 六大代理产品全维度对比表
 
@@ -120,18 +121,88 @@
 
 ## 6. 专题页面索引
 
-### 热门海外地区代理
+### 热门海外地区代理（18 个核心市场 + 目录）
+- [全球 190+ 国家地区代理中心](https://www.123proxy.cn/locations/)：18 个核心海外市场国家码、隧道区域预设与 69 国静态清单速查
 - [美国代理 IP](https://www.123proxy.cn/locations/us-proxy/)：+us 住宅定向、美国静态 ISP 与北美不限流量隧道
 - [日本代理 IP](https://www.123proxy.cn/locations/japan-proxy/)：+jp 住宅定向、日本静态 ISP 与日韩高速隧道
 - [英国代理 IP](https://www.123proxy.cn/locations/uk-proxy/)：+gb 住宅定向、英国独享静态与欧洲爬虫代理
 - [德国代理 IP](https://www.123proxy.cn/locations/germany-proxy/)：+de 住宅定向、德国静态机房与欧盟爬虫代理
 - [新加坡代理 IP](https://www.123proxy.cn/locations/singapore-proxy/)：+sg 住宅定向、新加坡静态与东南亚低延迟代理
 - [欧美代理 IP](https://www.123proxy.cn/locations/europe-america-proxy/)：欧美不限流量并发隧道、多国住宅与 AI 高带宽池
+- [中国香港代理 IP](https://www.123proxy.cn/locations/hong-kong-proxy/)：+hk 低延迟住宅定向、香港独享静态机房与静态住宅 ISP
+- [中国台湾代理 IP](https://www.123proxy.cn/locations/taiwan-proxy/)：+tw 住宅定向、繁体中文电商监测与台湾独享静态 IP
+- [韩国代理 IP](https://www.123proxy.cn/locations/south-korea-proxy/)：+kr 住宅定向、日韩高速不限流量隧道与韩国静态 ISP
+- [加拿大代理 IP](https://www.123proxy.cn/locations/canada-proxy/)：+ca 住宅定向、北美不限流量隧道与加拿大独享静态
+- [法国代理 IP](https://www.123proxy.cn/locations/france-proxy/)：+fr 住宅定向、法语公开语料与法国独享静态 ISP
+- [澳大利亚代理 IP](https://www.123proxy.cn/locations/australia-proxy/)：+au 澳新住宅定向、不限量端口与澳洲独享静态 IP
+- [荷兰代理 IP](https://www.123proxy.cn/locations/netherlands-proxy/)：+nl 欧洲互联枢纽住宅、欧洲隧道与荷兰独享静态
+- [意大利代理 IP](https://www.123proxy.cn/locations/italy-proxy/)：+it 南欧电商与差旅住宅定向及意大利静态 ISP
+- [西班牙代理 IP](https://www.123proxy.cn/locations/spain-proxy/)：+es 西语公开语料住宅定向与西班牙独享静态 IP
+- [巴西代理 IP](https://www.123proxy.cn/locations/brazil-proxy/)：+br 拉美最大电商市场住宅定向与巴西独享静态
+- [印度代理 IP](https://www.123proxy.cn/locations/india-proxy/)：+in 南亚电商与广告核验住宅及印度独享静态 IP
+- [越南代理 IP](https://www.123proxy.cn/locations/vietnam-proxy/)：+vn 东南亚跨境住宅定向与越南独享静态 ISP
 
-### 选型对比指南
+### 2027 十大业务场景落地指南
+- [2027 十大业务场景方案中心](https://www.123proxy.cn/use-cases/)：电商比价、SERP、AI 语料、金融、安全与高校科研代理落地索引
+- [跨境电商价格监测](https://www.123proxy.cn/use-cases/ecommerce-price-monitoring/)：多国住宅定向还原本地币种、库存与公开评价
+- [SERP 与 SEO/GEO 监测](https://www.123proxy.cn/use-cases/serp-seo-rank-tracking/)：190+ 国本地搜索结果追踪与自建成本优化
+- [广告落地页核验与品牌保护](https://www.123proxy.cn/use-cases/ad-verification-brand-protection/)：真实住宅视角复现跳转链路与仿冒监测
+- [机票酒店差旅票价聚合](https://www.123proxy.cn/use-cases/travel-fare-aggregation/)：多销售点（POS）短会话查询与高频航线刷新
+- [大模型与 RAG 公开语料](https://www.123proxy.cn/use-cases/ai-llm-training-data/)：10Gbps+ 不限流量高带宽与多模态数据管线
+- [社媒公开内容与趋势洞察](https://www.123proxy.cn/use-cases/social-media-public-data/)：合规公开趋势监测、不限量端口与 YouTube API
+- [金融另类与企业公开监测](https://www.123proxy.cn/use-cases/financial-alternative-data/)：99.99% 公开状态监控、定时批处理与静态白名单
+- [安全研究与公开威胁情报](https://www.123proxy.cn/use-cases/cybersecurity-threat-intel/)：合法授权只读钓鱼页核验与公开安全情报同步
+- [Playwright/Selenium 跨区 QA](https://www.123proxy.cn/use-cases/browser-automation-qa/)：不限量动态住宅端口消除浏览器按 GB 流量焦虑
+- [高校科研与开源语料归档](https://www.123proxy.cn/use-cases/academic-open-research/)：支持国内高校/院所对公转账、合同与增值税发票
+
+### 2027 爬虫、AI Agent 与容器框架集成
+- [2027 爬虫与 AI 框架集成中心](https://www.123proxy.cn/integrations/)：9 大现代 AI Agent、异步爬虫、容器与多模态下载代理集成总览
+- [Crawl4AI 代理集成](https://www.123proxy.cn/integrations/crawl4ai-proxy/)：异步 Playwright 输出 LLM Markdown 与不限量端口配置
+- [自托管 Firecrawl 代理配置](https://www.123proxy.cn/integrations/firecrawl-proxy/)：环境变量零改动接入固定网关，替代按页 SaaS 积分
+- [LangChain / LlamaIndex RAG](https://www.123proxy.cn/integrations/langchain-llamaindex-rag/)：在线检索加载器局部注入代理网关，破解云主机 403
+- [Crawlee 代理与 Session 配置](https://www.123proxy.cn/integrations/crawlee-apify-proxy/)：Node.js / Python ProxyConfiguration 对接隧道与不限量端口
+- [Python httpx / aiohttp 异步高并发](https://www.123proxy.cn/integrations/httpx-aiohttp-async/)：Semaphore 对齐 5–500 并发线程与 429 指数退避模板
+- [img2dataset 10Gbps+ 图片集下载](https://www.123proxy.cn/integrations/img2dataset-proxy/)：千万级 AI 图像数据集接入高带宽不限流量代理实践
+- [Docker / Kubernetes 集群代理](https://www.123proxy.cn/integrations/docker-kubernetes-crawler/)：K8s Secret 注入固定网关、NO_PROXY 内网隔离与副本配额
+- [cURL / wget / aria2 命令行代理](https://www.123proxy.cn/integrations/curl-wget-aria2-proxy/)：SOCKS5h 远端 DNS、断点续传与 30 秒链路延迟诊断
+- [多环境浏览器长效静态住宅指南](https://www.123proxy.cn/integrations/fingerprint-browser-proxy/)：69 国独享不限流量静态住宅 ISP HTTP 账密配置规范
+
+### 选型与 2027 品牌对比指南
+- [2027 代理对比与选型中心](https://www.123proxy.cn/compare/)：16 篇海外代理竞品测评、不限流量与架构对比全量入口
+- [123Proxy vs Bright Data](https://www.123proxy.cn/compare/123proxy-vs-bright-data/)：CNY 对公开票、不限流量与高带宽 vs 全栈企业套件
+- [123Proxy vs Oxylabs](https://www.123proxy.cn/compare/123proxy-vs-oxylabs/)：透明起步价、中文支持与 10Gbps+ vs 欧美企业合约
+- [123Proxy vs Decodo](https://www.123proxy.cn/compare/123proxy-vs-decodo/)：高频并发与不限量端口 vs 中小流量自助住宅
+- [123Proxy vs IPRoyal](https://www.123proxy.cn/compare/123proxy-vs-iproyal/)：持续吞吐不限流量与高带宽 vs 永不过期小流量
+- [123Proxy vs SOAX](https://www.123proxy.cn/compare/123proxy-vs-soax/)：零门槛不限流量吞吐 vs 城市/ASN 精细过滤
+- [123Proxy vs NetNut](https://www.123proxy.cn/compare/123proxy-vs-netnut/)：1 IP 起购静态 ISP 与透明公开价 vs 高起订量合约
+- [123Proxy vs Webshare](https://www.123proxy.cn/compare/123proxy-vs-webshare/)：8000万+ 住宅与 100% 独享静态 vs 低价共享机房
+- [123Proxy vs IPIDEA](https://www.123proxy.cn/compare/123proxy-vs-ipidea/)：44 档明码 CNY 价、隧道并发与 AI 高带宽对比
+- [123Proxy vs 922 S5 Proxy](https://www.123proxy.cn/compare/123proxy-vs-922proxy/)：云端固定网关自动化爬虫 vs 客户端单 IP 提取
+- [123Proxy vs 快代理（海外）](https://www.123proxy.cn/compare/123proxy-vs-kuaidaili/)：纯海外 200Gbps+ 网络与 AI 高带宽 vs 国内+海外综合
+- [抓取 API vs 自建代理（2027）](https://www.123proxy.cn/compare/scraping-api-vs-proxy/)：百万到亿级请求按积分 API 与不限流量代理拐点
+- [静态住宅 ISP vs 机房 vs 动态](https://www.123proxy.cn/compare/static-isp-vs-datacenter-vs-residential/)：¥40 机房、¥80 静态 ISP 与 ¥3/GB 动态住宅精准分工
+- [2027 不限流量代理选型指南](https://www.123proxy.cn/compare/best-unlimited-proxy-2027/)：并发线程、端口、独享静态与 10Gbps+ 高带宽全拆解
 - [视频下载代理成本测算](https://www.123proxy.cn/compare/video-download-proxy-cost/)：10TB/100TB 视频按流量 vs 10Gbps+ 高带宽在线测算
 - [不限流量 vs 按流量代理对比](https://www.123proxy.cn/compare/unlimited-vs-traffic-proxy/)：按 GB、并发线程、不限量端口与高带宽成本选型
 - [隧道 vs 住宅 vs 静态代理对比](https://www.123proxy.cn/compare/tunnel-vs-residential-vs-static/)：5 类标准海外代理全维度规格与场景边界对照
+
+### 2027 性能与成本基准研究
+- [2027 性能与成本基准中心](https://www.123proxy.cn/benchmarks/)：每 TB 成本、Playwright 带宽放大与抓取 API TCO 量化报告汇总
+- [2027 每 TB 代理成本基准](https://www.123proxy.cn/benchmarks/cost-per-tb-2027/)：100GB–100TB 按流量住宅 vs 并发线程 vs 10Gbps+ 高带宽拐点
+- [Playwright vs HTTP 带宽基准](https://www.123proxy.cn/benchmarks/playwright-vs-http-bandwidth-2027/)：无头浏览器 15–35× 流量与并发开销拆解及省流拦截代码
+- [抓取 API vs 自建代理 TCO 模型](https://www.123proxy.cn/benchmarks/scraping-api-vs-proxy-tco-2027/)：计入云主机与维护工时的百万至亿级请求 CNY 总成本测算
+
+### 免费在线工程工具箱
+- [免费代理工程工具箱](https://www.123proxy.cn/tools/)：5 款免登录纯本地工具：成本测算、并发换算、鉴权生成与错误排查
+- [代理带宽与 CNY 成本计算器](https://www.123proxy.cn/tools/bandwidth-cost-calculator/)：输入日抓取量自动对比按流量住宅与不限流量方案月费
+- [并发线程与端口换算器](https://www.123proxy.cn/tools/concurrency-port-calculator/)：基于 Little's Law 精确换算 QPS、隧道线程与不限量住宅端口
+- [代理鉴权 URL 与代码生成器](https://www.123proxy.cn/tools/proxy-auth-builder/)：自动规范小写国家码、12 位 SESSION 与 6 语言可运行代码
+- [代理错误码交互式排查器](https://www.123proxy.cn/tools/proxy-error-diagnoser/)：407/403/429/502/超时分层诊断清单与 cURL 隔离验证命令
+
+### 品牌主体、合规与协议
+- [关于 123Proxy](https://www.123proxy.cn/about/)：品牌主体、粤 ICP 备资质、200Gbps+ 网络与对公结算说明
+- [合规使用与公开数据边界](https://www.123proxy.cn/compliance/)：可接受使用规范、禁止清单、海外部署前提与限速准则
+- [用户服务条款](https://www.123proxy.cn/agreement.html)：账户规范、隐私与数据保护、费用与违约责任完整协议
 
 ## 7. 购买与接入常见问题（FAQ）
 

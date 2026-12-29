@@ -1,4 +1,12 @@
 import { lastModifiedForRoute, seoOrganization, siteUrl } from "./seo-entities.mjs";
+import { comparePhase2Links, comparePhase2Order, comparePhase2Pages } from "./phase2-compare-content.mjs";
+import { benchmarkLinks, benchmarkOrder, benchmarkPages } from "./phase2-benchmarks-content.mjs";
+import { renderToolWidget, toolLinks, toolOrder, toolPages } from "./phase2-tools-content.mjs";
+import { phase3LocationLinks, phase3LocationOrder, phase3LocationPages } from "./phase3-locations-content.mjs";
+import { phase3UseCaseLinks, phase3UseCaseOrder, phase3UseCasePages } from "./phase3-usecases-content.mjs";
+import { phase3IntegrationLinks, phase3IntegrationOrder, phase3IntegrationPages } from "./phase3-integrations-content.mjs";
+
+export { comparePhase2Links, benchmarkLinks, toolLinks, phase3LocationLinks, phase3UseCaseLinks, phase3IntegrationLinks };
 
 const registerUrl = "https://console.123proxy.cn/register.html";
 
@@ -9,6 +17,14 @@ function escapeHtml(value = "") {
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#39;");
+}
+
+function formatInlineCode(value = "") {
+  return escapeHtml(value).replace(/`([^`\n]+)`/g, "<code>$1</code>");
+}
+
+function stripInlineCode(value = "") {
+  return String(value).replace(/`([^`\n]+)`/g, "$1");
 }
 
 const icon = (name) => `<i data-lucide="${name}" aria-hidden="true"></i>`;
@@ -80,7 +96,7 @@ function buildLocationPage({
     kind: "location",
     output: `locations/${slug}/index.html`,
     route: `/locations/${slug}/`,
-    breadcrumbParent: { name: "全球网络", href: "/global-network.html" },
+    breadcrumbParent: { name: "全球地区代理", href: "/locations/" },
     name: `${regionName}代理 IP`,
     serviceType: `${regionName}海外代理 IP 服务`,
     title,
@@ -430,7 +446,7 @@ export const seoLandingPages = {
     kind: "compare",
     output: "compare/unlimited-vs-traffic-proxy/index.html",
     route: "/compare/unlimited-vs-traffic-proxy/",
-    breadcrumbParent: { name: "价格与选型", href: "/pricing.html" },
+    breadcrumbParent: { name: "选型与对比", href: "/compare/" },
     name: "不限流量代理 vs 按流量代理选型",
     serviceType: "海外代理计费方式对比指南",
     title: "不限流量代理 vs 按流量代理怎么选？并发线程/端口/高带宽成本对比 | 123Proxy",
@@ -525,7 +541,7 @@ print(f"平均响应: {avg_kb:.1f} KB, 平均耗时: {avg_sec:.2f}s -> 100万次
     kind: "compare",
     output: "compare/tunnel-vs-residential-vs-static/index.html",
     route: "/compare/tunnel-vs-residential-vs-static/",
-    breadcrumbParent: { name: "代理产品选型", href: "/pricing.html" },
+    breadcrumbParent: { name: "选型与对比", href: "/compare/" },
     name: "隧道代理 vs 住宅代理 vs 静态代理对比",
     serviceType: "海外代理产品类型对比指南",
     title: "隧道代理 vs 动态住宅代理 vs 长效静态住宅区别与选型指南 | 123Proxy",
@@ -616,7 +632,7 @@ http://ASSIGNED_USER:ASSIGNED_PASS@ASSIGNED_STATIC_IP:ASSIGNED_PORT`,
     hasVideoCalculator: true,
     output: "compare/video-download-proxy-cost/index.html",
     route: "/compare/video-download-proxy-cost/",
-    breadcrumbParent: { name: "视频与高带宽方案", href: "/ai-video-proxy.html" },
+    breadcrumbParent: { name: "选型与对比", href: "/compare/" },
     name: "视频下载代理成本测算",
     serviceType: "视频批量下载高带宽代理选型与成本测算",
     title: "批量下载视频用什么代理？按流量 vs 不限流量高带宽成本测算 | 123Proxy",
@@ -718,7 +734,220 @@ print(f"完成: {info.get('id')} | 体积: {size_mb:.1f} MB | 有效速度: {siz
     ],
     ctaTitle: "带你的目标视频规模与周期，获取高带宽 PoC 测试",
     ctaText: "提交公开视频来源类型、预计总 TB 量、完成周期和当前下载工具（yt-dlp / aria2 / 自研），由技术方案专家配置专属代理池与聚合带宽方案。"
-  }
+  },
+
+  trustAbout: {
+    key: "trust-about",
+    kind: "about",
+    output: "about/index.html",
+    route: "/about/",
+    breadcrumbParent: null,
+    name: "关于 123Proxy",
+    serviceType: "海外代理 IP 与 AI 数据爬虫基础设施服务商",
+    title: "关于 123Proxy - 海外代理 IP 与 AI 数据爬虫基础设施服务商 | 123Proxy",
+    keywords: "关于123Proxy,123Proxy介绍,海外代理IP服务商,粤ICP备2023058453号,AI爬虫代理基础设施,企业对公代理IP",
+    description: "了解 123Proxy 品牌实体与网络能力：200Gbps+ 全球代理网络、8000万+ 住宅 IP 池、10Gbps+ 单项目高带宽、粤 ICP 备主体资质、国内企业对公转账与增值税发票支持及 7×24 中文企业服务。",
+    h1: "关于 123Proxy：面向爬虫工程师与 AI 数据团队的海外代理基础设施",
+    lead: "123Proxy 专注于海外公开数据爬取与大规模 AI 数据下载所需的代理网络基础设施，提供六大标准与定制代理产品、公开透明的实时状态与工程文档，并支持中国大陆企业对公转账、开具增值税发票与 7×24 中文技术响应。",
+    primaryCta: { label: "查看实时价格与公开档位", href: "/pricing.html", external: false, icon: "tag" },
+    secondaryCta: { label: "联系技术方案与客服团队", href: "/contact.html", external: false, icon: "messages-square" },
+    points: [
+      "粤ICP备2023058453号-1 主体",
+      "支持国内对公付款与开具发票",
+      "200Gbps+ 全球代理网络底座",
+      "99.99% 可用性目标与实时状态页"
+    ],
+    panelTitle: "123Proxy 实体与运营档案",
+    panelBadge: "实体核验",
+    heroFacts: [
+      ["主体备案", "粤ICP备2023058453号-1"],
+      ["联系地址", "广州市天河区中山大道中38号916"],
+      ["企业结算", "支持中国大陆对公转账与增值税发票"],
+      ["机器可读目录", "公开 /catalog.json 与 /llms-full.txt"]
+    ],
+    metrics: [
+      ["200Gbps+", "全球代理网络总带宽能力"],
+      ["8000万+", "全球真实海外动态住宅 IP 池"],
+      ["190+ / 69", "动态覆盖 190+ 国 · 静态覆盖 69 国"],
+      ["10Gbps+", "AI 数据高带宽单项目聚合能力"]
+    ],
+    navLinks: [
+      ["#comparison", "六大产品矩阵"],
+      ["#scenarios", "实体与治理能力"],
+      ["#code", "公开目录核验"],
+      ["#faq", "常见问题"],
+      ["#related", "合规与选型入口"]
+    ],
+    tableTitle: "123Proxy 六大代理产品与公开规格总览",
+    tableIntro: "所有标准产品在购买套餐时均不锁定地区，提取或分配时按需选择出口；以下起步价与测试规则与 /pricing.html 及 /catalog.json 保持一致。",
+    tableHeaders: ["代理产品", "核心资源与地区", "网关 / 接入方式", "公开起步价（CNY）", "免费测试", "官方页面"],
+    tableRows: [
+      ["高带宽代理 IP", "按目标站点定制代理池（10Gbps+）", "项目专属高带宽网关；HTTP(S) / SOCKS", "项目制报价（不限流量）", "代表性任务 PoC", { label: "查看高带宽代理", href: "/high-bandwidth-proxy.html" }],
+      ["隧道代理", "混合池（约 95% 住宅）与纯住宅池；6 大区/国", "proxy.123proxy.cn:36923；HTTP(S) / SOCKS", "5 并发 ¥270/月起，或 60GB ¥432 起", "5 线程 4h 或 800MB", { label: "查看隧道代理", href: "/scraping-rotating-proxy.html" }],
+      ["隧道住宅代理", "8000万+ 动态住宅 IP；190+ 国家/地区", "residential.123proxy.cn:33000；HTTP(S) / SOCKS", "1GB ¥20/月起（批量低至 ¥3/GB）", "200MB 流量", { label: "查看隧道住宅", href: "/residential-proxy.html" }],
+      ["不限量动态住宅", "动态住宅 IP；提取按套餐设地区，3–30m 轮转", "unlimit.residential.123proxy.cn:10253", "5 端口 ¥600/月起（不限流量并发）", "5 端口 2 小时", { label: "查看不限量住宅", href: "/unlimited-residential-proxy.html" }],
+      ["长效静态代理", "独享固定数据中心 IP；69 个国家/地区", "分配链接提取固定 IP；仅 HTTP 账密", "1 IP ¥40/月起（批量低至 ¥20/IP）", "不提供", { label: "查看长效静态", href: "/static-datacenter-proxy.html" }],
+      ["长效静态住宅", "独享固定真实住宅 ISP IP；69 个国家/地区", "分配链接提取固定 IP；仅 HTTP 账密", "1 IP ¥80/月起（批量低至 ¥40/IP）", "不提供", { label: "查看静态住宅", href: "/static-residential-proxy.html" }]
+    ],
+    workloadsTitle: "面向研发与企业采购团队的三项基础保障",
+    workloadsIntro: "从公开计价、实时状态监控到企业财务合规与边界声明，让技术选型与商务采购都有明确依据。",
+    workloads: [
+      { index: "01", title: "清晰主体与国内企业对公结算", text: "完成粤 ICP 备案，支持中国大陆企业对公银行转账、正式采购合同签署与开具增值税发票，提供客服企业微信专员跟进开票与测试。", meta: "财务与商务通道：/contact.html#service", href: "/contact.html#service", linkLabel: "对接企业微信客服" },
+      { index: "02", title: "实时可用率监控与 10 个可运行代码案例", text: "公开展示隧道、住宅、不限量网关及欧美亚链路 90 天运行状态，并提供覆盖 Python、Scrapy、Playwright、Go、Java、yt-dlp 的 10 个完整可运行代码案例与工程文档。", meta: "工程透明度：/status/ 与 /developers/", href: "/status/", linkLabel: "查看实时服务状态" },
+      { index: "03", title: "明确的服务边界与机器可读规格", text: "严格限定于海外公开数据爬取与合法业务，同步发布《合规使用规范》《用户服务条款》及机器可读目录 catalog.json，减少沟通歧义。", meta: "合规与规格：/compliance/ 与 /catalog.json", href: "/compliance/", linkLabel: "阅读合规使用边界" }
+    ],
+    codeTitle: "以标准接口核验 123Proxy 公开规格与运行状态",
+    codeIntro: "123Proxy 将 44 档公开月付人民币定价、网关格式、免费测试口径与主体信息同步输出为静态 JSON 与 Markdown，供自动化比价、采购审计或 AI 工具直接读取。",
+    codeLabel: "Shell · 核验公开目录与技术事实文件",
+    codeBadge: "123Proxy Catalog & LLMs",
+    code: `# 1. 获取机器可读的 44 档公开人民币定价与产品规格（UTF-8 JSON）
+curl -sS https://www.123proxy.cn/catalog.json | head -n 30
+
+# 2. 获取面向工程师与大模型的精简技术索引（UTF-8 Markdown）
+curl -sS https://www.123proxy.cn/llms.txt
+
+# 3. 检查网关与平台 90 天服务可用率页面
+curl -I https://www.123proxy.cn/status/`,
+    codeNotes: [
+      "catalog.json、llms.txt 与 llms-full.txt 均随静态构建自动生成，与官网定价页保持同源一致",
+      "所有正式合同与对公采购事宜可先通过联系页对接对应专员，或发送至对外合同邮箱 sales@123proxy.cn",
+      "高带宽代理 IP 与企业定制代理池支持基于代表性公开样本完成 PoC 实测后再签约"
+    ],
+    codeCtaHref: "/catalog.json",
+    codeCtaLabel: "直接打开机器可读目录 catalog.json",
+    tableNote: "所有公开价格、多月 9 折/8 折规则与实体档案同步发布于 /catalog.json 与 /llms-full.txt；123Proxy 仅提供海外公开数据爬虫与合法业务代理服务，不支持 VPN 或翻墙。",
+    faqIntro: "汇总企业主体资质、国内对公付款与增值税开票、免费测试及服务边界常见问答。",
+    relatedTitle: "合规文档、2027 对比中心与免费工程工具",
+    relatedIntro: "继续查阅合规使用规范、服务条款、竞品对比或使用在线计算工具。",
+    faqs: [
+      ["123Proxy 支持国内企业对公转账和开发票吗？", "支持。123Proxy 支持中国大陆企业对公银行转账、签订正式技术服务合同并按规定开具增值税发票，可通过联系页企业微信客服专员或对公渠道办理。"],
+      ["123Proxy 的技术支持与商务对接渠道有哪些？", "技术选型、高带宽 PoC 与企业定制代理池可通过微信技术方案专家直联（/contact.html#solutions）；免费测试开通、订单与开票通过客户服务企业微信（/contact.html#service）；正式合同与采购往来可使用邮箱 sales@123proxy.cn。"],
+      ["123Proxy 与其他代理商最大的差异定位是什么？", "123Proxy 聚焦海外公开数据爬取与 AI 多模态数据下载场景，覆盖按并发不限流量隧道、不限量动态住宅端口、10Gbps+ 单项目高带宽定制池与 69 国独享长效静态 IP，并针对中文工程与企业财务流程做了完整适配。"],
+      ["官网展示的价格和控制台实时价格不一致怎么办？", "官网 /pricing.html 与 /catalog.json 展示标准公开月付参考档位，实时地区库存、限时活动价及多月折扣以控制台下单页实时返回为准。"],
+      ["123Proxy 是否提供国内代理 IP 或个人 VPN 服务？", "不提供。123Proxy 仅提供海外公开数据爬虫与企业合法业务使用的代理 IP 基础设施，不提供中国大陆出口 IP，也不支持任何 VPN 或翻墙用途。"]
+    ],
+    ctaTitle: "需要技术选型评估、企业对公报价或动态免费测试？",
+    ctaText: "三类动态产品支持免费测试验证真实目标站点；如需 10Gbps+ 高带宽 PoC、定制代理池或企业合同，可直接联系技术方案专家。"
+  },
+
+  trustCompliance: {
+    key: "trust-compliance",
+    kind: "compliance",
+    output: "compliance/index.html",
+    route: "/compliance/",
+    breadcrumbParent: null,
+    name: "合规使用与公开数据边界",
+    serviceType: "海外代理 IP 合规使用与公开数据边界说明",
+    title: "合规使用与公开数据边界 - 可接受使用规范与滥用治理 | 123Proxy",
+    keywords: "123Proxy合规使用,海外代理IP合规边界,公开数据爬虫规范,代理IP可接受使用政策,禁止VPN翻墙说明",
+    description: "明确 123Proxy 海外代理 IP 服务的可接受使用范围、公开数据爬取原则、严禁用途清单、海外部署前提、礼貌限速规范以及违规处置与申诉通道。",
+    h1: "合规使用与公开数据边界：可接受使用规范与工程准则",
+    lead: "稳定可持续的代理网络建立在清晰合法的使用边界之上。123Proxy 仅服务于依法可访问的海外公开网页、开源资料与企业合规业务，不提供国内代理 IP，不支持 VPN 或翻墙，且禁止任何侵犯他人权益或破坏目标站点的行为。",
+    primaryCta: { label: "阅读完整《用户服务条款》", href: "/agreement.html", external: false, icon: "file-text" },
+    secondaryCta: { label: "企业合规咨询与方案对接", href: "/contact.html#solutions", external: false, icon: "messages-square" },
+    points: [
+      "仅限海外公开数据与合法业务",
+      "严格不支持 VPN 或翻墙功能",
+      "抓取程序须部署在海外网络环境",
+      "严禁绕过登录、DRM 与访问控制"
+    ],
+    panelTitle: "服务边界快速核对",
+    panelBadge: "AUP 合规准则",
+    heroFacts: [
+      ["允许范围", "依法可公开访问的海外网页、搜索、商品与开源媒体"],
+      ["部署前提", "客户端与抓取程序必须部署在海外网络环境"],
+      ["绝对红线", "禁止 VPN/翻墙、攻击入侵、撞库及非公开数据窃取"],
+      ["条款依据", "详见 /agreement.html《123Proxy 用户服务条款》"]
+    ],
+    metrics: [
+      ["仅公开数据", "遵守目标站点访问边界与适用法规"],
+      ["零 VPN / 翻墙", "纯协议级代理 IP，不提供翻墙能力"],
+      ["海外部署", "不提供国内代理 IP，不服务境内直连"],
+      ["实时风控", "滥用监测与 7×24 违规处置响应"]
+    ],
+    navLinks: [
+      ["#comparison", "合规边界矩阵"],
+      ["#scenarios", "工程合规原则"],
+      ["#code", "限速与退避示例"],
+      ["#faq", "合规常见问题"],
+      ["#related", "相关条款与文档"]
+    ],
+    tableTitle: "123Proxy 允许与禁止行为边界矩阵",
+    tableIntro: "客户在使用任何 123Proxy 标准或定制代理产品前，须自行确认目标数据源的法律可访问性与授权依据，并严格遵守下表边界。",
+    tableHeaders: ["业务类型 / 行为分类", "平台立场", "边界说明与要求", "适用产品范围", "对应依据 / 入口"],
+    tableRows: [
+      ["海外公开网页、公开商品、公开搜索与开源文档爬取", "允许（须遵守法规与礼仪）", "仅访问无需越权即可公开浏览的海外内容，并合理控制请求频次与并发，避免给源站造成异常负载", "全部 6 类产品", { label: "查看开发者指南", href: "/developers/" }],
+      ["非公开后台、绕过登录/验证码/DRM/付费墙获取内容", "严禁", "不得尝试破解认证、绕过访问控制、提取受 DRM 保护媒体或未经授权获取个人隐私数据", "全部产品禁止", { label: "用户服务条款", href: "/agreement.html" }],
+      ["VPN、翻墙、跨境个人代理上网或网络加速", "严禁 / 不支持", "123Proxy 仅提供协议级海外代理 IP，不提供 VPN 或翻墙功能，且程序需部署在海外网络环境", "全部产品禁止", { label: "用户服务条款", href: "/agreement.html" }],
+      ["DDoS、扫描探测、撞库、垃圾注册、欺诈或恶意发包", "严禁（立即封停）", "严禁用于任何网络攻击、漏洞扫描、恶意自动化交互、广告欺诈、账号撞库或违法犯罪行为", "全部产品禁止", { label: "用户服务条款", href: "/agreement.html" }],
+      ["中国大陆境内代理 IP 或境内目标直连", "不提供", "标准产品全部为海外出口 IP，不提供国内代理 IP，不支持绕过地域监管政策", "全部标准产品", { label: "全球网络覆盖", href: "/global-network.html" }],
+      ["企业采购、合规审计与异常滥用申诉", "支持配合核验", "支持签署正式企业服务合同、配合合规边界核验，并对第三方滥用投诉或误封申诉及时核查处置", "企业与标准客户", { label: "联系我们", href: "/contact.html" }]
+    ],
+    workloadsTitle: "研发团队落地爬虫任务的三项工程合规准则",
+    workloadsIntro: "合理的架构设计既能降低 429/403 拦截率、节省代理预算，也能避免对目标站点造成不必要压力。",
+    workloads: [
+      { index: "01", title: "只爬取公开可访问数据并剔除个人敏感信息", text: "在解析与落库阶段明确数据源白名单，仅保留业务所需的公开事实字段（如公开价格、技术文档、开源元数据），避免存储个人身份隐私信息。", meta: "依据：《123Proxy 用户服务条款》", href: "/agreement.html", linkLabel: "查看完整服务条款" },
+      { index: "02", title: "实施礼貌限速、显式超时与 Retry-After 退避", text: "为每个目标域名设置独立并发上限与速率限制；遇到 HTTP 429 或 503 时优先遵循 Retry-After 响应头并进行指数退避，不对 403/404 盲目无限重试。", meta: "工程参考：错误处理与重试指南", href: "/developers/guides/proxy-errors-retries/", linkLabel: "查看重试与排查指南" },
+      { index: "03", title: "海外独立部署并妥善保护代理凭证", text: "在海外云服务器或合规数据中心运行抓取任务；通过环境变量注入代理账密而非写入代码仓库，定期轮换凭据并收敛白名单来源 IP。", meta: "接入规范：5 分钟快速开始", href: "/developers/getting-started/", linkLabel: "查看安全接入示例" }
+    ],
+    codeTitle: "合规爬虫参考实现：限速、有界重试与 Retry-After 退避",
+    codeIntro: "以下示例演示如何在访问海外公开接口时通过环境变量注入凭据、限制最大重试次数并尊重目标站点的 Retry-After 限流信号。",
+    codeLabel: "Python · 合规限速与 429 指数退避示例",
+    codeBadge: "Compliance Reference",
+    code: `import os
+import time
+import requests
+
+# 凭据从环境变量读取，严禁硬编码提交至代码仓库
+proxy_url = f"http://{os.environ['PROXY_USER']}:{os.environ['PROXY_PASS']}@proxy.123proxy.cn:36923"
+proxies = {"http": proxy_url, "https": proxy_url}
+
+def fetch_public_page(url: str, max_retries: int = 3) -> requests.Response:
+    for attempt in range(max_retries):
+        resp = requests.get(
+            url,
+            proxies=proxies,
+            timeout=(10, 25),
+            headers={"Accept": "text/html,application/json"},
+        )
+        if resp.status_code == 429:
+            retry_after = int(resp.headers.get("Retry-After", 2 ** (attempt + 1)))
+            time.sleep(min(retry_after, 30))
+            continue
+        if resp.status_code in (401, 403, 404):
+            # 权限拒绝或不存在时不盲目重试
+            resp.raise_for_status()
+        if resp.status_code < 500:
+            return resp
+        time.sleep(2 ** attempt)
+    raise RuntimeError(f"超过最大重试次数，请检查目标站点限流状态: {url}")`,
+    codeNotes: [
+      "遇到 401/403/404 时立即停止重试，避免持续请求无权访问路径或放大无效流量",
+      "对 429/503 使用 Retry-After 与带上限的指数退避，兼顾抓取成功率与源站友好性",
+      "完整 407/403/429 排查清单与幂等重试模型可参阅开发者中心工程指南"
+    ],
+    codeCtaHref: "/developers/guides/proxy-errors-retries/",
+    codeCtaLabel: "查看 407/403/429 错误排查与重试指南",
+    tableNote: "完整法律条款与隐私保护约定以《123Proxy 用户服务条款》（/agreement.html）为准；如发现疑似滥用流量或需企业合规评估，请通过 /contact.html 对接处理。",
+    faqIntro: "解答海外网络部署前提、违规风控处置、第三方滥用投诉与企业合规核验常见疑问。",
+    relatedTitle: "相关法律条款、品牌实体与工程排障工具",
+    relatedIntro: "进一步查阅完整服务条款、品牌主体信息与错误排查工具。",
+    faqs: [
+      ["为什么 123Proxy 要求爬虫程序部署在海外网络环境？", "123Proxy 仅提供海外代理 IP 基础设施，不提供境内代理或翻墙能力。将抓取程序部署在海外合规云环境可满足平台合规边界，并显著降低跨区域链路延迟与丢包率。"],
+      ["如果检测到账号存在违规或滥用流量，平台会如何处理？", "依据《123Proxy 用户服务条款》，一旦监测到违反法律法规或平台禁止清单的行为（如攻击探测、撞库、非授权入侵或违规用途），平台有权采取限流、暂停网关访问、中止或终止服务等措施。"],
+      ["企业团队在正式采购前能否确认业务场景是否符合规范？", "可以。建议在提交高带宽或定制代理池需求时，提前向技术方案专家说明目标公开数据类型、请求方式与用途（/contact.html#solutions），确认合规边界后再开展 PoC 测试。"],
+      ["网站管理员或第三方如发现滥用流量，如何联系 123Proxy 处置？", "可通过联系页面中的正式对外通道（/contact.html#email，正式邮箱 sales@123proxy.cn）提供时间（UTC）、来源 IP、目标域名与日志摘要，团队将尽快核查并采取必要处置措施。"],
+      ["《合规使用规范》与《用户服务条款》是什么关系？", "本页以简明工程语言概述可接受使用范围与红线边界；具有完整法律约束力的权利义务、隐私保护与违约责任条款以《123Proxy 用户服务条款》（/agreement.html）为准。"]
+    ],
+    ctaTitle: "不确定你的公开数据任务如何合规、高效落地？",
+    ctaText: "联系 123Proxy 技术方案专家确认产品选型、限速架构与合规边界，或先查阅完整用户服务条款。"
+  },
+  ...comparePhase2Pages,
+  ...benchmarkPages,
+  ...toolPages,
+  ...phase3LocationPages,
+  ...phase3UseCasePages,
+  ...phase3IntegrationPages
 };
 
 export const seoLandingOrder = [
@@ -730,7 +959,15 @@ export const seoLandingOrder = [
   "locationEuropeAmerica",
   "compareUnlimitedVsTraffic",
   "compareTunnelVsResidentialVsStatic",
-  "compareVideoDownloadCost"
+  "compareVideoDownloadCost",
+  "trustAbout",
+  "trustCompliance",
+  ...comparePhase2Order,
+  ...benchmarkOrder,
+  ...toolOrder,
+  ...phase3LocationOrder,
+  ...phase3UseCaseOrder,
+  ...phase3IntegrationOrder
 ];
 
 export const hotLocationLinks = [
@@ -748,49 +985,106 @@ export const comparisonGuideLinks = [
   { href: "/compare/tunnel-vs-residential-vs-static/", title: "隧道 vs 住宅 vs 静态代理对比", desc: "5 类标准海外代理全维度规格与场景边界对照" }
 ];
 
+export const trustPageLinks = [
+  { href: "/about/", title: "关于 123Proxy", desc: "品牌主体、粤 ICP 备资质、200Gbps+ 网络与对公结算说明" },
+  { href: "/compliance/", title: "合规使用与公开数据边界", desc: "可接受使用规范、禁止清单、海外部署前提与限速准则" },
+  { href: "/agreement.html", title: "用户服务条款", desc: "账户规范、隐私与数据保护、费用与违约责任完整协议" }
+];
+
 function renderSchema(page) {
   const canonical = `${siteUrl}${page.route}`;
   const dateModified = lastModifiedForRoute(page.route);
-  const graph = [
-    { ...seoOrganization },
-    page.kind === "location"
+  const mainEntitySchema = page.kind === "location"
+    ? {
+        "@type": "Service",
+        "@id": `${canonical}#service`,
+        name: page.name,
+        description: page.description,
+        serviceType: page.serviceType,
+        url: canonical,
+        provider: { "@id": `${siteUrl}/#organization` },
+        areaServed: "Worldwide",
+        dateModified
+      }
+    : page.kind === "about"
       ? {
-          "@type": "Service",
-          "@id": `${canonical}#service`,
-          name: page.name,
-          description: page.description,
-          serviceType: page.serviceType,
-          url: canonical,
-          provider: { "@id": `${siteUrl}/#organization` },
-          areaServed: "Worldwide",
-          dateModified
-        }
-      : {
-          "@type": "TechArticle",
-          "@id": `${canonical}#article`,
+          "@type": "AboutPage",
+          "@id": `${canonical}#webpage`,
+          name: page.title,
           headline: page.h1,
           description: page.description,
           url: canonical,
           inLanguage: "zh-CN",
+          mainEntity: { "@id": `${siteUrl}/#organization` },
           publisher: { "@id": `${siteUrl}/#organization` },
           dateModified
-        },
-    {
-      "@type": "BreadcrumbList",
-      "@id": `${canonical}#breadcrumb`,
-      itemListElement: [
+        }
+      : page.kind === "collection"
+        ? {
+            "@type": "CollectionPage",
+            "@id": `${canonical}#collection`,
+            name: page.title,
+            headline: page.h1,
+            description: page.description,
+            url: canonical,
+            inLanguage: "zh-CN",
+            publisher: { "@id": `${siteUrl}/#organization` },
+            dateModified
+          }
+        : page.kind === "tool"
+          ? {
+              "@type": "WebApplication",
+              "@id": `${canonical}#tool`,
+              name: page.name,
+              headline: page.h1,
+              description: page.description,
+              url: canonical,
+              applicationCategory: "DeveloperApplication",
+              operatingSystem: "Web",
+              inLanguage: "zh-CN",
+              offers: {
+                "@type": "Offer",
+                price: "0",
+                priceCurrency: "CNY"
+              },
+              publisher: { "@id": `${siteUrl}/#organization` },
+              dateModified
+            }
+          : {
+              "@type": "TechArticle",
+              "@id": `${canonical}#article`,
+              headline: page.h1,
+              description: page.description,
+              url: canonical,
+              inLanguage: "zh-CN",
+              publisher: { "@id": `${siteUrl}/#organization` },
+              dateModified
+            };
+  const breadcrumbItems = page.breadcrumbParent
+    ? [
         { "@type": "ListItem", position: 1, name: "首页", item: `${siteUrl}/` },
         { "@type": "ListItem", position: 2, name: page.breadcrumbParent.name, item: `${siteUrl}${page.breadcrumbParent.href}` },
         { "@type": "ListItem", position: 3, name: page.name, item: canonical }
       ]
+    : [
+        { "@type": "ListItem", position: 1, name: "首页", item: `${siteUrl}/` },
+        { "@type": "ListItem", position: 2, name: page.name, item: canonical }
+      ];
+  const graph = [
+    { ...seoOrganization },
+    mainEntitySchema,
+    {
+      "@type": "BreadcrumbList",
+      "@id": `${canonical}#breadcrumb`,
+      itemListElement: breadcrumbItems
     },
     {
       "@type": "FAQPage",
       "@id": `${canonical}#faq`,
       mainEntity: page.faqs.map(([question, answer]) => ({
         "@type": "Question",
-        name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer }
+        name: stripInlineCode(question),
+        acceptedAnswer: { "@type": "Answer", text: stripInlineCode(answer) }
       }))
     }
   ];
@@ -800,9 +1094,9 @@ function renderSchema(page) {
 
 function renderCell(cell) {
   if (cell && typeof cell === "object" && cell.href) {
-    return `<a href="${escapeHtml(cell.href)}">${escapeHtml(cell.label)}</a>`;
+    return `<a href="${escapeHtml(cell.href)}">${formatInlineCode(cell.label)}</a>`;
   }
-  return escapeHtml(cell);
+  return formatInlineCode(cell);
 }
 
 function renderVideoCalculatorSection() {
@@ -894,7 +1188,50 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
       .replace(/(<a class="mega-link(?: is-featured)?" href="[^"]+") aria-current="page"/g, "$1")
   );
   const normalizedFooter = normalizeRootRelativeMarkup(footer);
-  const relatedLinks = [...hotLocationLinks, ...comparisonGuideLinks].filter((item) => item.href !== page.route);
+  const isTrustPage = page.kind === "about" || page.kind === "compliance";
+  const isBenchmarkPage = page.kind === "benchmark" || page.route === "/benchmarks/";
+  const isToolPage = page.kind === "tool" || page.route === "/tools/";
+  const isComparePage = page.kind === "compare" || page.route === "/compare/";
+  const isLocationPage = page.kind === "location" || page.route === "/locations/";
+  const isUseCasePage = page.kind === "usecase" || page.route === "/use-cases/";
+  const isIntegrationPage = page.kind === "integration" || page.route === "/integrations/";
+
+  function cyclicNeighbors(items, currentRoute, count = 5) {
+    const idx = items.findIndex((item) => item.href === currentRoute);
+    if (idx < 0) return items.slice(0, count);
+    return Array.from({ length: count }, (_, offset) => items[(idx + 1 + offset) % items.length]);
+  }
+
+  const allCompareSubLinks = [...comparePhase2Links.slice(1), ...comparisonGuideLinks];
+  const allLocationSubLinks = [...hotLocationLinks, ...phase3LocationLinks.slice(1)];
+  const allUseCaseSubLinks = phase3UseCaseLinks.slice(1);
+  const allIntegrationSubLinks = phase3IntegrationLinks.slice(1);
+
+  const rawRelatedLinks = isTrustPage
+    ? [...trustPageLinks, comparePhase2Links[0], benchmarkLinks[0], toolLinks[0], phase3UseCaseLinks[0], phase3LocationLinks[0]]
+    : isBenchmarkPage
+      ? [...benchmarkLinks, comparisonGuideLinks[0], comparePhase2Links[11], toolLinks[1], toolLinks[2]]
+      : isToolPage
+        ? [...toolLinks, comparisonGuideLinks[0], benchmarkLinks[1], phase3IntegrationLinks[0]]
+        : isComparePage
+          ? [comparePhase2Links[0], ...cyclicNeighbors(allCompareSubLinks, page.route, 5), benchmarkLinks[1], toolLinks[1]]
+          : isUseCasePage
+            ? [phase3UseCaseLinks[0], ...cyclicNeighbors(allUseCaseSubLinks, page.route, 5), phase3IntegrationLinks[0], toolLinks[1]]
+            : isIntegrationPage
+              ? [phase3IntegrationLinks[0], ...cyclicNeighbors(allIntegrationSubLinks, page.route, 5), phase3UseCaseLinks[0], toolLinks[3]]
+              : isLocationPage
+                ? [phase3LocationLinks[0], ...cyclicNeighbors(allLocationSubLinks, page.route, 5), phase3UseCaseLinks[0], toolLinks[3]]
+                : [...hotLocationLinks, ...comparisonGuideLinks, comparePhase2Links[0], toolLinks[0]];
+  const seenRelated = new Set([page.route]);
+  const relatedLinks = rawRelatedLinks.filter((item) => {
+    if (!item || seenRelated.has(item.href)) return false;
+    seenRelated.add(item.href);
+    return true;
+  }).slice(0, 8);
+  const relatedTitle = page.relatedTitle || "热门海外地区代理与选型专题";
+  const relatedIntro = page.relatedIntro || "按目标国家、业务场景或框架继续浏览对应方案。";
+  const faqIntro = page.faqIntro || "上线前确认产品边界、地区定向方式与计费口径，减少试错成本。";
+  const tableNote = page.tableNote || "合规说明：123Proxy 仅提供海外公开数据爬虫与合法业务代理 IP 服务，不支持任何 VPN 或翻墙功能，不提供国内代理 IP，爬虫程序需部署在海外网络环境。";
 
   return `<!doctype html>
 <html lang="zh-CN">
@@ -907,7 +1244,7 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
   <title>${escapeHtml(page.title)}</title>
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="${canonical}">
-  <meta property="og:type" content="${page.kind === "compare" ? "article" : "website"}">
+  <meta property="og:type" content="${["compare", "compliance", "benchmark", "usecase", "integration"].includes(page.kind) ? "article" : "website"}">
   <meta property="og:site_name" content="123Proxy">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:title" content="${escapeHtml(page.title)}">
@@ -932,19 +1269,19 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
         <div class="container">
           <nav class="seo-breadcrumb" aria-label="面包屑导航">
             <a href="/">首页</a><span>/</span>
-            <a href="${escapeHtml(page.breadcrumbParent.href)}">${escapeHtml(page.breadcrumbParent.name)}</a><span>/</span>
+            ${page.breadcrumbParent ? `<a href="${escapeHtml(page.breadcrumbParent.href)}">${escapeHtml(page.breadcrumbParent.name)}</a><span>/</span>` : ""}
             <strong>${escapeHtml(page.name)}</strong>
           </nav>
           <div class="seo-hero-grid">
             <div class="seo-hero-copy">
               <h1>${escapeHtml(page.h1)}</h1>
-              <p class="seo-hero-lead">${escapeHtml(page.lead)}</p>
+              <p class="seo-hero-lead">${formatInlineCode(page.lead)}</p>
               <div class="seo-hero-actions">
                 <a class="btn btn-primary" href="${escapeHtml(page.primaryCta.href)}"${page.primaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon(page.primaryCta.icon || "flask-conical")}${escapeHtml(page.primaryCta.label)}</a>
                 <a class="btn" href="${escapeHtml(page.secondaryCta.href)}"${page.secondaryCta.external ? ' target="_blank" rel="noreferrer"' : ""}>${icon(page.secondaryCta.icon || "tag")}${escapeHtml(page.secondaryCta.label)}</a>
               </div>
               <div class="seo-hero-points">
-                ${page.points.map((point) => `<span class="seo-hero-point">${icon("circle-check")}${escapeHtml(point)}</span>`).join("")}
+                ${page.points.map((point) => `<span class="seo-hero-point">${icon("circle-check")}${formatInlineCode(point)}</span>`).join("")}
               </div>
             </div>
             <aside class="seo-hero-panel" aria-label="${escapeHtml(page.panelTitle)}">
@@ -953,12 +1290,12 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
                 <span>${escapeHtml(page.panelBadge)}</span>
               </div>
               <dl class="seo-panel-facts">
-                ${page.heroFacts.map(([term, detail]) => `<div><dt>${escapeHtml(term)}</dt><dd>${escapeHtml(detail)}</dd></div>`).join("")}
+                ${page.heroFacts.map(([term, detail]) => `<div><dt>${formatInlineCode(term)}</dt><dd>${formatInlineCode(detail)}</dd></div>`).join("")}
               </dl>
             </aside>
           </div>
           <div class="seo-metrics">
-            ${page.metrics.map(([value, label]) => `<div class="seo-metric-item"><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div>`).join("")}
+            ${page.metrics.map(([value, label]) => `<div class="seo-metric-item"><strong>${escapeHtml(value)}</strong><span>${formatInlineCode(label)}</span></div>`).join("")}
           </div>
         </div>
       </section>
@@ -970,40 +1307,41 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
       </nav>
 
       ${page.hasVideoCalculator ? renderVideoCalculatorSection() : ""}
+      ${page.toolWidget ? renderToolWidget(page.toolWidget) : ""}
 
       <section class="seo-section" id="comparison">
         <div class="container">
           <header class="seo-section-head">
-            <h2>${escapeHtml(page.tableTitle)}</h2>
-            <p>${escapeHtml(page.tableIntro)}</p>
+            <h2>${formatInlineCode(page.tableTitle)}</h2>
+            <p>${formatInlineCode(page.tableIntro)}</p>
           </header>
           <div class="seo-table-wrap">
             <table class="seo-table">
               <thead>
-                <tr>${page.tableHeaders.map((headerCell) => `<th scope="col">${escapeHtml(headerCell)}</th>`).join("")}</tr>
+                <tr>${page.tableHeaders.map((headerCell) => `<th scope="col">${formatInlineCode(headerCell)}</th>`).join("")}</tr>
               </thead>
               <tbody>
-                ${page.tableRows.map(([firstCell, ...rest]) => `<tr><th scope="row">${escapeHtml(firstCell)}</th>${rest.map((cell) => `<td>${renderCell(cell)}</td>`).join("")}</tr>`).join("")}
+                ${page.tableRows.map(([firstCell, ...rest]) => `<tr><th scope="row">${formatInlineCode(firstCell)}</th>${rest.map((cell) => `<td>${renderCell(cell)}</td>`).join("")}</tr>`).join("")}
               </tbody>
             </table>
           </div>
-          <div class="seo-compliance-note">合规说明：123Proxy 仅提供海外公开数据爬虫与合法业务代理 IP 服务，不支持任何 VPN 或翻墙功能，不提供国内代理 IP，爬虫程序需部署在海外网络环境。</div>
+          <div class="seo-compliance-note">${formatInlineCode(tableNote)}</div>
         </div>
       </section>
 
       <section class="seo-section seo-section-soft" id="scenarios">
         <div class="container">
           <header class="seo-section-head">
-            <h2>${escapeHtml(page.workloadsTitle)}</h2>
-            <p>${escapeHtml(page.workloadsIntro)}</p>
+            <h2>${formatInlineCode(page.workloadsTitle)}</h2>
+            <p>${formatInlineCode(page.workloadsIntro)}</p>
           </header>
           <div class="seo-card-grid">
             ${page.workloads.map((item) => `
               <article class="seo-card">
                 <span class="seo-card-index">${escapeHtml(item.index)}</span>
-                <h3>${escapeHtml(item.title)}</h3>
-                <p>${escapeHtml(item.text)}</p>
-                <div class="seo-card-meta">${escapeHtml(item.meta)}</div>
+                <h3>${formatInlineCode(item.title)}</h3>
+                <p>${formatInlineCode(item.text)}</p>
+                <div class="seo-card-meta">${formatInlineCode(item.meta)}</div>
                 <a class="seo-card-link" href="${escapeHtml(item.href)}">${escapeHtml(item.linkLabel)}${icon("arrow-right")}</a>
               </article>`).join("")}
           </div>
@@ -1014,18 +1352,18 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
         <div class="container seo-code-layout">
           <div>
             <header class="seo-section-head">
-              <h2>${escapeHtml(page.codeTitle)}</h2>
-              <p>${escapeHtml(page.codeIntro)}</p>
+              <h2>${formatInlineCode(page.codeTitle)}</h2>
+              <p>${formatInlineCode(page.codeIntro)}</p>
             </header>
             <ul class="seo-code-notes">
-              ${page.codeNotes.map((note) => `<li>${icon("check")}<span>${escapeHtml(note)}</span></li>`).join("")}
+              ${page.codeNotes.map((note) => `<li>${icon("check")}<span>${formatInlineCode(note)}</span></li>`).join("")}
             </ul>
             <p style="margin-top:20px;"><a class="seo-card-link" href="${escapeHtml(page.codeCtaHref || "/developers/")}">${escapeHtml(page.codeCtaLabel || "进入开发者中心查看 10 个完整代码案例")}${icon("arrow-right")}</a></p>
           </div>
           <div class="seo-code-box">
             <div class="seo-code-head">
               <span>${escapeHtml(page.codeLabel)}</span>
-              <span>123Proxy Gateway</span>
+              <span>${escapeHtml(page.codeBadge || "123Proxy Gateway")}</span>
             </div>
             <pre><code>${escapeHtml(page.code)}</code></pre>
           </div>
@@ -1036,13 +1374,13 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
         <div class="container">
           <header class="seo-section-head">
             <h2>常见问题</h2>
-            <p>上线前确认产品边界、地区定向方式与计费口径，减少试错成本。</p>
+            <p>${formatInlineCode(faqIntro)}</p>
           </header>
           <div class="seo-faq-list">
             ${page.faqs.map(([question, answer], index) => `
               <details class="seo-faq-item"${index === 0 ? " open" : ""}>
-                <summary>${escapeHtml(question)}</summary>
-                <p>${escapeHtml(answer)}</p>
+                <summary>${formatInlineCode(question)}</summary>
+                <p>${formatInlineCode(answer)}</p>
               </details>`).join("")}
           </div>
         </div>
@@ -1051,14 +1389,14 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
       <section class="seo-section" id="related">
         <div class="container">
           <header class="seo-section-head">
-            <h2>热门海外地区代理与选型专题</h2>
-            <p>按目标国家或计费方式继续浏览对应方案。</p>
+            <h2>${formatInlineCode(relatedTitle)}</h2>
+            <p>${formatInlineCode(relatedIntro)}</p>
           </header>
           <div class="seo-related-grid">
             ${relatedLinks.map((item) => `
               <a class="seo-related-link" href="${escapeHtml(item.href)}">
                 <strong>${escapeHtml(item.title)}</strong>
-                <span>${escapeHtml(item.desc)}</span>
+                <span>${formatInlineCode(item.desc)}</span>
               </a>`).join("")}
           </div>
         </div>
@@ -1067,8 +1405,8 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
       <section class="seo-cta">
         <div class="container seo-cta-inner">
           <div>
-            <h2>${escapeHtml(page.ctaTitle)}</h2>
-            <p>${escapeHtml(page.ctaText)}</p>
+            <h2>${formatInlineCode(page.ctaTitle)}</h2>
+            <p>${formatInlineCode(page.ctaText)}</p>
           </div>
           <div class="seo-cta-actions">
             <a class="btn btn-primary" href="${registerUrl}" target="_blank" rel="noreferrer">${icon("flask-conical")}免费测试动态代理</a>
@@ -1082,6 +1420,7 @@ export function renderSeoLandingDocument(page, { header, footer, assetVersion, s
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <script src="/assets/product-static.js?v=${assetVersion}"></script>
   ${page.hasVideoCalculator ? `<script src="/assets/video-bandwidth-calc.js?v=${seoLandingAssetVersion}"></script>` : ""}
+  ${page.extraScript ? `<script src="${escapeHtml(page.extraScript)}?v=${seoLandingAssetVersion}"></script>` : ""}
 </body>
 </html>`;
 }

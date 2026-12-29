@@ -7,10 +7,11 @@ import { enterpriseOrder, enterpriseZh, renderEnterpriseMain } from "./enterpris
 import { developerOrder, developerPages, renderDeveloperDocument } from "./developer-content.mjs";
 import { networkZh, renderNetworkMain } from "./network-content.mjs";
 import { pricingZh, renderPricingMain } from "./pricing-content.mjs";
+import { buildCatalogJson } from "./public-pricing-catalog.mjs";
 import { renderSolutionMain, solutionOrder, solutionsZh } from "./solution-content.mjs";
 import { lastModifiedForRoute, offerCatalogForProducts, productSeoFactForPath, seoOrganization, siteUrl } from "./seo-entities.mjs";
 import { renderLlmsFullTxt, renderLlmsTxt } from "./llms-content.mjs";
-import { renderSeoLandingDocument, seoLandingOrder, seoLandingPages } from "./seo-landing-content.mjs";
+import { benchmarkLinks, comparePhase2Links, comparisonGuideLinks, hotLocationLinks, phase3IntegrationLinks, phase3LocationLinks, phase3UseCaseLinks, renderSeoLandingDocument, seoLandingOrder, seoLandingPages, toolLinks } from "./seo-landing-content.mjs";
 import { renderStatusDocument, statusZh } from "./status-content.mjs";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -901,11 +902,15 @@ async function writeDiscoveryFiles() {
 ${routes.map((route) => sitemapSingleEntry(route)).join("\n")}
 ${sitemapSingleEntry(statusZh.route)}
 ${sitemapSingleEntry(contactZh.route)}
+${sitemapSingleEntry("/agreement.html")}
 ${developerRoutes.map((route) => sitemapSingleEntry(route)).join("\n")}
 ${seoLandingRoutes.map((route) => sitemapSingleEntry(route)).join("\n")}
 </urlset>
 `;
   const robots = `User-agent: *
+Allow: /
+
+User-agent: GPTBot
 Allow: /
 
 User-agent: OAI-SearchBot
@@ -917,7 +922,28 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: ClaudeBot
+Allow: /
+
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: Bytespider
@@ -929,12 +955,22 @@ Allow: /
 User-agent: Bingbot
 Allow: /
 
+# LLMs discovery: ${siteUrl}/llms.txt | ${siteUrl}/llms-full.txt | ${siteUrl}/catalog.json
 Sitemap: ${siteUrl}/sitemap.xml
 `;
+  const catalogJson = buildCatalogJson({
+    locationLinks: [phase3LocationLinks[0], ...hotLocationLinks, ...phase3LocationLinks.slice(1)],
+    comparisonLinks: [...comparePhase2Links, ...comparisonGuideLinks],
+    benchmarkLinks,
+    toolLinks,
+    useCaseLinks: phase3UseCaseLinks,
+    integrationLinks: phase3IntegrationLinks
+  });
   await writeFile(path.join(rootDir, "sitemap.xml"), sitemap, "utf8");
   await writeFile(path.join(rootDir, "robots.txt"), robots, "utf8");
   await writeFile(path.join(rootDir, "llms.txt"), renderLlmsTxt(), "utf8");
   await writeFile(path.join(rootDir, "llms-full.txt"), renderLlmsFullTxt(), "utf8");
+  await writeFile(path.join(rootDir, "catalog.json"), `${JSON.stringify(catalogJson, null, 2)}\n`, "utf8");
 }
 
 async function build() {
@@ -959,4 +995,4 @@ async function build() {
 
 await build();
 const publicRouteCount = publicRoutes().length;
-console.log(`Static build complete: ${publicRouteCount} Chinese routes, ${statusFiles.length} status route, ${contactFiles.length} contact route, ${developerFiles.length} developer routes, ${seoLandingFiles.length} SEO landing routes, sitemap.xml, robots.txt, llms.txt, llms-full.txt`);
+console.log(`Static build complete: ${publicRouteCount} Chinese routes, ${statusFiles.length} status route, ${contactFiles.length} contact route, ${developerFiles.length} developer routes, ${seoLandingFiles.length} SEO landing routes, sitemap.xml, robots.txt, llms.txt, llms-full.txt, catalog.json`);

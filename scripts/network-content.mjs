@@ -1,4 +1,4 @@
-import { hotLocationLinks } from "./seo-landing-content.mjs";
+import { hotLocationLinks, phase3LocationLinks } from "./seo-landing-content.mjs";
 
 const registerUrl = "https://console.123proxy.cn/register.html";
 const docsUrl = "/developers/";
@@ -15,7 +15,7 @@ export const networkZh = {
   eyebrow: "123PROXY GLOBAL NETWORK",
   titleLines: ["8000万+ 住宅 IP", "覆盖 190+ 国家和地区"],
   lead: "提供全球随机轮换、国家与地区定向、SESSION、固定数据中心和固定住宅 ISP 出口。",
-  primaryLabel: "免费测试 1GB",
+  primaryLabel: "申请免费测试",
   primaryUrl: registerUrl,
   secondaryLabel: "查看开发文档",
   secondaryUrl: docsUrl,
@@ -141,7 +141,7 @@ print(response.status_code, response.elapsed.total_seconds())`,
     eyebrow: "START WITH REAL REQUESTS",
     title: "开始使用全球代理产品",
     text: "提供免费测试的动态代理可直接申请；两类静态代理不提供免费测试。定制代理池与高带宽项目可联系解决方案工程师。",
-    primaryLabel: "免费测试 1GB",
+    primaryLabel: "申请免费测试",
     primaryUrl: registerUrl,
     secondaryLabel: "联系解决方案工程师",
     secondaryUrl: "contact.html#solutions"
@@ -352,11 +352,11 @@ export function renderNetworkMain(page, { icon, escapeHtml, locale, assetPrefix 
           ${!isEnglish ? `
           <div class="network-hot-locations">
             <div class="network-hot-locations-head">
-              <h3>热门海外国家与地区代理专题</h3>
-              <p>查看高频目标地区的住宅定向、国家码参数、静态 IP 与不限流量方案。</p>
+              <h3>热门海外国家与地区代理专题（18 个核心市场）</h3>
+              <p>查看高频目标地区的住宅定向、国家码参数、静态 IP 与不限流量方案 · <a href="/locations/">查看全球 190+ 地区目录</a></p>
             </div>
             <div class="network-hot-grid">
-              ${hotLocationLinks.map((item) => `
+              ${[...hotLocationLinks, ...phase3LocationLinks.slice(1)].map((item) => `
                 <a class="network-hot-card" href="${escapeHtml(item.href)}">
                   <strong>${escapeHtml(item.title)}</strong>
                   <span>${escapeHtml(item.desc)}</span>

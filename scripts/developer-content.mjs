@@ -885,7 +885,16 @@ function footerMarkup() {
         <div class="docs-footer-links">
           <a href="/developers/getting-started/">快速开始</a>
           <a href="/developers/#products">产品接入</a>
+          <a href="/locations/">全球地区代理</a>
+          <a href="/use-cases/">业务场景方案</a>
+          <a href="/integrations/">2027 框架集成</a>
+          <a href="/compare/">2027 品牌对比</a>
+          <a href="/benchmarks/">性能与成本基准</a>
+          <a href="/tools/">在线工程工具</a>
           <a href="/pricing.html">价格</a>
+          <a href="/about/">关于 123Proxy</a>
+          <a href="/compliance/">合规使用边界</a>
+          <a href="/agreement.html">用户服务条款</a>
           <a href="/contact.html#solutions">技术支持</a>
         </div>
       </div>
